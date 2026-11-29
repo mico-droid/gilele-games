@@ -39,6 +39,8 @@ addStrings({
     qAlbum: "Álbum", qAlbumN: "{a} de {b} cartas", qNewCard: "🃏 Carta nova: {a}!",
     qNick: "Seu apelido", qSecret: "Código da sala (opcional — a professora passa)", qFun: "🎈 Jogar só por diversão (sem código)", qFunWhy: "Sem código da sala você joga igualzinho, só não sai o código da nota para a professora.", qSecretWhy: "Serve para gerar o código da sua nota. Fica só neste aparelho.",
     qSecretBad: "⚠️ Esse código da sala não confere. Confira a letra por letra com a professora.",
+    qSecretNoDigit: "✏️ Falta o número do final, depois do ponto (ex.: CIENCIAS3A.8).",
+    qResumeT: "Continuar de onde parou?", qResumeWhy: "Você já tinha começado esta expedição. Dá para voltar direto para: {a}.", qResume: "Continuar", qRestart: "Começar do zero",
     qSecretOk: "✅ Código da sala certo!", qFromLink: "✅ A professora já preencheu o código da sala.", qProof: "📸 Mostre para a professora", qProofWhy: "Tire um print desta tela OU toque no botão abaixo e mande o link para a professora. O link abre a conferência da nota: ela vê na hora se a nota é sua mesmo.", qProofBtn: "📤 Enviar para a professora", qProofZap: "💬 WhatsApp", qProofMsg: "Professora, terminei o jogo! Confira minha nota:", qProofCopied: "Link copiado! Cole na conversa com a professora.",
     qNoNick: "Escreva o seu apelido para começar.",
     qStart: "▶ Começar", qStep: "Trecho {a} de {b}", qTeacher: "👩‍🏫 Para professores",
@@ -59,6 +61,8 @@ addStrings({
     qAlbum: "Album", qAlbumN: "{a} of {b} cards", qNewCard: "🃏 New card: {a}!",
     qNick: "Your nickname", qSecret: "Class code (optional — your teacher gives it)", qFun: "🎈 Just play for fun (no code)", qFunWhy: "Without a class code you play exactly the same; you just don't get a grade code for your teacher.", qSecretWhy: "It builds your grade code. It stays on this device only.",
     qSecretBad: "⚠️ That class code doesn't check out. Go through it letter by letter with your teacher.",
+    qSecretNoDigit: "✏️ The number at the end is missing, after the dot (e.g. SCIENCE3A.8).",
+    qResumeT: "Continue where you left off?", qResumeWhy: "You had already started this expedition. You can go straight back to: {a}.", qResume: "Continue", qRestart: "Start over",
     qSecretOk: "✅ Class code is right!", qFromLink: "✅ Your teacher already filled in the class code.", qProof: "📸 Show your teacher", qProofWhy: "Take a screenshot of this screen OR tap the button below and send the link to your teacher. The link opens the grade check: they see right away that the grade is really yours.", qProofBtn: "📤 Send to my teacher", qProofZap: "💬 WhatsApp", qProofMsg: "Teacher, I finished the game! Check my grade:", qProofCopied: "Link copied! Paste it in the chat with your teacher.",
     qNoNick: "Type your nickname to start.",
     qStart: "▶ Start", qStep: "Part {a} of {b}", qTeacher: "👩‍🏫 For teachers",
@@ -79,6 +83,8 @@ addStrings({
     qAlbum: "Álbum", qAlbumN: "{a} de {b} cartas", qNewCard: "🃏 ¡Carta nueva: {a}!",
     qNick: "Tu apodo", qSecret: "Código de la clase (opcional — lo da la maestra)", qFun: "🎈 Jugar solo por diversión (sin código)", qFunWhy: "Sin código de la clase juegas igual, solo que no sale el código de la nota para la maestra.", qSecretWhy: "Sirve para generar el código de tu nota. Se queda solo en este aparato.",
     qSecretBad: "⚠️ Ese código de la clase no cuadra. Revísalo letra por letra con la maestra.",
+    qSecretNoDigit: "✏️ Falta el número del final, después del punto (ej.: CIENCIAS3A.8).",
+    qResumeT: "¿Seguir donde lo dejaste?", qResumeWhy: "Ya habías empezado esta expedición. Puedes volver directo a: {a}.", qResume: "Seguir", qRestart: "Empezar de cero",
     qSecretOk: "✅ ¡Código de la clase correcto!", qFromLink: "✅ La maestra ya puso el código de la clase.", qProof: "📸 Muéstraselo a la maestra", qProofWhy: "Toma una captura de esta pantalla O toca el botón de abajo y manda el enlace a la maestra. El enlace abre la comprobación de la nota: ella ve al instante que la nota es tuya de verdad.", qProofBtn: "📤 Enviar a la maestra", qProofZap: "💬 WhatsApp", qProofMsg: "¡Maestra, terminé el juego! Revisa mi nota:", qProofCopied: "¡Enlace copiado! Pégalo en el chat con la maestra.",
     qNoNick: "Escribe tu apodo para empezar.",
     qStart: "▶ Empezar", qStep: "Parte {a} de {b}", qTeacher: "👩‍🏫 Para maestros",
@@ -541,17 +547,56 @@ export async function runQuest(cfg = {}) {
   /** Enquanto um desafio de tela está aberto, o boneco para (a criança está lendo). */
   function pausarEntrada(v) { me.freeze(v); input.setVisible(!v); }
 
-  async function percorrer() {
+  async function percorrer(inicio = 0) {
     let iTrecho = 0;
-    for (const no of nos) {
+    for (let k = 0; k < nos.length; k++) {
+      const no = nos[k];
       if (!playing) return;
+      if (k < inicio) {                       // partida retomada: refaz só o EFEITO do que já foi feito
+        if (no.tipo === "trecho") { iTrecho++; pontosEnsino.forEach((p) => { if (p.no === no) { p.visto = true; if (p.marca) { disposeSprite(p.marca); p.marca = null; } } }); }
+        else if (no.tipo === "desafio") { feitas.add(no); const g = portoes.get(no); if (g) g.open(); }
+        continue;
+      }
       atual = no;
       if (no.tipo === "intro") await abertura(no);
       else if (no.tipo === "trecho") { iTrecho++; await fazerTrecho(no, iTrecho); }
       else if (no.tipo === "desafio") await fazerDesafio(no);
-      else if (no.tipo === "conclusao") terminar();
+      else if (no.tipo === "conclusao") { terminar(); return; }
+      salvarProgresso(k + 1);
     }
     if (!nos.some((n) => n.tipo === "conclusao")) terminar();
+  }
+
+  // ---------------------------------------------------------------- CONTINUAR DE ONDE PAROU
+  // Teste de 29/11/2026: a criança que fechava a aba na missão 3 voltava do zero (~20 min perdidos).
+  // Depois de cada parada o progresso vai para o aparelho (só ele, sem servidor): de onde continuar,
+  // as notas dos portões já feitos e as moedas. Vale 12 h e só para o mesmo apelido + sala.
+  const K_SAVE = "gilele:questSave:" + gameId;
+  function lerSave() {
+    try {
+      const s = JSON.parse(localStorage.getItem(K_SAVE) || "null");
+      if (!s || !(s.k > 0) || s.k >= nos.length || Date.now() - (s.t || 0) > 12 * 3600e3) return null;
+      if ((s.apelido || "") !== (getApelido() || "") || (s.segredo || "") !== (getSegredo() || "")) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function salvarProgresso(k) {
+    try {
+      localStorage.setItem(K_SAVE, JSON.stringify({
+        k, t: Date.now(), apelido: getApelido() || "", segredo: getSegredo() || "", moedas: moedasPartida,
+        itens: grade.itens.map((i) => ({ id: i.id, res: { pontos: i.res && i.res.pontos, erros: i.res && i.res.erros, acertos: i.res && i.res.acertos } })),
+      }));
+    } catch (e) {}
+  }
+  const apagarSave = () => { try { localStorage.removeItem(K_SAVE); } catch (e) {} };
+  /** Põe o boneco logo DEPOIS do último portão aberto e devolve as notas e moedas guardadas. */
+  function retomarDe(sv) {
+    for (const it of sv.itens || []) { const no = nos.find((n) => (n.id || n.desafio) === it.id && n.tipo === "desafio"); if (no) grade.add(no, it.res || {}); }
+    moedasPartida = +sv.moedas || 0; updCoin();
+    const ult = nos.slice(0, sv.k).filter((n) => n.tipo === "desafio").pop();
+    const pos = ult && (ult.portao || ult.centro);
+    if (pos) { const prox = nos.slice(sv.k).find((n) => n.portao || n.centro); const alvo = prox && (prox.portao || prox.centro);
+      const dz = alvo ? Math.sign(alvo[1] - pos[1]) || -1 : -1; me.respawn({ x: pos[0], y: 2, z: pos[1] + dz * 3 }); }
   }
 
   /**
@@ -576,6 +621,7 @@ export async function runQuest(cfg = {}) {
   }
 
   function terminar() {
+    apagarSave();
     playing = false; input.setVisible(false); esconderTarefa(); guia.missao(null); painel.mostrar(false);
     dicaPerto.style.display = "none"; dicaPerto.textContent = "";
     track("game_end", { result: "win", score: grade.nota });
@@ -623,11 +669,13 @@ export async function runQuest(cfg = {}) {
       const v = sec.value.trim();
       if (!v) { recado.textContent = ""; recado.style.color = ""; btn.disabled = false; return true; }
       const r = conferirCodigoTurma(v);
-      if (!r.ok && r.erro === "digito") {
-        recado.textContent = t("qSecretBad"); recado.style.color = "#b91c1c"; btn.disabled = true;
+      if (!r.ok) {
+        // sem o número final: a nota nunca bateria na conferência → avisa e bloqueia (teste de 29/11/2026)
+        recado.textContent = t(r.erro === "semDigito" ? "qSecretNoDigit" : "qSecretBad");
+        recado.style.color = r.erro === "semDigito" ? "#b45309" : "#b91c1c"; btn.disabled = true;
         return false;
       }
-      recado.textContent = r.semDigito ? "" : (turmaLink ? t("qFromLink") : t("qSecretOk"));
+      recado.textContent = turmaLink ? t("qFromLink") : t("qSecretOk");
       recado.style.color = "#15803d"; btn.disabled = false;
       return true;
     }
@@ -669,7 +717,22 @@ export async function runQuest(cfg = {}) {
     painel.mostrar(true);
     olharParaTrilha();
     Audio.init(); track("game_start", { mode: gameId, multiplayer: room.connected ? 1 : 0 });
-    percorrer();
+    const sv = lerSave();
+    if (!sv) { percorrer(); return; }
+    // partida guardada: pergunta antes (o jogo já está rodando atrás, parado)
+    playing = false; input.setVisible(false);
+    const prox = nos[sv.k];
+    const nome = prox && (L(prox.titulo) || (prox.tipo === "desafio" ? t("qGate") : "")) || "";
+    const go = (continuar) => {
+      scr.close(); playing = true; input.setVisible(true);
+      if (continuar) { retomarDe(sv); percorrer(sv.k); } else { apagarSave(); percorrer(); }
+    };
+    const scr = screen([
+      h("h2", "💾 " + t("qResumeT")),
+      h("p.ez-msg", t("qResumeWhy", { a: nome })),
+      h("button.ez-btn.ok.wide", { "data-k": "next", onclick: () => go(true) }, "▶ " + t("qResume")),
+      h("button.ez-btn.gray.wide", { style: { marginTop: "8px" }, onclick: () => go(false) }, "🆕 " + t("qRestart")),
+    ], { dim: true, x: () => go(true) });
   }
   let pausaScr = null;
   function pausar(comMenu = true) {

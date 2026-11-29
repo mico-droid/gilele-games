@@ -576,3 +576,24 @@
   - **Tecla na dica de ação**: "💬 Conversar com Dona Marta (J)" / "🔍 Examinar (J)" (`qTalk {a}` + `qKey`).
   - HTML avulsos (Parkour Tabuada, EZ Obby): tudo acima replicado à mão (listas, `buildHair` afro/super/curlylong,
     `faceHappy`, cavalo/carinha/zumbi com rosto e cabelo, editor sem "noHair"/"noFace", `headTop` com cabelo alto).
+
+- **Bateria de testes com alunos-robô (29/11/2026) e correções — `CACHE` `gilele-v63`. Vale para os 4 jogos da Série Escolar.**
+  Robô em Playwright (fora do repo) simulando professora, alunos honestos, crianças lentas de 10 anos e malandros.
+  - **Código da nota com 5 dígitos** (`engine/quest/code.js`): `r` de 0 a 9 (`MAX_PAYLOAD` 1009, `MOD` 100000) →
+    chute/código emprestado passa em ~1% (com 4 dígitos passava em ~50%). O **jogo entra no hash**
+    (`hashH(segredo, apelido, jogo)`; `gerarCodigo/lerCodigo({ …, jogo })`, `jogo` = `gameId`): código do Cerrado
+    não vale no Egito. A Área dos Professores tem o seletor **Jogo** em "Ver notas" (`#jogoN`, valor = gameId;
+    acrescentar cada jogo novo ali e no `#jogo` do link). Códigos de 4 dígitos antigos deixam de valer.
+  - **Espaços não contam no código da sala** (`normSecret` tira todos): `montarCodigoTurma("Ciências 3A")` →
+    `CIENCIAS3A.4`. **Sem o número final é bloqueado** (`conferirCodigoTurma` → `erro: "semDigito"`, string
+    `qSecretNoDigit`): antes entrava calado e a nota nunca batia.
+  - **Link de conferência**: vale a sala SALVA no aparelho da professora; link de outra sala = ❌ "Não vale"
+    (antes mostrava "✅ Confere" de uma sala inventada pelo aluno). Sem sala salva usa a do link e avisa.
+  - **Rota sem dica em loop** (`challenges.js`): poste fora da ordem conta UM erro por encostada (`armado`,
+    rearma a > 4 m) e `mostrarDica` nunca empilha (uma aberta por vez). Antes eram ~9 janelas em 2 s e, no
+    celular, a criança ficava presa. O poste do círculo do Cerrado saiu de perto do portão (0,−60 → −5,−57).
+  - **Continuar de onde parou** (`quest.js`, `localStorage "gilele:questSave:<gameId>"`): salva depois de cada
+    parada (índice, notas dos portões, moedas), vale 12 h e só para o mesmo apelido + sala; ao começar pergunta
+    "▶ Continuar / 🆕 Começar do zero". Apagado ao terminar.
+  - **Tela final**: nota e código em caixas separadas (no celular grudavam: "5,21431"); com código, a festa
+    dura 3 s (`openFinishScreen({ festaMs })`) para o print sair limpo.

@@ -281,29 +281,25 @@ let falhas = 0;
 function testarCodigo() {
   const notas = [0, 0.1, 2.5, 5, 6.3, 7, 8.5, 9.9, 10];
   const apelidos = ["Zé", "ANA MARIA", "joão", "Lu", "Maria-Clara"];
-  const datas = ["2026-11-26", "2026-01-01", "2027-06-30"];
+  const jogos = ["cerrado", "egito", "laboratorio"];
   const segredos = ["CIENCIAS3A", "turma b 2026", "x"];
   let n = 0;
-  for (const nota of notas) for (const ap of apelidos) for (const dt of datas) for (const sg of segredos) for (let r = 0; r < 50; r += 7) {
+  for (const nota of notas) for (const ap of apelidos) for (const jg of jogos) for (const sg of segredos) for (let r = 0; r < 10; r += 2) {
     n++;
-    const cod = gerarCodigo({ nota, apelido: ap, segredo: sg, data: dt, nonce: r });
-    if (!/^\d{4}$/.test(cod)) { falhas++; console.log(`  ❌ código fora de formato: ${cod}`); continue; }
-    const lido = lerCodigo({ codigo: cod, apelido: ap, segredo: sg, data: dt });
-    if (!lido.ok || Math.abs(lido.nota - nota) > 1e-9) { falhas++; console.log(`  ❌ ida-e-volta falhou: nota ${nota}, apelido ${ap}, data ${dt} → ${JSON.stringify(lido)}`); }
+    const cod = gerarCodigo({ nota, apelido: ap, segredo: sg, jogo: jg, nonce: r });
+    if (!/^\d{5}$/.test(cod)) { falhas++; console.log(`  ❌ código fora de formato: ${cod}`); continue; }
+    const lido = lerCodigo({ codigo: cod, apelido: ap, segredo: sg, jogo: jg });
+    if (!lido.ok || Math.abs(lido.nota - nota) > 1e-9) { falhas++; console.log(`  ❌ ida-e-volta falhou: nota ${nota}, apelido ${ap}, jogo ${jg} → ${JSON.stringify(lido)}`); }
   }
-  // Código do colega / de ontem / de outra turma: com 4 dígitos só ~50% são recusados de cara
-  // (limite conhecido e aceito do documento — 10000 códigos para 5050 notas possíveis).
-  //
-  // ATENÇÃO ao medir: para UM par (apelido, data, segredo) errado, o deslocamento do código é
-  // um número FIXO, então a taxa daquele caso é 0% ou 100%, não 50%. A média só aparece
-  // variando a CHAVE errada. Por isso aqui sorteamos muitas chaves erradas.
+  // Código do colega / de outra turma / de outro jogo: com 5 dígitos só ~1% passa (1010 de 100000).
+  // Para UM par (apelido, segredo, jogo) errado o deslocamento é FIXO (0% ou 100%), então a média
+  // só aparece variando a CHAVE errada: sorteamos muitas.
   const porChave = (mudar) => {
     let recusou = 0, tot = 0;
-    for (let k = 0; k < 120; k++) {
-      const apelido = "Aluno" + k, data = "2026-11-" + String((k % 28) + 1).padStart(2, "0");
-      const segredo = "TURMA" + k;
-      const c = gerarCodigo({ nota: 8.5, apelido, segredo, data, nonce: k % 50 });
-      const arg = Object.assign({ codigo: c, apelido, segredo, data }, mudar(k));
+    for (let k = 0; k < 600; k++) {
+      const apelido = "Aluno" + k, segredo = "TURMA" + k, jogo = "cerrado";
+      const c = gerarCodigo({ nota: 8.5, apelido, segredo, jogo, nonce: k % 10 });
+      const arg = Object.assign({ codigo: c, apelido, segredo, jogo }, mudar(k));
       tot++; if (!lerCodigo(arg).ok) recusou++;
     }
     return (recusou / tot) * 100;
@@ -311,27 +307,28 @@ function testarCodigo() {
   const taxas = [
     ["apelido do colega", porChave((k) => ({ apelido: "Outro" + k }))],
     ["outra turma", porChave((k) => ({ segredo: "OUTRA" + k }))],
+    ["outro jogo", porChave(() => ({ jogo: "egito" }))],
   ];
   let recusados = 0;
   for (const [nome, taxa] of taxas) {
-    if (taxa < 35 || taxa > 65) { falhas++; console.log(`  ❌ ${nome}: ${taxa.toFixed(0)}% recusados — esperado ~50%.`); }
+    if (taxa < 96) { falhas++; console.log(`  ❌ ${nome}: só ${taxa.toFixed(0)}% recusados — esperado ~99%.`); }
     else recusados++;
-    console.log(`  · ${nome}: ${taxa.toFixed(0)}% recusados de cara (nos outros, a nota que sai é aleatória — a professora confere o apelido).`);
+    console.log(`  · ${nome}: ${taxa.toFixed(1)}% recusados.`);
   }
-  // a data não entra mais no código (29/11/2026): outro dia tem de dar a MESMA nota
+  // separador (. ou -), espaços e caixa não mudam a nota
   {
-    const c = gerarCodigo({ nota: 7.5, apelido: "Zé", segredo: "CIENCIAS3A.8", data: "2026-11-26", nonce: 3 });
-    const r = lerCodigo({ codigo: c, apelido: "Zé", segredo: "CIENCIAS3A-8", data: "2027-02-10" });
-    if (!r.ok || Math.abs(r.nota - 7.5) > 1e-9) { falhas++; console.log("  ❌ o código mudou com a data ou com o separador (. ou -)."); }
+    const c = gerarCodigo({ nota: 7.5, apelido: "Zé", segredo: "CIENCIAS 3A.8", jogo: "cerrado", nonce: 3 });
+    const r = lerCodigo({ codigo: c, apelido: "ze", segredo: "ciencias3a-8", jogo: "cerrado" });
+    if (!r.ok || Math.abs(r.nota - 7.5) > 1e-9) { falhas++; console.log("  ❌ o código mudou com o separador, o espaço ou a caixa."); }
   }
-  // chute aleatório: a recusa esperada é ~49,5%
-  let bons = 0, total = 4000;
+  let bons = 0, total = 20000;
   for (let i = 0; i < total; i++) {
-    const c = String(Math.floor(Math.random() * 10000)).padStart(4, "0");
-    if (lerCodigo({ codigo: c, apelido: "Zé", segredo: "CIENCIAS3A", data: "2026-11-26" }).ok) bons++;
+    const c = String(Math.floor(Math.random() * 100000)).padStart(5, "0");
+    if (lerCodigo({ codigo: c, apelido: "Zé", segredo: "CIENCIAS3A", jogo: "cerrado" }).ok) bons++;
   }
-  console.log(`\n🔐 código da nota: ${n} idas-e-voltas, ${falhas} falha(s) · ${recusados}/2 códigos emprestados recusados · chute aleatório aceito em ${(bons / total * 100).toFixed(1)}% (esperado ~50,5%)`);
-  if (falhas) erros.push(`❌ código da nota: ${falhas} ida(s)-e-volta(s) com resultado errado.`);
+  if (bons / total > 0.02) { falhas++; console.log(`  ❌ chute aleatório aceito em ${(bons / total * 100).toFixed(1)}%.`); }
+  console.log(`\n🔐 código da nota: ${n} idas-e-voltas, ${falhas} falha(s) · ${recusados}/3 casos emprestados recusados · chute aleatório aceito em ${(bons / total * 100).toFixed(1)}% (esperado ~1%)`);
+  if (falhas) erros.push(`❌ código da nota: ${falhas} falha(s).`);
 }
 
 /** O dígito verificador do código da turma pega erro de digitação? */

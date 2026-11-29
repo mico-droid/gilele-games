@@ -5,7 +5,7 @@
 // não forem a mesma função, a professora lê nota errada — então é um arquivo só.
 //
 // Como funciona (item 9 do documento da Série Escolar):
-//   O código de 4 dígitos CARREGA a nota, cifrada com o segredo da turma.
+//   O código de 5 dígitos CARREGA a nota, cifrada com o segredo da turma.
 //   A professora não confere a nota da tela: ela DESCOBRE a nota a partir do código.
 //   Print editado não muda nada — o que vale é o que sai do código.
 //
@@ -79,7 +79,10 @@ export function sha256Bytes(str) {
 }
 
 // ---------------------------------------------------------------- o código em si
-export const MAX_PAYLOAD = 5049;   // 100 + 101 * 49
+// 5 dígitos desde 29/11/2026 (teste com alunos-robô): com 4 dígitos e r até 49, METADE dos chutes
+// passava como código válido com nota qualquer. Agora r vai de 0 a 9 → só ~1% dos chutes passa.
+export const DIGITOS = 5, MOD = 100000;
+export const MAX_PAYLOAD = 1009;   // 100 + 101 * 9
 
 /**
  * Apelido e segredo entram normalizados: maiúsculas, sem espaço nas pontas e SEM ACENTO.
@@ -92,7 +95,8 @@ export const normNick = (s) => semAcento(s).trim().toUpperCase();
 // O separador do dígito verificador é PONTO (pedido do dono, 29/11/2026: o traço é difícil no
 // teclado do celular). O traço antigo continua aceito e vira ponto aqui, então "X-8" e "X.8"
 // dão o mesmo segredo — o código da nota não muda conforme o aluno digitou um ou outro.
-export const normSecret = (s) => semAcento(s).trim().toUpperCase().replace(/\s*[-.]\s*(\d)$/, ".$1");
+// Espaços NÃO contam (criança digita "ciencias3a.8" ou "CIENCIAS 3A.8" e dá no mesmo).
+export const normSecret = (s) => semAcento(s).toUpperCase().replace(/\s+/g, "").replace(/-(\d)$/, ".$1");
 /** Data no formato do código: AAAA-MM-DD. Aceita Date, "AAAA-MM-DD" ou nada (= hoje, local). */
 export function normDate(d) {
   if (d instanceof Date) {
@@ -105,40 +109,41 @@ export function normDate(d) {
 }
 
 /**
- * H = 4 primeiros bytes de sha256(segredo|apelido), em 0..9999.
+ * H = 4 primeiros bytes de sha256(segredo|apelido|jogo), em 0..99999.
  * A DATA SAIU do código (pedido do dono, 29/11/2026: "a professora não precisa saber a data
  * da partida, isso só complica"). O parâmetro `data` continua aceito e é ignorado, para não
  * quebrar quem chama. Consequência aceita: o código do mesmo aluno na mesma turma vale em
  * qualquer dia (a professora vê a nota da última partida que o aluno mostrar).
  */
-export function hashH(segredo, apelido, data) {
-  const b = sha256Bytes(normSecret(segredo) + "|" + normNick(apelido));
+export function hashH(segredo, apelido, jogo) {
+  // o JOGO entra na conta: código do Cerrado não vale no Egito (mesma sala, mesmo aluno)
+  const b = sha256Bytes(normSecret(segredo) + "|" + normNick(apelido) + "|" + String(jogo || "").trim().toLowerCase());
   const n = ((b[0] << 24) | (b[1] << 16) | (b[2] << 8) | b[3]) >>> 0;
-  return n % 10000;
+  return n % MOD;
 }
 
 /**
- * Gera o código de 4 dígitos que CARREGA a nota.
- * gerarCodigo({ nota, apelido, segredo, data, nonce })
- * `nonce` (0..49) só existe para o mesmo 8,5 sair com códigos diferentes.
+ * Gera o código de 5 dígitos que CARREGA a nota.
+ * gerarCodigo({ nota, apelido, segredo, jogo, nonce })
+ * `nonce` (0..9) só existe para o mesmo 8,5 sair com códigos diferentes.
  */
-export function gerarCodigo({ nota, apelido, segredo, data, nonce } = {}) {
+export function gerarCodigo({ nota, apelido, segredo, jogo, nonce } = {}) {
   const notaIdx = Math.max(0, Math.min(100, Math.round((+nota || 0) * 10)));
-  const r = Number.isFinite(+nonce) ? Math.max(0, Math.min(49, Math.floor(+nonce))) : Math.floor(Math.random() * 50);
+  const r = Number.isFinite(+nonce) ? Math.max(0, Math.min(9, Math.floor(+nonce))) : Math.floor(Math.random() * 10);
   const payload = notaIdx + 101 * r;
-  const H = hashH(segredo, apelido, data);
-  return String((payload + H) % 10000).padStart(4, "0");
+  const H = hashH(segredo, apelido, jogo);
+  return String((payload + H) % MOD).padStart(DIGITOS, "0");
 }
 
 /**
  * Lê a nota de um código. Devolve { ok, nota } ou { ok:false, erro }.
- * lerCodigo({ codigo, apelido, segredo, data })
+ * lerCodigo({ codigo, apelido, segredo, jogo })
  */
-export function lerCodigo({ codigo, apelido, segredo, data } = {}) {
+export function lerCodigo({ codigo, apelido, segredo, jogo } = {}) {
   const c = String(codigo ?? "").replace(/\D/g, "");
-  if (c.length !== 4) return { ok: false, erro: "formato" };
-  const H = hashH(segredo, apelido, data);
-  const payload = (((+c - H) % 10000) + 10000) % 10000;
+  if (c.length !== DIGITOS) return { ok: false, erro: "formato" };
+  const H = hashH(segredo, apelido, jogo);
+  const payload = (((+c - H) % MOD) + MOD) % MOD;
   if (payload > MAX_PAYLOAD) return { ok: false, erro: "invalido" };
   return { ok: true, nota: (payload % 101) / 10 };
 }
@@ -170,14 +175,14 @@ export function montarCodigoTurma(base) {
 /**
  * Confere um código da turma digitado.
  *   { ok: true, base, completo }            → o dígito bate
- *   { ok: true, semDigito: true, … }        → formato antigo, sem dígito (aceito)
+ *   { ok: false, erro: "semDigito" }        → faltou o número final (bloqueia)
  *   { ok: false, erro: "digito" | "vazio" } → errado
  */
 export function conferirCodigoTurma(txt) {
   const s = normSecret(txt);
   if (!s) return { ok: false, erro: "vazio" };
   const m = s.match(/^(.*)\.(\d)$/);
-  if (!m) return { ok: true, semDigito: true, base: s, completo: s };
+  if (!m) return { ok: false, erro: "semDigito", base: s };   // sem o número final a nota nunca bateria
   const base = m[1].trim();
   if (!base) return { ok: false, erro: "vazio" };
   if (digitoTurma(base) !== m[2]) return { ok: false, erro: "digito", base };

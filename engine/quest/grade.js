@@ -2,14 +2,14 @@
 //
 // nota = 10 × pontos obtidos / pontos possíveis, com `peso` por desafio.
 // Acerto na 1ª tentativa = peso cheio · 2ª = 70% · depois = 40% (ver challenges.js).
-// O código de 4 dígitos sai de engine/quest/code.js — a MESMA função que a página
+// O código de 5 dígitos sai de engine/quest/code.js — a MESMA função que a página
 // verificar/ usa para ler. Apelido e segredo da turma ficam só em localStorage.
 import { h, toast } from "../ui.js";
 import { t } from "../i18n.js";
 import { shared } from "../storage.js";
 import { openFinishScreen } from "../finish.js";
 import { grantWin } from "../party.js";
-import { gerarCodigo, normDate } from "./code.js";
+import { gerarCodigo } from "./code.js";
 
 export { gerarCodigo, lerCodigo, normDate, hashH } from "./code.js";
 
@@ -58,19 +58,19 @@ export function openConclusao(o = {}) {
   const apelido = o.apelido || getApelido();
   const segredo = o.segredo || getSegredo();
   const nota = grade ? grade.nota : 0;
-  const data = normDate(new Date());
-  const codigo = segredo ? gerarCodigo({ nota, apelido, segredo, data }) : null;
+  const codigo = segredo ? gerarCodigo({ nota, apelido, segredo, jogo: gameId }) : null;
 
   // nota ≥ 6 conta como grande vitória (libera item do boneco, como nos outros jogos)
   if (nota >= 6) grantWin();
 
-  const linhaNota = h("div.ez-row", { style: { justifyContent: "center", gap: "12px", margin: "10px 0 2px", flexWrap: "wrap" } },
-    h("div", { style: { textAlign: "center" } },
-      h("div.ez-msg", { style: { margin: 0 } }, t("qNote")),
-      h("div", { style: { fontSize: "40px", fontWeight: "800", lineHeight: "1.1" } }, virg(nota))),
-    codigo ? h("div", { style: { textAlign: "center" } },
-      h("div.ez-msg", { style: { margin: 0 } }, t("qCode")),
-      h("div", { style: { fontSize: "40px", fontWeight: "800", letterSpacing: "4px", lineHeight: "1.1" } }, codigo)) : null);
+  // Nota e código em CAIXAS separadas (teste de 29/11/2026: no celular "5,2" e "1431" grudavam e
+  // pareciam um número só). O código fica numa pílula escura, com rótulo próprio.
+  const caixa = (rot, val, extra) => h("div", { style: Object.assign({ textAlign: "center", padding: "6px 14px", borderRadius: "14px", minWidth: "110px" }, extra) },
+    h("div.ez-msg", { style: { margin: 0, fontWeight: "700" } }, rot),
+    h("div", { style: { fontSize: "36px", fontWeight: "800", lineHeight: "1.15" } }, val));
+  const linhaNota = h("div.ez-row", { style: { justifyContent: "center", gap: "14px", margin: "10px 0 2px", flexWrap: "wrap" } },
+    caixa(t("qNote"), virg(nota), { background: "rgba(34,197,94,.14)", border: "2px solid rgba(34,197,94,.5)" }),
+    codigo ? caixa("🔑 " + t("qCode"), codigo, { background: "#0F2A3D", color: "#fff", letterSpacing: "3px", fontFamily: "ui-monospace, monospace" }) : null);
 
   const semSegredo = codigo ? null : h("p.ez-msg", "ℓ " + t("qNoSecret"));
 
@@ -106,6 +106,7 @@ export function openConclusao(o = {}) {
   const scr = openFinishScreen({
     gameId, icon: "🏁", title: titulo || t("qDone"), subtitle: t("qDoneSub"),
     coins: moedas, collectibles: album ? album.paraFinal() : [], nota,
+    festaMs: codigo ? 3000 : undefined,   // com código: confete some logo para o print sair limpo
     rows: [linhaNota, semSegredo, prova, cumpridos, rever].filter(Boolean),
     buttons: botoes.length ? botoes : null,
   });

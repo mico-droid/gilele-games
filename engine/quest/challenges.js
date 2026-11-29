@@ -23,7 +23,10 @@ export function fator(erros) { return erros <= 0 ? 1 : erros === 1 ? 0.7 : 0.4; 
 const shuffle = (a) => { const c = a.slice(); for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; };
 
 /** Caixa de dica (nível 1, 2 ou 3 = o jogo ensina de novo). */
+let dicaAberta = null;
 function mostrarDica(ctx, no, nivel) {
+  // Nunca empilhar dicas: se já há uma aberta, é ela (teste de 29/11/2026 — 9 janelas em 2 s na rota).
+  if (dicaAberta && dicaAberta.el && dicaAberta.el.isConnected) return dicaAberta;
   const dicas = no.dicas || [];
   const txt = ctx.L(dicas[Math.min(nivel - 1, dicas.length - 1)]) || t("qHintNone");
   const forte = nivel >= 3;
@@ -33,6 +36,7 @@ function mostrarDica(ctx, no, nivel) {
     h("p", { style: { fontSize: "18px" } }, txt),
     h("button.ez-btn.ok.wide", { style: { marginTop: "10px" }, "data-k": "next", onclick: () => scr.close() }, t("qTry")),
   ], { dim: true, x: true });
+  dicaAberta = scr;
   return scr;
 }
 
@@ -306,7 +310,7 @@ function rota(no, ctx) {
       m.position.y = 2.1; m.castShadow = true; g.add(m);
       const poste = new THREE.Mesh(GEO.cyl, getMat("#cbd5e1"));
       poste.scale.set(0.12, 2.1, 0.12); poste.position.y = 1.05; g.add(poste);
-      return { p, x, z, g, m, feito: false };
+      return { p, x, z, g, m, feito: false, armado: true };
     });
     let passo = 0, erros = 0;
     const instrucao = () => ctx.L(pontos[passo] && pontos[passo].instrucao) || ctx.L(no.enunciado);
@@ -324,6 +328,7 @@ function rota(no, ctx) {
         mk.m.position.y = 2.1 + (i === passo ? Math.sin(tm * 3) * 0.18 : 0);
         mk.m.material.emissiveIntensity = i === passo ? 1.4 : 0.25;
         const d2 = (ctx.me.x - mk.x) ** 2 + (ctx.me.z - mk.z) ** 2;
+        if (d2 > 16) mk.armado = true;   // só conta de novo depois de se AFASTAR (> 4 m) do poste
         if (d2 > 9) return;        // ~3 m: o boneco pode ser empurrado por um objeto com colisão
         if (i === passo) {
           mk.feito = true; mk.m.visible = false; passo++;
@@ -333,7 +338,10 @@ function rota(no, ctx) {
             marcos.forEach((o) => ctx.world.scene.remove(o.g));
             resolve({ ok: true, acertos: pontos.length, erros, pontos: fator(erros) });
           } else { ctx.mostrarTarefa(instrucao(), () => t("qStepOf", { a: passo, b: pontos.length })); apontar(); }
-        } else if (i > passo) {
+        } else if (i > passo && mk.armado) {
+          // poste fora da ordem: UM erro e UMA dica por encostada (antes contava a cada quadro
+          // enquanto a criança ficava parada perto — nota despencava e as dicas empilhavam)
+          mk.armado = false;
           erros++;
           mostrarDica(ctx, no, Math.min(3, erros));
         }

@@ -25,7 +25,7 @@ export function openFinishScreen(o = {}) {
   const {
     gameId = "", icon = "🏆", title = "", subtitle = "",
     coins = 0, collectibles = [], nota = null, rows = [], buttons = null,
-    onClose, record = true, big = true,
+    onClose, record = true, big = true, festaMs,
   } = o;
 
   // grava no perfil ANTES de desenhar (a tela mostra o total já atualizado)
@@ -37,7 +37,7 @@ export function openFinishScreen(o = {}) {
     total = addCoins(coins);
   }
 
-  const party = celebrate({ big });
+  const party = celebrate({ big, ms: festaMs });   // festaMs: festa curta (ex.: tela que vai virar print)
   Audio.play("win");
 
   const nick = getNick();

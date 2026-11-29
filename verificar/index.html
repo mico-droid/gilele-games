@@ -153,11 +153,14 @@ button.zap{background:#22c55e;color:#052e16}
   <!-- ===================================================== 2. VER NOTAS -->
   <section class="card" id="notas">
     <h2 class="big2" data-t="secGrades">📊 Ver notas</h2>
-    <p data-t="gradesWhy">No fim do jogo, cada aluno recebe um código de 4 números. Esse código <b>carrega a nota</b>: print editado não muda nada, o que vale é o que sai daqui.</p>
+    <p data-t="gradesWhy">No fim do jogo, cada aluno recebe um código de 5 números. Esse código <b>carrega a nota</b>: print editado não muda nada, o que vale é o que sai daqui.</p>
 
     <label for="seg" data-t="lSeg">Código da sala</label>
     <input id="seg" maxlength="32" placeholder="CIENCIAS 3A.8" autocomplete="off">
     <button class="alt" id="limpar" data-t="clear">Esquecer o código da sala neste aparelho</button>
+
+    <label for="jogoN" data-t="lJogo">Jogo</label>
+    <select id="jogoN"><option value="cerrado">Expedição ao Cerrado — 3º ano</option></select>
 
     <label data-t="lModo">Quero ver</label>
     <div class="chips modo" id="modo">
@@ -168,8 +171,8 @@ button.zap{background:#22c55e;color:#052e16}
     <div id="pUm">
       <label for="nick" data-t="lNick">Apelido (igual ao que o aluno digitou)</label>
       <input id="nick" maxlength="14" placeholder="Zé" autocomplete="off">
-      <label for="cod" data-t="lCode">Código de 4 números</label>
-      <input id="cod" class="cod" maxlength="4" inputmode="numeric" placeholder="0000" autocomplete="off">
+      <label for="cod" data-t="lCode">Código de 5 números</label>
+      <input id="cod" class="cod" maxlength="5" inputmode="numeric" placeholder="00000" autocomplete="off">
       <button id="ver" data-t="btn">Ver a nota</button>
       <div id="res"></div>
       <div id="resSub"></div>
@@ -184,7 +187,7 @@ button.zap{background:#22c55e;color:#052e16}
       <button class="alt" id="copiar" data-t="copy" style="display:none">Copiar para a planilha</button>
     </div>
 
-    <div class="hint" data-t="limit">⚠️ Com 4 números, um código de outro aluno ou de outra sala costuma ser recusado — mas às vezes passa e mostra uma nota qualquer. Confira sempre o apelido junto com o código.</div>
+    <div class="hint" data-t="limit">⚠️ Código de outro aluno, de outra sala ou de outro jogo é recusado (só 1 em cada 100 chutes passa). Confira sempre o apelido junto com o código.</div>
   </section>
 
   <footer>
@@ -214,19 +217,19 @@ const S = {
     cabCurto: "Curto", cabLongo: "Longo", cabRabo: "Rabo", cabMarias: "Maria-chiquinha", cabCareca: "Careca", cabChanel: "Chanel", cabEspetado: "Espetado",
     cabCacheado: "Cacheado", cabCachLongo: "Cacheado longo", cabBlack: "Black power",
     fNormal: "Normal", fFeliz: "Feliz", fDebochada: "Debochada", fDebochado: "Debochado", fSeria: "Séria/brava", fSerio: "Sério/bravo",
-    secGrades: "📊 Ver notas", gradesWhy: "No fim do jogo, cada aluno recebe um código de 4 números. Esse código <b>carrega a nota</b>: print editado não muda nada, o que vale é o que sai daqui.",
+    secGrades: "📊 Ver notas", gradesWhy: "No fim do jogo, cada aluno recebe um código de 5 números. Esse código <b>carrega a nota</b>: print editado não muda nada, o que vale é o que sai daqui.",
     lSeg: "Código da sala", clear: "Esquecer o código da sala neste aparelho", lModo: "Quero ver",
     modoUm: "🧍 Um aluno", modoVarios: "👥 Vários de uma vez",
-    lNick: "Apelido (igual ao que o aluno digitou)", lCode: "Código de 4 números", btn: "Ver a nota",
+    lNick: "Apelido (igual ao que o aluno digitou)", lCode: "Código de 5 números", btn: "Ver a nota",
     listWhy: "Cole uma linha por aluno: <b>apelido e código</b>, separados por espaço, vírgula, ponto e vírgula ou tabulação. Dá para colar direto de uma planilha.",
     btnList: "Ver as notas", copy: "Copiar para a planilha",
-    limit: "⚠️ Com 4 números, um código de outro aluno ou de outra sala costuma ser recusado — mas às vezes passa e mostra uma nota qualquer. Confira sempre o apelido junto com o código.",
+    limit: "⚠️ Código de outro aluno, de outra sala ou de outro jogo é recusado (só 1 em cada 100 chutes passa). Confira sempre o apelido junto com o código.",
     digitoRuim: "⚠️ Esse código da sala não confere: o número depois do ponto não bate com o resto. Confira a digitação.",
-    digitoBom: "✅ Código da sala confere.", semDigito: "ℹ️ Código antigo, sem o número de conferência. Crie a sala de novo acima para o jogo poder avisar o aluno.",
+    digitoBom: "✅ Código da sala confere.", semDigito: "✏️ Falta o número do final, depois do ponto (ex.: CIENCIAS3A.8). Sem ele as notas não batem.",
     portal: "🏠 Gilelê Games", privacy: "🔒 Privacidade", foot: "Nada é enviado para nenhum servidor: a conta é feita aqui no seu navegador.",
-    nota: "Nota", invalido: "Código inválido", semSeg: "Digite primeiro o código da sala.", semCod: "Digite o código de 4 números.",
+    nota: "Nota", invalido: "Código inválido", semSeg: "Digite primeiro o código da sala.", semCod: "Digite o código de 5 números.",
     semNick: "Digite o apelido do aluno.", thNick: "Apelido", thCode: "Código", thNota: "Nota", copiado: "Copiado!",
-    ruim: "Confira o apelido e o código da sala.", provaTitulo: "📩 Resultado enviado pelo aluno", provaOk: "✅ Confere! {a} tirou {n} de verdade.", provaDif: "⚠️ Não confere: a mensagem diz {x}, mas o código mostra {n}. Vale a nota do código.", provaInv: "❌ O código não confere com este apelido e esta sala. Peça para o aluno mostrar a tela ou jogar de novo.", salaLink: "Sala do link: {s}.", salaOutra: "⚠️ Atenção: a sala do link ({s}) é diferente da sala salva neste aparelho ({m}). Se não for uma turma sua, desconfie.", vazio: "Cole a lista de apelidos e códigos.", linhaRuim: "linha sem código de 4 números" },
+    ruim: "Confira o apelido e o código da sala.", provaTitulo: "📩 Resultado enviado pelo aluno", provaOk: "✅ Confere! {a} tirou {n} de verdade.", provaDif: "⚠️ Não confere: a mensagem diz {x}, mas o código mostra {n}. Vale a nota do código.", provaInv: "❌ O código não confere com este apelido e esta sala. Peça para o aluno mostrar a tela ou jogar de novo.", salaLink: "ℹ️ Não há sala salva neste aparelho: usei a do link ({s}). Confira se é mesmo a sua turma.", salaOutra: "❌ Não vale: esse link é da sala {s}, e a sua sala salva é {m}. Se a turma for outra mesmo, troque o código da sala acima e confira de novo.", vazio: "Cole a lista de apelidos e códigos.", linhaRuim: "linha sem código de 5 números" },
   en: { h1: "Teachers' Area", sub: "Create your class room and read your students' grades. Everything stays in this browser: no sign-up, no password.",
     goCreate: "➕ Create a room", goGrades: "📊 See grades",
     secCreate: "➕ Create a room", createWhy: "Set up the room in 4 steps and get the link to send to your class.",
@@ -241,19 +244,19 @@ const S = {
     cabCurto: "Short", cabLongo: "Long", cabCareca: "Bald", cabRabo: "Ponytail", cabMarias: "Pigtails", cabChanel: "Bob", cabEspetado: "Spiky",
     cabCacheado: "Curly", cabCachLongo: "Long curly", cabBlack: "Afro",
     fNormal: "Normal", fFeliz: "Happy", fDebochada: "Smug", fDebochado: "Smug", fSeria: "Serious/stern", fSerio: "Serious/stern",
-    secGrades: "📊 See grades", gradesWhy: "At the end of the game each student gets a 4-digit code. That code <b>carries the grade</b>: an edited screenshot changes nothing, what counts is what comes out here.",
+    secGrades: "📊 See grades", gradesWhy: "At the end of the game each student gets a 5-digit code. That code <b>carries the grade</b>: an edited screenshot changes nothing, what counts is what comes out here.",
     lSeg: "Room code", clear: "Forget the room code on this device", lModo: "I want to see",
     modoUm: "🧍 One student", modoVarios: "👥 Several at once",
-    lNick: "Nickname (exactly as the student typed it)", lCode: "4-digit code", btn: "Read the grade",
+    lNick: "Nickname (exactly as the student typed it)", lCode: "5-digit code", btn: "Read the grade",
     listWhy: "Paste one line per student: <b>nickname and code</b>, separated by space, comma, semicolon or tab. You can paste straight from a spreadsheet.",
     btnList: "Read the grades", copy: "Copy for the spreadsheet",
-    limit: "⚠️ With 4 digits, a code from another student or another room is usually rejected — but sometimes it passes and shows a random grade. Always check the nickname along with the code.",
+    limit: "⚠️ A code from another student, room or game is rejected (only about 1 guess in 100 gets through). Always check the nickname along with the code.",
     digitoRuim: "⚠️ That room code doesn't check out: the number after the dot doesn't match the rest. Check the typing.",
-    digitoBom: "✅ Room code checks out.", semDigito: "ℹ️ Old code, without the check number. Create the room again above so the game can warn the student.",
+    digitoBom: "✅ Room code checks out.", semDigito: "✏️ The number at the end, after the dot, is missing (e.g. SCIENCE3A.8). Without it grades won't match.",
     portal: "🏠 Gilelê Games", privacy: "🔒 Privacy", foot: "Nothing is sent to any server: the maths happens in your browser.",
-    nota: "Grade", invalido: "Invalid code", semSeg: "Type the room code first.", semCod: "Type the 4-digit code.",
+    nota: "Grade", invalido: "Invalid code", semSeg: "Type the room code first.", semCod: "Type the 5-digit code.",
     semNick: "Type the student's nickname.", thNick: "Nickname", thCode: "Code", thNota: "Grade", copiado: "Copied!",
-    ruim: "Check the nickname and the room code.", provaTitulo: "📩 Result sent by the student", provaOk: "✅ It checks out! {a} really got {n}.", provaDif: "⚠️ It doesn't match: the message says {x}, but the code shows {n}. The code's grade is the one that counts.", provaInv: "❌ The code doesn't match this nickname and room. Ask the student to show the screen or play again.", salaLink: "Room in the link: {s}.", salaOutra: "⚠️ Careful: the room in the link ({s}) is different from the room saved on this device ({m}). If it isn't one of your classes, be suspicious.", vazio: "Paste the list of nicknames and codes.", linhaRuim: "line without a 4-digit code" },
+    ruim: "Check the nickname and the room code.", provaTitulo: "📩 Result sent by the student", provaOk: "✅ It checks out! {a} really got {n}.", provaDif: "⚠️ It doesn't match: the message says {x}, but the code shows {n}. The code's grade is the one that counts.", provaInv: "❌ The code doesn't match this nickname and room. Ask the student to show the screen or play again.", salaLink: "ℹ️ No room saved on this device: I used the one in the link ({s}). Check it really is your class.", salaOutra: "❌ Not valid: this link is from room {s}, and your saved room is {m}. If it really is another class, change the room code above and check again.", vazio: "Paste the list of nicknames and codes.", linhaRuim: "line without a 5-digit code" },
   es: { h1: "Área de Maestros", sub: "Crea la sala de tu clase y mira las notas de los alumnos. Todo queda en este navegador: sin registro y sin contraseña.",
     goCreate: "➕ Crea una sala", goGrades: "📊 Ver notas",
     secCreate: "➕ Crea una sala", createWhy: "En 4 pasos armas la sala y recibes el enlace para mandar a la clase.",
@@ -268,19 +271,19 @@ const S = {
     cabCurto: "Corto", cabLongo: "Largo", cabCareca: "Calvo", cabRabo: "Coleta", cabMarias: "Coletas", cabChanel: "Bob", cabEspetado: "Punta",
     cabCacheado: "Rizado", cabCachLongo: "Rizado largo", cabBlack: "Afro",
     fNormal: "Normal", fFeliz: "Feliz", fDebochada: "Burlona", fDebochado: "Burlón", fSeria: "Seria/brava", fSerio: "Serio/bravo",
-    secGrades: "📊 Ver notas", gradesWhy: "Al final del juego cada alumno recibe un código de 4 números. Ese código <b>lleva la nota</b>: una captura editada no cambia nada, vale lo que sale de aquí.",
+    secGrades: "📊 Ver notas", gradesWhy: "Al final del juego cada alumno recibe un código de 5 números. Ese código <b>lleva la nota</b>: una captura editada no cambia nada, vale lo que sale de aquí.",
     lSeg: "Código de la sala", clear: "Olvidar el código de la sala en este aparato", lModo: "Quiero ver",
     modoUm: "🧍 Un alumno", modoVarios: "👥 Varios a la vez",
-    lNick: "Apodo (igual al que escribió el alumno)", lCode: "Código de 4 números", btn: "Ver la nota",
+    lNick: "Apodo (igual al que escribió el alumno)", lCode: "Código de 5 números", btn: "Ver la nota",
     listWhy: "Pega una línea por alumno: <b>apodo y código</b>, separados por espacio, coma, punto y coma o tabulación. Puedes pegar directo de una planilla.",
     btnList: "Ver las notas", copy: "Copiar para la planilla",
-    limit: "⚠️ Con 4 números, un código de otro alumno o de otra sala suele ser rechazado — pero a veces pasa y muestra una nota cualquiera. Revisa siempre el apodo junto con el código.",
+    limit: "⚠️ Un código de otro alumno, de otra sala o de otro juego es rechazado (solo pasa 1 de cada 100 intentos). Revisa siempre el apodo junto con el código.",
     digitoRuim: "⚠️ Ese código de sala no cuadra: el número después del punto no coincide con el resto. Revisa lo escrito.",
-    digitoBom: "✅ El código de la sala cuadra.", semDigito: "ℹ️ Código antiguo, sin el número de control. Crea la sala de nuevo arriba para que el juego pueda avisar al alumno.",
+    digitoBom: "✅ El código de la sala cuadra.", semDigito: "✏️ Falta o número do final, depois do ponto (ex.: CIENCIAS3A.8). Sem ele as notas não batem.",
     portal: "🏠 Gilelê Games", privacy: "🔒 Privacidad", foot: "Nada se envía a ningún servidor: la cuenta se hace en tu navegador.",
-    nota: "Nota", invalido: "Código no válido", semSeg: "Escribe primero el código de la sala.", semCod: "Escribe el código de 4 números.",
+    nota: "Nota", invalido: "Código no válido", semSeg: "Escribe primero el código de la sala.", semCod: "Escribe el código de 5 números.",
     semNick: "Escribe el apodo del alumno.", thNick: "Apodo", thCode: "Código", thNota: "Nota", copiado: "¡Copiado!",
-    ruim: "Revisa el apodo y el código de la sala.", provaTitulo: "📩 Resultado enviado por el alumno", provaOk: "✅ ¡Cuadra! {a} sacó {n} de verdad.", provaDif: "⚠️ No cuadra: el mensaje dice {x}, pero el código muestra {n}. Vale la nota del código.", provaInv: "❌ El código no cuadra con este apodo y esta sala. Pide al alumno que muestre la pantalla o juegue de nuevo.", salaLink: "Sala del enlace: {s}.", salaOutra: "⚠️ Atención: la sala del enlace ({s}) es distinta de la sala guardada en este aparato ({m}). Si no es una clase tuya, desconfía.", vazio: "Pega la lista de apodos y códigos.", linhaRuim: "línea sin código de 4 números" },
+    ruim: "Revisa el apodo y el código de la sala.", provaTitulo: "📩 Resultado enviado por el alumno", provaOk: "✅ ¡Cuadra! {a} sacó {n} de verdad.", provaDif: "⚠️ No cuadra: el mensaje dice {x}, pero el código muestra {n}. Vale la nota del código.", provaInv: "❌ El código no cuadra con este apodo y esta sala. Pide al alumno que muestre la pantalla o juegue de nuevo.", salaLink: "ℹ️ No hay sala guardada en este aparato: usé la del enlace ({s}). Revisa que sea tu clase.", salaOutra: "❌ No vale: este enlace es de la sala {s} y tu sala guardada es {m}. Si de verdad es otra clase, cambia el código de la sala arriba y revisa de nuevo.", vazio: "Pega la lista de apodos y códigos.", linhaRuim: "línea sin código de 5 números" },
 };
 const KEY_LANG = "gilele:lang", KEY_SEC = "gilele:qSegredo", KEY_BASE = "gilele:profBase";
 const ls = { get(k, d = "") { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } },
@@ -333,8 +336,8 @@ $("ver").onclick = () => {
   const apelido = $("nick").value.trim();
   if (!apelido) { dizer("—", "bad", T("semNick")); $("nick").focus(); return; }
   const codigo = $("cod").value.trim();
-  if (codigo.length !== 4) { dizer("—", "bad", T("semCod")); $("cod").focus(); return; }
-  const r = lerCodigo({ codigo, apelido, segredo });
+  if (codigo.replace(/\D/g, "").length !== 5) { dizer("—", "bad", T("semCod")); $("cod").focus(); return; }
+  const r = lerCodigo({ codigo, apelido, segredo, jogo: $("jogoN").value });
   if (r.ok) dizer(T("nota") + " " + virg(r.nota), "ok", apelido);
   else dizer(T("invalido"), "bad", T("ruim"));
 };
@@ -352,16 +355,16 @@ $("verLista").onclick = () => {
   tb.innerHTML = `<thead><tr><th>${T("thNick")}</th><th>${T("thCode")}</th><th>${T("thNota")}</th></tr></thead>`;
   const body = document.createElement("tbody");
   for (const l of linhas) {
-    // apelido + código: o código é o último grupo de 4 dígitos da linha
-    const m = l.match(/^(.*?)[\s,;\t]+(\d{4})\s*$/) || l.match(/^(\d{4})[\s,;\t]+(.*)$/);
+    // apelido + código: o código é o último grupo de 5 dígitos da linha
+    const m = l.match(/^(.*?)[\s,;\t]+(\d{5})\s*$/) || l.match(/^(\d{5})[\s,;\t]+(.*)$/);
     let apelido = "", codigo = "";
-    if (m && /^\d{4}$/.test(m[2])) { apelido = m[1].replace(/[,;\t]+$/, "").trim(); codigo = m[2]; }
+    if (m && /^\d{5}$/.test(m[2])) { apelido = m[1].replace(/[,;\t]+$/, "").trim(); codigo = m[2]; }
     else if (m) { apelido = m[2].trim(); codigo = m[1]; }
     const tr = document.createElement("tr");
     if (!codigo || !apelido) {
       tr.innerHTML = `<td>${l.replace(/[<>&]/g, "")}</td><td>—</td><td class="bad">${T("linhaRuim")}</td>`;
     } else {
-      const r = lerCodigo({ codigo, apelido, segredo });
+      const r = lerCodigo({ codigo, apelido, segredo, jogo: $("jogoN").value });
       const nota = r.ok ? virg(r.nota) : T("invalido");
       tr.innerHTML = `<td>${apelido.replace(/[<>&]/g, "")}</td><td>${codigo}</td>` +
         (r.ok ? `<td class="n">${nota}</td>` : `<td class="bad">${nota}</td>`);
@@ -503,7 +506,7 @@ function conferirSeg() {
   if (!v) { el.textContent = ""; return; }
   const r = conferirCodigoTurma(v);
   if (!r.ok && r.erro === "digito") { el.textContent = T("digitoRuim"); el.style.color = "var(--bad)"; }
-  else if (r.semDigito) { el.textContent = T("semDigito"); el.style.color = "var(--mut)"; }
+  else if (!r.ok && r.erro === "semDigito") { el.textContent = T("semDigito"); el.style.color = "var(--bad)"; }
   else { el.textContent = T("digitoBom"); el.style.color = "var(--ok)"; }
 }
 
@@ -532,26 +535,34 @@ $("zapLink").onclick = () => {
 // A nota do link é só o que o aluno ALEGA: a nota de verdade sai do código, recalculada aqui.
 function conferirLinkDoAluno() {
   const q = new URLSearchParams(location.search);
-  const cod = (q.get("cod") || "").replace(/\D/g, "").slice(0, 4);
+  const cod = (q.get("cod") || "").replace(/\D/g, "").slice(0, 5);
   if (!cod) return;
   const apelido = (q.get("apelido") || "").slice(0, 14), salaLink = (q.get("sala") || "").slice(0, 32);
+  const jogo = (q.get("jogo") || "").replace(/[^a-z0-9-]/gi, "");
+  if (jogo && [...$("jogoN").options].some((o) => o.value === jogo)) $("jogoN").value = jogo;
   const alegada = parseFloat(q.get("nota"));
   const minha = ls.get(KEY_SEC, "").trim();
-  const sala = salaLink || minha;
+  // Vale a sala SALVA neste aparelho (teste de 29/11/2026: o aluno que inventava a própria sala mandava
+  // um link que aparecia como "✅ Confere"). A sala do link só é usada quando não há sala salva —
+  // e aí a página pede para a professora conferir se é mesmo a turma dela.
+  const outraSala = !!(minha && salaLink && normSecret(minha) !== normSecret(salaLink));
+  const sala = minha || salaLink;
   $("seg").value = sala; conferirSeg();          // só no campo: não troca a sala salva da professora
   modo("um"); $("nick").value = apelido; $("cod").value = cod;
   const fmt = (k, o) => T(k).replace(/\{(\w)\}/g, (_, c) => o[c] ?? "");
-  const r = lerCodigo({ codigo: cod, apelido, segredo: sala });
-  $("ver").click();
+  const r = lerCodigo({ codigo: cod, apelido, segredo: sala, jogo: $("jogoN").value });
   const linhas = ["<b>" + T("provaTitulo") + "</b>"];
   const esc = (x) => String(x).replace(/[<>&"]/g, "");
-  if (!r.ok) linhas.push(T("provaInv"));
-  else if (Number.isFinite(alegada) && Math.abs(alegada - r.nota) > 0.05) linhas.push(fmt("provaDif", { x: virg(alegada), n: virg(r.nota) }));
-  else linhas.push(fmt("provaOk", { a: esc(apelido), n: virg(r.nota) }));
-  if (minha && salaLink && normSecret(minha) !== normSecret(salaLink)) linhas.push(fmt("salaOutra", { s: esc(salaLink), m: esc(minha) }));
-  else if (salaLink) linhas.push(fmt("salaLink", { s: esc(salaLink) }));
+  if (outraSala) { dizer(T("invalido"), "bad", ""); linhas.push(fmt("salaOutra", { s: esc(salaLink), m: esc(minha) })); }
+  else {
+    $("ver").click();
+    if (!r.ok) linhas.push(T("provaInv"));
+    else if (Number.isFinite(alegada) && Math.abs(alegada - r.nota) > 0.05) linhas.push(fmt("provaDif", { x: virg(alegada), n: virg(r.nota) }));
+    else linhas.push(fmt("provaOk", { a: esc(apelido), n: virg(r.nota) }));
+    if (!minha && salaLink) linhas.push(fmt("salaLink", { s: esc(salaLink) }));
+  }
   const el = $("prova"); el.innerHTML = linhas.join("<br>"); el.hidden = false;
-  el.style.borderLeftColor = !r.ok ? "var(--bad)" : (Number.isFinite(alegada) && Math.abs(alegada - r.nota) > 0.05 ? "var(--am)" : "var(--ok)");
+  el.style.borderLeftColor = (outraSala || !r.ok) ? "var(--bad)" : (Number.isFinite(alegada) && Math.abs(alegada - r.nota) > 0.05 ? "var(--am)" : "var(--ok)");
   setTimeout(() => $("notas").scrollIntoView({ behavior: "smooth", block: "start" }), 50);
 }
 
