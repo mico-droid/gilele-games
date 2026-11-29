@@ -275,15 +275,18 @@ export function buildTerrain(world, phys, sc) {
     const m = new THREE.Mesh(new THREE.CircleGeometry(1.6 + (i % 5) * 0.7, 14), getMat(0xa08255));
     m.rotation.x = -Math.PI / 2; m.rotation.z = a;
     m.scale.set(1 + (i % 3) * 0.5, 0.7 + (i % 4) * 0.25, 1);    // manchas irregulares, não discos
-    m.position.set(x, 0.035, z); m.receiveShadow = true; world.scene.add(m);
+    m.position.set(x, sc.heightAt(x, z) + 0.035, z); m.receiveShadow = true; world.scene.add(m);
   }
 
   // CAMINHO DA TRILHA: é a pista que a criança segue, então tem de saltar aos olhos.
   // São três camadas — uma borda clara larga, a pista de terra batida por cima, e
   // pedrinhas nas laterais de 8 em 8 metros, como numa trilha de parque de verdade.
   const CURVA = [[0, 22], [0, 14], [1, 0], [-1, -14], [0, -30], [2, -44], [-1, -58], [0, -74], [1, -90], [0, -104], [1, -116], [0, -126]];
-  sc.path(CURVA, { width: 5.0, color: 0xe8d7a6, y: 0.025 });     // borda clara (contorno)
-  sc.path(CURVA, { width: 3.6, color: 0xc2691f, y: 0.05 });      // pista de terra batida
+  // As duas camadas SEGUEM O RELEVO (o `y` é a altura acima do chão). Plana, a pista sumia
+  // embaixo do capim entre z ≈ −4 e z ≈ −72, onde o terreno sobe até 0,36 — era esse o
+  // "caminho que não vai até o fim" (achado jogando, 29/11/2026).
+  sc.path(CURVA, { width: 5.0, color: 0xe8d7a6, y: 0.04 });      // borda clara (contorno)
+  sc.path(CURVA, { width: 3.6, color: 0xc2691f, y: 0.08 });      // pista de terra batida
   // marcos das laterais: a pista fica legível mesmo de longe e no modo Leve
   for (let i = 0; i < CURVA.length - 1; i++) {
     const [x0, z0] = CURVA[i], [x1, z1] = CURVA[i + 1];
@@ -292,7 +295,7 @@ export function buildTerrain(world, phys, sc) {
       const t2 = (k + 0.5) / n, px = x0 + (x1 - x0) * t2, pz = z0 + (z1 - z0) * t2;
       for (const lado of [-1, 1]) {
         const m = new THREE.Mesh(GEO.sphere, getMat(0xe9e2d2));
-        m.scale.set(0.34, 0.22, 0.34); m.position.set(px + lado * 2.3, 0.1, pz);
+        m.scale.set(0.34, 0.22, 0.34); m.position.set(px + lado * 2.3, sc.heightAt(px + lado * 2.3, pz) + 0.1, pz);
         m.castShadow = true; world.scene.add(m);
       }
     }
@@ -302,7 +305,8 @@ export function buildTerrain(world, phys, sc) {
   sc.water({ size: 1200, y: -6, kill: false });
   sc.pond({ x: -14, z: -44, r: 7, color: CORES.agua });
   for (let i = 0; i < 9; i++) PROPS.buriti(world, phys, -20 + Math.sin(i) * 6, -36 - i * 3.2, { h: 5 + (i % 3) });
-  sc.bridge([-6, -46], [6, -46], { width: 3.6 });
+  // passarela da vereda NO SENTIDO da pista (antes cruzava a pista de lado, com corrimão na frente)
+  sc.bridge([1.7, -43], [0.6, -50], { width: 3.6 });
 
   // campo sujo (trecho 1): capim, cupinzeiros e árvore baixa e torta, bem espaçada
   for (let i = 0; i < 22; i++) PROPS.capim(world, phys, -26 + (i * 7) % 52, 12 - (i * 5) % 38);

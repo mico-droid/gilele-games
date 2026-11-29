@@ -17,7 +17,7 @@ import {
   addStrings, t, getLang, onLangChange, h, screen, toast, openSettings, openRoomPanel, roomPill,
   openQuickChat, chatText, homeScreen, createCoins, addSign, addGate, createPickups,
   createNPC, createCrowd, openNpcTalk, Audio, registerPWA, initGTM, track, rewardPop, createGuide,
-  getNick, setNick, addLabel, disposeSprite,
+  getNick, setNick, addLabel, disposeSprite, createMissionPanel,
 } from "./ez.js";
 import { runChallenge } from "./quest/challenges.js";
 import { createGrade, openConclusao, getApelido, setApelido, getSegredo, setSegredo } from "./quest/grade.js";
@@ -32,6 +32,7 @@ addStrings({
     qFit: "Encaixe cada peça", qCombine: "Junte as peças", qHere: "aqui", qPickFirst: "Toque numa peça primeiro.",
     qGate: "Portão", qGoGate: "🚪 Vá até o portão", qGateOpen: "O portão abriu! 🎉", qGateShut: "O portão só abre com a resposta certa.",
     qRead: "📖 Leia as placas e examine as coisas ({a}/{b})", qReadShort: "{a}/{b} placas", qStepOf: "{a} de {b}", qLocked: "🔒 {a} — é mais pra frente!", qFinishFirst: "Termine primeiro: {a}", qPlan: "A trilha tem estas paradas:", qTalk: "💬 Conversar", qLook: "🔍 Examinar",
+    qWhyLearn: "Para aprender a {a}.", qWhyGate: "O portão só abre com a resposta certa — e aí o caminho continua!", qGateOf: "🚪 Portão: {a}", qReadDo: "Ache as placas com ❗ e leia todas", qGoGateDo: "Siga a seta até o portão", qPhStep: "Trecho {a} de {b}", qPhGate: "Portão {a} de {b}",
     qNote: "Nota", qCode: "Código", qNoSecret: "Sem o código da turma não dá para gerar o código da nota.",
     qLearned: "Você aprendeu", qReview: "Para rever em casa", qReviewGen: "vale olhar a placa deste trecho de novo.",
     qDone: "Trilha completa!", qDoneSub: "Mostre o código para a professora.", qAgain: "Jogar de novo",
@@ -51,6 +52,7 @@ addStrings({
     qFit: "Fit each piece", qCombine: "Combine the pieces", qHere: "here", qPickFirst: "Tap a piece first.",
     qGate: "Gate", qGoGate: "🚪 Go to the gate", qGateOpen: "The gate opened! 🎉", qGateShut: "The gate only opens with the right answer.",
     qRead: "📖 Read the signs and examine things ({a}/{b})", qReadShort: "{a}/{b} signs", qStepOf: "{a} of {b}", qLocked: "🔒 {a} — that's further ahead!", qFinishFirst: "Finish this first: {a}", qPlan: "The trail has these stops:", qTalk: "💬 Talk", qLook: "🔍 Examine",
+    qWhyLearn: "To learn to {a}.", qWhyGate: "The gate only opens with the right answer — then the trail goes on!", qGateOf: "🚪 Gate: {a}", qReadDo: "Find the signs with ❗ and read them all", qGoGateDo: "Follow the arrow to the gate", qPhStep: "Part {a} of {b}", qPhGate: "Gate {a} of {b}",
     qNote: "Grade", qCode: "Code", qNoSecret: "Without the class code we can't build your grade code.",
     qLearned: "You learned", qReview: "To review at home", qReviewGen: "worth reading this part's sign again.",
     qDone: "Trail complete!", qDoneSub: "Show the code to your teacher.", qAgain: "Play again",
@@ -70,6 +72,7 @@ addStrings({
     qFit: "Encaja cada pieza", qCombine: "Junta las piezas", qHere: "aquí", qPickFirst: "Toca una pieza primero.",
     qGate: "Portón", qGoGate: "🚪 Ve hasta el portón", qGateOpen: "¡El portón se abrió! 🎉", qGateShut: "El portón solo se abre con la respuesta correcta.",
     qRead: "📖 Lee los carteles y examina las cosas ({a}/{b})", qReadShort: "{a}/{b} carteles", qStepOf: "{a} de {b}", qLocked: "🔒 {a} — ¡eso es más adelante!", qFinishFirst: "Termina primero: {a}", qPlan: "El sendero tiene estas paradas:", qTalk: "💬 Hablar", qLook: "🔍 Examinar",
+    qWhyLearn: "Para aprender a {a}.", qWhyGate: "El portón solo se abre con la respuesta correcta — ¡y el camino sigue!", qGateOf: "🚪 Portón: {a}", qReadDo: "Busca los carteles con ❗ y léelos todos", qGoGateDo: "Sigue la flecha hasta el portón", qPhStep: "Parte {a} de {b}", qPhGate: "Portón {a} de {b}",
     qNote: "Nota", qCode: "Código", qNoSecret: "Sin el código de la clase no se puede generar el código de la nota.",
     qLearned: "Aprendiste", qReview: "Para repasar en casa", qReviewGen: "vale mirar el cartel de esta parte otra vez.",
     qDone: "¡Sendero completo!", qDoneSub: "Muestra el código a tu maestra.", qAgain: "Jugar otra vez",
@@ -230,6 +233,9 @@ export async function runQuest(cfg = {}) {
   const descobertas = createPickups(world);
   // guia da missão: caixinha sobre a cabeça + seta + facho de luz no lugar
   const guia = createGuide(world, { cam, jogador: () => me });
+  // painel fixo de missão (o mesmo do Apagão): UMA missão por vez, o que fazer e por quê,
+  // e a lista ✅ feita / ▶ agora / ⬜ a fazer. A seta e o facho do guia apontam para ela.
+  const painel = createMissionPanel({ topo: () => { const top = document.querySelector(".ez-hud .ez-top"); return top ? top.getBoundingClientRect().bottom + 8 : 64; } });
 
   // ---------------------------------------------------------------- bots e mundo vivo
   const bots = [];
@@ -371,6 +377,41 @@ export async function runQuest(cfg = {}) {
     if (aoVer) aoVer();
   }
 
+  // ---------------------------------------------------------------- painel de missão
+  // As missões são os nós "trecho" e "desafio", na ordem do JSON (nada fixo no código).
+  const missoes = nos.filter((n) => n.tipo === "trecho" || n.tipo === "desafio");
+  const trechos = nos.filter((n) => n.tipo === "trecho"), desafios = nos.filter((n) => n.tipo === "desafio");
+  const feitas = new Set();
+  const minuscula = (s) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : "");
+  /** Nome curto de cada missão na lista. Desafio sem título vira "🚪 Portão: <trecho anterior>". */
+  function nomeMissao(n) {
+    if (n.tipo === "trecho") return L(n.titulo) || t("qChallenge");
+    if (n.titulo) return L(n.titulo);
+    const ant = nos.slice(0, nos.indexOf(n)).reverse().find((x) => x.tipo === "trecho");
+    return t("qGateOf", { a: ant ? L(ant.titulo) : t("qChallenge") });
+  }
+  /** "Por quê" da missão: campo `porque` do JSON; senão, o objetivo que ela ensina/cobra. */
+  function porqueMissao(n) {
+    if (n.porque) return L(n.porque);
+    if (n.tipo === "desafio") return t("qWhyGate");
+    const ob = objetivos.find((o) => o.id === ((n.ensina || [])[0] || {}).obj);
+    return ob ? t("qWhyLearn", { a: minuscula(L(ob.descricao || ob.desc)) }) : "";
+  }
+  /** Atualiza o painel para a missão `no`. `oque` e `passo` mudam durante a missão. */
+  function missaoPainel(no, { oque, passo } = {}) {
+    const k = missoes.indexOf(no);
+    painel.set({
+      id: (no.id || k) + "",
+      fase: no.tipo === "trecho" ? t("qPhStep", { a: trechos.indexOf(no) + 1, b: trechos.length })
+                                 : t("qPhGate", { a: desafios.indexOf(no) + 1, b: desafios.length }),
+      n: k + 1, total: missoes.length,
+      oque: oque || (no.tipo === "desafio" ? L(no.enunciado) : t("qReadDo")),
+      porque: porqueMissao(no), passo,
+      lista: missoes.map((m) => ({ txt: nomeMissao(m), estado: feitas.has(m) ? "ok" : m === no ? "agora" : "falta" })),
+    });
+  }
+  let passoVisto = "";
+
   // ---------------------------------------------------------------- percurso
   function esperar(cond) {
     return new Promise((resolve) => {
@@ -390,9 +431,10 @@ export async function runQuest(cfg = {}) {
     const nTrechos = nos.filter((n) => n.tipo === "trecho").length;
     setObj(t("qStep", { a: i, b: nTrechos }));
     missaoAtual = L(no.titulo) || t("qStep", { a: i, b: nTrechos });
+    missaoPainel(no);
     if (no.cartoes && no.cartoes.length) await cartoes(no.cartoes, { icon: no.icone || "🗒️", titulo: L(no.titulo) });
     const meus = pontosEnsino.filter((p) => p.no === no);
-    if (!meus.length) return;
+    if (!meus.length) { feitas.add(no); return; }
     const vistos = () => meus.filter((p) => p.visto).length;
     /** Aponta para a placa mais perto que ainda não foi lida. */
     const apontar = () => {
@@ -410,6 +452,7 @@ export async function runQuest(cfg = {}) {
     const offApontar = onFrame(() => { if (++quadro % 30 === 0) apontar(); });
     await esperar(() => vistos() >= meus.length);
     offApontar(); aoVer = null; esconderTarefa();
+    feitas.add(no);
     Audio.play("cp");
   }
   let quadro = 0;
@@ -420,10 +463,12 @@ export async function runQuest(cfg = {}) {
     // o portão é a chave física: o aluno vai até ele e só passa com a resposta certa
     missaoAtual = L(no.enunciado) || t("qChallenge");
     mostrarTarefa(t("qGoGate"), null);
+    missaoPainel(no, { oque: t("qGoGateDo") + ": " + (L(no.enunciado) || t("qChallenge")) });
     guia.missao({ x: pos[0], z: pos[1], r: 5, texto: t("qGate") + " · " + (L(no.enunciado) || "") });
     await esperar(() => (me.x - pos[0]) ** 2 + (me.z - pos[1]) ** 2 < 30);
     esconderTarefa();
     guia.missao({ x: pos[0], z: pos[1], r: 5, texto: L(no.enunciado) || t("qChallenge") });
+    missaoPainel(no);
     ctxDesafio.zone = { x: (no.centro || pos)[0], z: (no.centro || pos)[1] };
     // desafio de MUNDO (coleta, rota): o boneco continua andando. Desafio de TELA: ele para.
     const deMundo = DESAFIO_MUNDO.includes(no.desafio);
@@ -431,6 +476,7 @@ export async function runQuest(cfg = {}) {
     const res = await runChallenge(no, ctxDesafio);
     if (!deMundo) pausarEntrada(false);
     grade.add(no, res);
+    feitas.add(no);
     if (g) g.open();
     guia.missao(null);
     toast(t("qGateOpen"), 2400, true);
@@ -481,7 +527,7 @@ export async function runQuest(cfg = {}) {
   }
 
   function terminar() {
-    playing = false; input.setVisible(false); esconderTarefa(); guia.missao(null);
+    playing = false; input.setVisible(false); esconderTarefa(); guia.missao(null); painel.mostrar(false);
     track("game_end", { result: "win", score: grade.nota });
     const cumpridos = objetivos.filter((o) => grade.itens.some((i) => i.obj === o.id));
     openConclusao({
@@ -495,7 +541,7 @@ export async function runQuest(cfg = {}) {
   // ---------------------------------------------------------------- telas
   let titulo = null;
   function telaInicial() {
-    playing = false; hud.classList.add("ez-hidden"); input.setVisible(false);
+    playing = false; hud.classList.add("ez-hidden"); input.setVisible(false); painel.mostrar(false);
     titulo = homeScreen({
       icon, title: L(T.titulo), subtitle: L(T.missao),
       look: me.ch.look, onLook: (lk) => me.setLook(lk),
@@ -559,6 +605,8 @@ export async function runQuest(cfg = {}) {
 
   function comecar() {
     playing = true; hud.classList.remove("ez-hidden"); input.setVisible(true); world.setPaused(false);
+    painel.mostrar(true);
+    olharParaTrilha();
     Audio.init(); track("game_start", { mode: gameId, multiplayer: room.connected ? 1 : 0 });
     percorrer();
   }
@@ -577,7 +625,21 @@ export async function runQuest(cfg = {}) {
   }
   function retomar() { playing = true; world.setPaused(false); input.setVisible(true); }
   onAppHide(() => { if (playing) pausar(); });
-  onLangChange(() => { updCoin(); atualizarTarefa(); });
+  onLangChange(() => { updCoin(); atualizarTarefa(); if (atual && missoes.includes(atual)) missaoPainel(atual); });
+
+  /**
+   * A criança nasce OLHANDO PARA A TRILHA (para o 1º trecho). Antes a câmera começava no
+   * padrão do motor (olhando para +z), ou seja, de costas para o caminho: ela via o pedaço
+   * de pista atrás da entrada acabar a 14 m e achava que a trilha terminava ali.
+   */
+  function olharParaTrilha() {
+    const prim = nos.find((n) => n.tipo === "trecho" || n.tipo === "desafio");
+    const alvo = prim && (prim.centro || prim.portao);
+    if (!alvo || !cam.state) return;
+    const dx = alvo[0] - spawn.x, dz = alvo[1] - spawn.z;
+    if (dx * dx + dz * dz < 1) return;
+    cam.state.yaw = Math.atan2(-dx, -dz);   // frente da câmera = (−sen yaw, −cos yaw)
+  }
 
   // ---------------------------------------------------------------- loop
   world.onUpdate((dt, tm) => {
@@ -641,18 +703,25 @@ export async function runQuest(cfg = {}) {
     if (avisoT > 0) avisoT -= dt;
     for (const fn of frameFns.slice()) fn(dt, tm);
     guia.ligar(playing); guia.update();
+    // a subetapa ("2 de 5") que o guia mostra vai também para o painel
+    const ps = guia.alvo && guia.alvo.passo ? guia.alvo.passo.feito + "/" + guia.alvo.passo.total : "";
+    if (ps !== passoVisto && atual && missoes.includes(atual) && painel.missao) {
+      passoVisto = ps;
+      painel.set(Object.assign({}, painel.missao, { passo: guia.alvo && guia.alvo.passo }));
+    }
     input.endFrame();
   });
 
   world.start();
   me.respawn(spawn);
+  olharParaTrilha();
   cam.update(0.016, me.body);
   if (room.autoJoin()) toast(t("mpConnecting"));
   telaInicial();
 
   // atalhos para testar no console (padrão do repo)
   window.GAME = {
-    world, phys, me, cam, input, room, bots, povo, album, grade, trilha: T, nos, portoes, pontosEnsino,
+    world, phys, me, cam, input, room, bots, povo, album, grade, trilha: T, nos, portoes, pontosEnsino, painel, guia,
     get atual() { return atual ? (atual.id || atual.tipo) : null; },
     get estado() { return { playing, lendo, telas: document.querySelectorAll('.ez-screen').length, pausado: world.paused }; },
     pular: () => { pontosEnsino.forEach((p) => { p.visto = true; if (p.marca) { disposeSprite(p.marca); p.marca = null; } }); },

@@ -2,7 +2,7 @@
 //   import { THREE, createWorld, createPhysics, createBody, Character, ... } from "../../engine/ez.js";
 import * as THREE from "./three.js";
 export { THREE };
-export const VERSION = "0.7.2";
+export const VERSION = "0.8.0";
 export * from "./core.js";
 export * from "./storage.js";
 export * from "./i18n.js";
@@ -31,3 +31,4 @@ export * from "./pickups.js";    // objetos para encontrar e colecionáveis
 export * from "./profile.js";    // perfil local do jogador (moedas, jogos, notas)
 export * from "./finish.js";     // tela de comemoração final
 export * from "./guide.js";      // caixinha da missão sobre a cabeça + seta + facho de luz
+export * from "./mission-panel.js"; // painel fixo de missão (o que fazer, por quê, lista ✅/▶/⬜)

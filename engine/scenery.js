@@ -82,6 +82,7 @@ export function createScenery(world, phys, opt = {}) {
   const live = [];          // { r2, fn(dt, d2, px,py,pz) } animados perto do jogador
   const always = [];        // animados sempre (nuvens, pássaros, moinho)
   const root = new THREE.Group(); scene.add(root);
+  let relevo = null;   // parâmetros do chão com relevo (para heightAt)
   const light = GFX.level;  // 0 leve · 1 equilibrado · 2 bonito
   const DENS = opt.density ?? (isMobile ? 0.6 : 1);
 
@@ -93,6 +94,7 @@ export function createScenery(world, phys, opt = {}) {
   function ground({ size = 220, color = 0x67c23a, y = 0, amp = 0.32, patches = true, collide = true } = {}) {
     const seg = light === 0 ? 32 : 72;
     const geo = new THREE.PlaneGeometry(size, size, seg, seg);
+    relevo = { size, seg, y, amp, f: (Math.PI * 2 * 3) / size };
     const p = geo.attributes.position, n = p.count;
     const f1 = (Math.PI * 2 * 3) / size, f2 = (Math.PI * 2 * 8) / size;   // ondulação suave, sem facetar
     const col = new Float32Array(n * 3), c = new THREE.Color();
@@ -113,6 +115,29 @@ export function createScenery(world, phys, opt = {}) {
     root.add(m);
     if (collide && phys) phys.addBox({ x: 0, y: y - 0.5, z: 0, w: size, h: 1, d: size, mesh: false });
     return m;
+  }
+
+  /**
+   * Altura VISUAL do chão em (x, z) — o mesmo cálculo do relevo, com a mesma interpolação
+   * dos triângulos da malha. Use para pôr coisas finas no chão (pista, manchas, pedrinhas):
+   * coisa chapada em y fixo some embaixo do relevo onde ele sobe (era o "caminho laranja
+   * que acaba no meio" do Cerrado, 29/11/2026).
+   */
+  function heightAt(x, z) {
+    if (!relevo) return 0;
+    const { size, seg, y, amp, f } = relevo;
+    const H = (lx, ly) => (Math.sin(lx * f * 1.7) * Math.cos(ly * f * 1.3) + Math.sin(lx * f * 0.6 + ly * f * 0.9) * 0.8) * amp;
+    // coordenadas locais da malha (o plano foi girado −90° em x: y local = −z do mundo)
+    const lx = x, ly = -z, cel = size / seg;
+    const gx = (lx + size / 2) / cel, gy = (size / 2 - ly) / cel;
+    if (gx < 0 || gy < 0 || gx > seg || gy > seg) return y;
+    const i = Math.min(seg - 1, Math.floor(gx)), j = Math.min(seg - 1, Math.floor(gy));
+    const u = gx - i, v = gy - j;
+    const X = (k) => -size / 2 + k * cel, Y = (k) => size / 2 - k * cel;
+    const a = H(X(i), Y(j)), b = H(X(i + 1), Y(j)), c = H(X(i), Y(j + 1)), d = H(X(i + 1), Y(j + 1));
+    // a PlaneGeometry corta cada quadrado na diagonal (i,j+1)–(i+1,j)
+    const hh = u + v <= 1 ? a + (b - a) * u + (c - a) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v);
+    return y + hh;
   }
 
   /** Morros decorativos no horizonte (sem colisão): dá profundidade e fecha o cenário vazio. */
@@ -312,14 +337,17 @@ export function createScenery(world, phys, opt = {}) {
   }
 
   /** Caminho curvo de terra/pedra sobre o chão (sem colisão, só visual). points = [[x,z], ...] */
-  function path(points, { width = 3, color = 0xd8c08a, y = 0.03 } = {}) {
+  function path(points, { width = 3, color = 0xd8c08a, y = 0.03, follow = true } = {}) {
     const curve = new THREE.CatmullRomCurve3(points.map(([x, z]) => new THREE.Vector3(x, y, z)));
-    const n = Math.max(8, points.length * 10);
+    // segue o relevo do chão (follow): `y` vira a altura ACIMA do chão. Antes era plana e
+    // sumia embaixo do capim onde o terreno subia. Amostra a cada ~0,7 m para colar no relevo.
+    const n = Math.max(8, points.length * 10, Math.ceil(curve.getLength() / 0.7));
     const pos = [], idx = [], up = new THREE.Vector3(0, 1, 0), t = new THREE.Vector3(), s = new THREE.Vector3();
     for (let i = 0; i <= n; i++) {
       const k = i / n, p = curve.getPoint(k);
       curve.getTangent(k, t); s.crossVectors(t, up).normalize().multiplyScalar(width / 2 * (0.85 + Math.sin(k * 14) * 0.15));
-      pos.push(p.x - s.x, y, p.z - s.z, p.x + s.x, y, p.z + s.z);
+      const ya = follow ? heightAt(p.x - s.x, p.z - s.z) + y : y, yb = follow ? heightAt(p.x + s.x, p.z + s.z) + y : y;
+      pos.push(p.x - s.x, ya, p.z - s.z, p.x + s.x, yb, p.z + s.z);
       if (i < n) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
     }
     const g = new THREE.BufferGeometry();
@@ -604,7 +632,7 @@ export function createScenery(world, phys, opt = {}) {
 
   const api = {
     root, PAL, autoUpdate,
-    ground, hills, mound, water, pond, path, bridge, stairs, hut, fence,
+    ground, heightAt, hills, mound, water, pond, path, bridge, stairs, hut, fence,
     tree, rock, bush, meadow, scatter,
     windmill, balloons, birds, butterflies, fireflies, campfire, mushroom, chest, beacon, swing, reactive,
     setNight, get night() { return night; },

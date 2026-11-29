@@ -455,3 +455,35 @@
     emprestados foi **corrigida**: para UM par (apelido, data, segredo) errado o deslocamento é
     fixo, então a taxa daquele caso é 0% ou 100%; a média de ~50% só aparece variando a chave.
     O teste antigo media um deslocamento só e acusava falha à toa.
+
+- **Rodada de 29/11/2026 (chat novo, a partir do patch) — motor 0.8.0, `CACHE` `gilele-v58`.**
+  **Tudo aqui vale para os 4 jogos da Série Escolar** (é motor): Egito, Laboratório dos Elementos e
+  Código da Vida herdam sem fazer nada.
+  - **Painel de missão fixo** (`engine/mission-panel.js`, `createMissionPanel`, genérico e desligado
+    por padrão): o `.sv-goals` do Apagão trazido para o motor. UMA missão por vez com **o que fazer**
+    e **por quê**, a lista com ✅ feita / ▶ agora / ⬜ a fazer, ✕ que minimiza para "🚩 Ver missão",
+    pisca quando a missão muda e, no celular, a lista e o "por quê" ficam recolhidos ("▾ toque para
+    ver a lista"). O motor de trilha liga sozinho: missões = nós `trecho` + `desafio` na ordem do JSON;
+    a subetapa ("2/5") vem do mesmo `passo` do guia. Campo novo **opcional** em qualquer nó:
+    `"porque": {pt,en,es}` (sem ele: trecho → "Para aprender a <objetivo>", desafio → "O portão só
+    abre com a resposta certa"). Desafio sem `titulo` aparece na lista como "🚪 Portão: <trecho anterior>".
+  - **"O caminho laranja não vai até o fim" — DUAS causas, achadas jogando:**
+    1. A pista era chapada em y fixo e o chão tem relevo (`amp`): entre z ≈ −4 e −72 o terreno sobe
+       até 0,36 e **cobria a pista** (só as pedrinhas apareciam). Correção genérica: `sc.heightAt(x, z)`
+       (altura visual exata do chão, mesma interpolação dos triângulos) e `sc.path` agora **segue o
+       relevo** por padrão (`follow: true`; o `y` virou altura ACIMA do chão). Vale para o Playground
+       também. **Regra: coisa fina no chão (pista, mancha, marco) usa `sc.heightAt`.**
+    2. A câmera nascia no padrão do motor (yaw π, olhando +z) = **de costas para a trilha**: a criança
+       via o toco de pista atrás da entrada acabar a 14 m. Agora `olharParaTrilha()` vira a câmera
+       para o 1º trecho ao carregar e ao começar.
+  - Névoa (`fog: [70, 240]`) não era a causa: de qualquer ponto a pista some só depois de ~70 m.
+  - Passarela da vereda girada para o SENTIDO da pista (cruzava de lado, com corrimão na frente).
+  - Caras dos NPCs conferidas em close (15 personagens): nenhuma cabeça de robô na cena (procura pelo
+    visor `#22d3ee` = 0), todo humano com `g` m/f. Corrigido no JSON: "Caio" estava com gênero "f".
+    Repetem nome (e visual, porque a semente é o nome): Seu Antônio ×2, Rafa ×2, Tatu-bola ×2 — se for
+    o mesmo personagem reaparecendo, ok; senão, dar nome diferente.
+  - **Teste de partida inteira automatizado** (fora do repo, recriar se precisar): um "aluno robô" em
+    Playwright segue `GAME.guia.alvo` em passos de 1,6 m, fecha as fichas e resolve quiz/ordenar com a
+    resposta do JSON; coleta e rota se resolvem só seguindo a seta. Termina em ~4 min, sem erro de console.
+    Precisa de `GAME.guia` e `GAME.painel` (expostos). CDNs mapeadas para cópias locais (npm pack).
+  - **Pendente (dono decide):** fechar o mundo em corredor — proposta enviada no chat de 29/11.
