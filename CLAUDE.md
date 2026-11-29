@@ -511,5 +511,15 @@
       boneco não sai. A partida inteira com colisão termina em ~4,7 min, sem erro.
     - Os 5 figurantes (`figurantes.rotas`) continuam andando FORA da cerca (são enfeite, sem física):
       dão vida ao que se vê por cima da cerca.
+    - **Depois (mesmo dia): o dono pediu a cerca SÓ INDICATIVA** — "não precisa proibir a criança de
+      explorar". `"bloquear": false` no `corredor` tira a colisão da cerca (e o `blockH` dos portões):
+      caminho e cerca guiam, a trava de conteúdo continua (missão futura não abre a ficha). O padrão
+      do motor continua `bloquear: true` para quem quiser o mundo fechado de verdade.
+  - **Artifact do Cerrado — CUIDADO com os caminhos:** no artifact os arquivos do jogo ficam na RAIZ e
+    o motor em `engine/`, então `main.js` e `scene.js` importam `./engine/…` (no repo é `../../engine/…`).
+    Publicar o `scene.js` do repo sem trocar isso deu **tela azul sem nada** (29/11/2026: o módulo do
+    motor dava 404). Antes de publicar: copiar o jogo para uma pasta com esse layout, trocar
+    `"../../engine/` → `"./engine/` nos .js da raiz e testar servindo a pasta num SUBCAMINHO
+    (o artifact não fica na raiz do domínio, então `../../` "funciona" localmente e engana).
   - Portal: o Cerrado segue em **"Em desenvolvimento/testes"** (dono confirmou em 29/11/2026).
   - Fotos reais das fichas: o dono decidiu deixar as ilustrações `.svg` por enquanto.

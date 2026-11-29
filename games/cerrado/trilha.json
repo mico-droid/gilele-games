@@ -15,7 +15,8 @@
   ],
   "corredor": {
     "largura": 9,
-    "nota": "Fecha o mundo: caminho + clareiras com cerca viva. As clareiras saem sozinhas do conteúdo; extra = [x, z, raio] para marcos do cenário (posto de observação).",
+    "bloquear": false,
+    "nota": "Caminho + clareiras com cerca viva. bloquear: false = a cerca só INDICA o caminho (a criança pode sair para explorar; decisão do dono em 29/11/2026). As clareiras saem sozinhas do conteúdo; extra = [x, z, raio] para marcos do cenário (posto de observação).",
     "extra": [[9, -66, 4]]
   },
   "titulo": {

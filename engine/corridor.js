@@ -20,7 +20,7 @@ const FOLHA = ["#4f7a34", "#5c8a3a", "#3f6b2c", "#6b9440"];
 
 export function createCorridor(world, phys, o = {}) {
   const {
-    caminho = [], largura = 9, pontos = [], grupos = [], ligacao = 4.5, altura = 5,
+    caminho = [], largura = 9, pontos = [], grupos = [], ligacao = 4.5, altura = 5, bloquear = true,
     heightAt = () => 0, folhas = FOLHA, mourao = "#7a5230", leve = THREE.GFX && THREE.GFX.level === 0,
   } = o;
   // caminho suavizado igual ao sc.path (CatmullRom), amostrado a cada ~1 m
@@ -142,9 +142,10 @@ export function createCorridor(world, phys, o = {}) {
         }
         if (viz) parede[j] = 1;
       }
-      // colisão: junta células seguidas da mesma linha numa caixa só (menos caixas na física)
+      // colisão: junta células seguidas da mesma linha numa caixa só (menos caixas na física).
+      // bloquear: false → a cerca é só INDICATIVA (a criança pode sair e explorar o cenário).
       let caixas = 0;
-      for (let k = 0; k < D; k++) {
+      for (let k = 0; bloquear && k < D; k++) {
         let i = 0;
         while (i < W) {
           if (!parede[id(i, k)]) { i++; continue; }

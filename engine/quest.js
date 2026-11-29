@@ -314,7 +314,7 @@ export async function runQuest(cfg = {}) {
     }
     if (no.tipo === "desafio") {
       const g = no.portao || centro;
-      portoes.set(no, addGate(world, phys, { x: g[0], z: g[1], ry: g[2] || 0, width: no.largura_portao || 5.4, blockH: T.corredor ? 5 : 0 }));
+      portoes.set(no, addGate(world, phys, { x: g[0], z: g[1], ry: g[2] || 0, width: no.largura_portao || 5.4, blockH: T.corredor && T.corredor.bloquear !== false ? 5 : 0 }));
       (no.props || []).forEach((p) => { if (props[p.tipo]) props[p.tipo](world, phys, p.onde[0], p.onde[1], p.opcoes || {}); });
     }
   });
@@ -356,7 +356,7 @@ export async function runQuest(cfg = {}) {
     add(T.inicio || [spawn.x, spawn.z], 4);
     corredor = createCorridor(world, phys, {
       caminho: cfgC.caminho || cenario.caminho || [], largura: cfgC.largura || 9, pontos: pts, grupos,
-      heightAt: sc.heightAt, folhas: cfgC.folhas,
+      heightAt: sc.heightAt, folhas: cfgC.folhas, bloquear: cfgC.bloquear !== false,
     });
     nos.forEach((no, idx) => {
       if (no.tipo !== "desafio") return;
