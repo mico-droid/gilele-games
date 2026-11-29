@@ -2,6 +2,7 @@
 import * as THREE from "./three.js";
 import { getMat, part, GEO } from "./core.js";
 import { makeTextSprite } from "./avatar.js";
+import { Audio } from "./audio.js";
 
 /** Big ground slab with collision (top at y=0 by default). */
 export function addGround(world, phys, { size = 200, color = 0x6cc04a, y = 0 } = {}) {
@@ -26,21 +27,41 @@ export function addTrampoline(world, phys, x, z, { y = 0, power = 24, size = 3 }
   part(size, 0.3, size, "#1f2937", x, y + 0.15, z, world.scene);
   return phys.addBox({ x, y: y + 0.4, z, w: size * 0.9, h: 0.2, d: size * 0.9, color: "#ef4444", type: "bounce", power, scene: world.scene });
 }
-/** Wooden sign with text facing +Z (rotate with ry). */
-export function addSign(world, text, x, y, z, ry = 0, { width = 4 } = {}) {
+/**
+ * Placa de madeira com texto virado para +Z (gire com ry).
+ * opts: { width, lines:[...], icon:"🌿", color, ink }
+ *  - `lines` escreve várias linhas (placa infantil: frase curta + ícone grande).
+ *  - `icon` põe um emoji grande à esquerda do texto.
+ * A chamada antiga `addSign(world, "texto", x, y, z, ry, { width })` continua igual.
+ */
+export function addSign(world, text, x, y, z, ry = 0, { width = 4, lines = null, icon = "", color = "#fef3c7", ink = "#78350f", post = "#8b5a2b", frame = "#d97706" } = {}) {
   const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; world.scene.add(g);
-  part(0.2, 2, 0.2, "#8b5a2b", 0, 1, 0, g);
-  part(width, 1.2, 0.15, "#d97706", 0, 2.4, 0, g);
-  const cv = document.createElement("canvas"); cv.width = 512; cv.height = 154; const c = cv.getContext("2d");
-  c.fillStyle = "#fef3c7"; c.fillRect(0, 0, 512, 154); c.fillStyle = "#78350f"; c.textAlign = "center"; c.textBaseline = "middle";
-  let fs = 64; c.font = `700 ${fs}px Fredoka, system-ui`; while (c.measureText(text).width > 480 && fs > 24) { fs -= 4; c.font = `700 ${fs}px Fredoka, system-ui`; }
-  c.fillText(text, 256, 80);
+  const rows = (lines && lines.length ? lines : String(text || "").split("\n")).filter((s) => s !== "");
+  const tall = rows.length > 1 ? 1.2 + (rows.length - 1) * 0.42 : 1.2;
+  part(0.2, 2, 0.2, post, 0, 1, 0, g);
+  part(width, tall, 0.15, frame, 0, 2.4 + (tall - 1.2) / 2, 0, g);
+  const W = 512, H = Math.round(154 * (tall / 1.2));
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
+  c.fillStyle = color; c.fillRect(0, 0, W, H);
+  c.fillStyle = ink; c.textAlign = "center"; c.textBaseline = "middle";
+  let left = 0;
+  if (icon) { c.font = "700 " + Math.round(H * 0.6) + "px system-ui"; c.textAlign = "left"; c.fillText(icon, 14, H / 2); left = H * 0.62; c.textAlign = "center"; }
+  const avail = W - left - 24;
+  const base = rows.length > 1 ? Math.min(52, Math.round((H - 20) / rows.length * 0.78)) : 64;
+  rows.forEach((row, i) => {
+    let fs = base; c.font = `700 ${fs}px Fredoka, system-ui`;
+    while (c.measureText(row).width > avail && fs > 18) { fs -= 3; c.font = `700 ${fs}px Fredoka, system-ui`; }
+    const yy = rows.length > 1 ? (H / (rows.length + 1)) * (i + 1) : H * 0.52;
+    c.fillText(row, left + 12 + avail / 2, yy);
+  });
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(width * 0.94, 1.08), new THREE.MeshBasicMaterial({ map: tex }));
-  face.position.set(0, 2.4, 0.08); g.add(face);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(width * 0.94, tall * 0.9), new THREE.MeshBasicMaterial({ map: tex }));
+  face.position.set(0, 2.4 + (tall - 1.2) / 2, 0.08); g.add(face);
   const back = face.clone(); back.position.z = -0.08; back.rotation.y = Math.PI; g.add(back);
+  g.setText = () => {};
   return g;
 }
+
 /**
  * Collectible coins. Returns { list, update(dt, px, py, pz) → number collected this frame, reset() }.
  */
@@ -85,4 +106,45 @@ export function addMover(phys, a, b, { w = 4, h = 1, d = 4, color = "#a855f7", p
     box,
     update(t) { const k = (1 - Math.cos((t / period) * Math.PI * 2)) / 2; phys.moveBox(box, a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k); },
   };
+}
+
+/**
+ * PORTÃO (peça genérica, 26/11/2026): duas folhas entre dois mourões.
+ * Fechado tem colisão; `open()` gira as folhas e TIRA a colisão — o portão abrindo
+ * na frente do jogador é a melhor recompensa que existe (progresso visível).
+ *   const g = addGate(world, phys, { x: 0, z: -12, ry: 0, width: 5 });
+ *   g.open();                      // abre com animação e som
+ *   world.onUpdate(g.update);      // (ou chame g.update(dt) no loop)
+ */
+export function addGate(world, phys, { x = 0, z = 0, ry = 0, width = 5, height = 2.6, color = "#a9714b", postColor = "#6b4226", locked = true } = {}) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; world.scene.add(g);
+  const hw = width / 2;
+  part(0.32, height + 0.5, 0.32, postColor, -hw - 0.16, (height + 0.5) / 2, 0, g);
+  part(0.32, height + 0.5, 0.32, postColor, hw + 0.16, (height + 0.5) / 2, 0, g);
+  const leaves = [];
+  for (const sx of [-1, 1]) {
+    const L = new THREE.Group(); L.position.set(sx * hw, 0, 0); g.add(L);
+    part(hw, 0.22, 0.18, color, -sx * hw / 2, height * 0.78, 0, L);
+    part(hw, 0.22, 0.18, color, -sx * hw / 2, height * 0.42, 0, L);
+    for (let i = 0; i < 4; i++) part(0.18, height, 0.14, color, -sx * (0.25 + i * (hw - 0.5) / 3), height / 2, 0, L);
+    leaves.push({ L, sx });
+  }
+  const cfg = { x, y: height / 2, z, w: Math.abs(Math.cos(ry)) * width + Math.abs(Math.sin(ry)) * 0.4, h: height, d: Math.abs(Math.cos(ry)) * 0.4 + Math.abs(Math.sin(ry)) * width, mesh: false };
+  let box = locked ? phys.addBox(cfg) : null;
+  let k = locked ? 0 : 1, want = k;
+  const api = {
+    g, leaves,
+    get isOpen() { return want > 0.5; },
+    /** Abre o portão (com animação, som e colisão saindo). */
+    open() { if (want > 0.5) return api; want = 1; Audio.play("cp"); return api; },
+    close() { want = 0; if (!box) box = phys.addBox(cfg); return api; },
+    update(dt) {
+      if (Math.abs(want - k) < 0.001) return;
+      k += (want - k) * Math.min(1, dt * 3.2);
+      leaves.forEach((o) => { o.L.rotation.y = o.sx * k * 1.85; });
+      if (k > 0.25 && box) { phys.removeBox(box); box = null; }
+    },
+  };
+  leaves.forEach((o) => { o.L.rotation.y = o.sx * k * 1.85; });
+  return api;
 }

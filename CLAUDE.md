@@ -322,3 +322,136 @@
     tela sai do DOM sem passar pelo `close()`. Se ela continuasse rodando, ela mandaria na câmera e
     a visão não mudaria com o jogador andando.
   Se voltar a acontecer, pedir o console: `[gilele] menu fantasma` confirma a primeira hipótese.
+
+- **Série Escolar — jogo 1 "Expedição pelo Cerrado" (`games/cerrado/`), motor 0.7.0, `CACHE` `gilele-v55`
+  (26–27/11/2026).** Segue o artifact "Série Escolar — arquitetura comum aos 4 jogos". É **um motor de
+  trilha + pacotes de conteúdo**: os outros 3 jogos da série (Egito, Laboratório dos Elementos, Código da
+  Vida) só acrescentam `trilha.json` + `scene.js`. Cada um tem a sua própria tarefa agendada.
+  - **O `trilha.json` manda na sequência.** Ordem dos nós, o que cada trecho ensina, desafios, dicas,
+    placas, bots, colecionáveis e recompensas saem só do JSON — o código não tem ordem nem conteúdo
+    escolar fixo. O arquivo é editado por programador **e por pedagogo**: nomes de campo em português,
+    textos curtos, campo opcional `nota_pedagogica` por nó (BNCC, o jogo ignora) e um
+    `TRILHA-LEIA-ME.md` de 1 página em cada pasta de jogo.
+  - **Escolar fica em `engine/quest/`**: `quest.js` (motor de trilha), `quest/challenges.js` (biblioteca
+    FECHADA de 7 desafios: quiz, coleta, ordenar, encaixar, mecanismo, rota, combinar),
+    `quest/grade.js` (nota com peso + tela de conclusão), `quest/album.js` (cartas da matéria) e
+    `quest/code.js` (o código da nota). **Tipo de desafio novo entra na biblioteca, nunca na pasta do jogo.**
+  - **Genérico fica fora de `engine/quest/`** — serve Apagão, EZ Obby, Auto Escola, Tabuada e os
+    treinamentos, tudo **desligado por padrão**: `engine/npc.js` (`createNPC` com os 6 papéis — ajuda,
+    atrapalha, guia, colega, figurante, informante —, `createCrowd` de figurantes baratos que somem de
+    longe e caem pela metade no modo Leve, e `openNpcTalk` com frases prontas, sem texto livre);
+    `engine/pickups.js` (objetos para encontrar e colecionáveis); `engine/profile.js` (perfil local:
+    apelido, carteira de moedas e, por jogo, concluído, data, última e melhor nota, moedas e
+    colecionáveis); `engine/finish.js` (`openFinishScreen`, a comemoração final que grava no perfil);
+    `addGate` e `addSign({lines, icone})` em `props.js`; `rewardPop()` em `party.js` (a `celebrate` de
+    6,6 s era longa demais para cada acerto).
+  - **Nota e código**: `nota = 10 × pontos / possíveis`, com `peso` por desafio; 1ª tentativa = peso
+    cheio, 2ª = 70%, depois = 40% e o jogo ensina de novo. O código de 4 dígitos carrega a nota cifrada
+    com o **segredo da turma** (`sha256(segredo|apelido|data)`). **Gerar e ler são a MESMA função**, em
+    `engine/quest/code.js` — arquivo sem DOM e sem imports, usado pelo jogo, pela página `verificar/` e
+    pelo teste em Node. O SHA-256 é em **JS puro e síncrono** de propósito: o `crypto.subtle` é assíncrono,
+    quebra em `file://` e não roda no validador. Conferido contra o `crypto` do Node.
+  - **`verificar/index.html`** (raiz, PT/EN/ES, linkada no portal em "👩‍🏫 Para professores"): segredo da
+    turma salvo no navegador, um aluno por vez **e** a turma inteira colada de uma vez (aceita espaço,
+    vírgula, ponto e vírgula e tabulação) com botão de copiar para a planilha. Sem servidor e sem login.
+    **Limite conhecido e aceito**: com 4 dígitos, código de outro aluno/dia/turma é recusado na maioria
+    das vezes, mas ~30–50% das vezes passa e mostra uma nota qualquer — por isso a página pede para
+    conferir apelido e data. Apertar = 5 dígitos ou verificação em servidor.
+  - **`tests/trilha.js`**: `node tests/trilha.js games/cerrado/trilha.json` (sem argumento valida todas).
+    Mensagens em português simples dizendo **o nó e o campo**. Pega campo faltando, id repetido, desafio
+    que cobra algo não ensinado antes, idioma faltando, soma dos `min` fora de 15–30, tipo de desafio
+    inexistente, papel de bot inválido, trecho sem humano, carta inexistente e placa/cartão comprido
+    demais para a idade. Roda também **3.240 idas-e-voltas do código da nota**.
+  - **Diretrizes lúdicas (valem nos 4)**: aventura, não prova. Mundo vivo — ~5 figurantes andando,
+    informantes parados que respondem 1–3 dúvidas sem entregar a resposta, e **pelo menos 1 humano por
+    trecho** (o validador cobra). Atrapalhar nunca mata, nunca bloqueia e nunca tira nota. Bot sempre
+    com marcador visual diferente dos jogadores reais. 8–9 anos: placa com até ~15 palavras, 2–3
+    alternativas, muito ícone, uma ideia nova por trecho.
+  - **Placa lida ao CHEGAR PERTO** (~3,5 m), não pelo ✋: com um bot ao lado, a ação ia para o bot e a
+    criança ficava presa sem entender. Cada ponto ainda não lido tem um "❗" flutuante.
+  - Testes no console: `GAME.atual`, `GAME.estado`, `GAME.pular()`, `GAME.abrirTudo()`, `GAME.fim()`.
+  - Regressão conferida nesta rodada: **todos** os jogos de `games/` + portal + privacidade +
+    verificador abrem sem erro de console (não só o demo).
+  - **Pendente**: o dono ainda não disse se o jogo entra no portal como "Pronto" ou "Em
+    desenvolvimento/testes" — está em **testes** até ele responder.
+
+- **Rodada de correções do dono em 27/11/2026 (Cerrado, 6 itens) — motor 0.7.1:**
+  - **Balão de fala cortado** (`makeTextSprite` em `engine/avatar.js`, vale para TODOS os jogos):
+    o balão era de UMA linha com a fonte encolhendo até 26px, então fala comprida saía cortada.
+    Agora quebra em até **3 linhas**, o canvas cresce junto, o sprite tem a altura certa e, no
+    limite, corta com reticências. `Character.say` subiu o balão (`top + 0.55 + altura/2`) para
+    não cobrir a cabeça. Etiqueta de nome continua numa linha só.
+  - **Bot grudado no jogador**: `createNPC` só segue se o JSON pedir (`"segue": true`) — antes todo
+    papel `colega` seguia para sempre. Nenhum bot da trilha usa. Os bots foram **espalhados pelos
+    lugares que importam** (1–2 por trecho, nenhum amontoado na entrada) e ganharam
+    **`descanso`** (padrão 26 s de silêncio entre falas): bot tagarela faz a criança parar de ler.
+  - **Criança perdida** → três ajudas, todas genéricas do motor em **`engine/guide.js`**
+    (`createGuide`, desligada por padrão, serve qualquer jogo): **caixinha sobre a cabeça do boneco**
+    com a missão de agora e a distância, **seta** dentro dela que gira com a câmera, e **facho de luz
+    amarelo + anel no chão** no lugar da missão — o mesmo desenho do Apagão. O motor de trilha aponta
+    sozinho: a placa não lida mais perto, depois o portão, e nos desafios de mundo o próximo item
+    (coleta) ou poste (rota). E o **caminho do chão** virou pista de verdade: borda clara larga +
+    terra laranja por cima + pedrinhas nas laterais de 8 em 8 m (`CURVA` em `scene.js`); as manchas
+    de terra do cenário saíram de perto da pista para não confundir.
+  - **Abertura com a professora**: o nó `intro` aceita `falante` (nome + ícone) e o cartão aparece
+    como fala dela ("🗣️ Dona Marta"). O **último cartão é montado pelo motor** com a lista das
+    paradas, lida da ordem dos `nos` — mudar a ordem muda a lista sem reescrever texto.
+  - **Bicho tem de parecer bicho**: `createNPC` aceita `modelo`, uma função que monta um
+    `THREE.Group` próprio (wrapper `criarModelo` em `npc.js`, com etiqueta, balão e passinho).
+    `games/cerrado/scene.js` exporta `ANIMAIS` = tatu, sarue, loboGuara, tamandua, capivara. O
+    JSON liga com `"modelo": "tatu"`. Humano não leva `modelo`; bot de bicho sem `modelo` vira
+    aviso no validador.
+  - **Ficha com imagem**: `"foto"` em cada item de `ensina` → ao chegar perto, a ficha abre com a
+    imagem, o nome e o texto. `"foto": "termiteiro.svg"` usa o arquivo direto; nome sem extensão
+    tenta `.jpg` → `.png` → `.svg`. **Trocar por foto real = largar o `.jpg` em
+    `games/cerrado/fotos/` e mudar a extensão no campo.** Hoje são 12 ilustrações `.svg` feitas à
+    mão (esta sessão não tem saída de rede para baixar foto). O validador confere se o arquivo existe.
+  - **Placa agora abre ao CHEGAR PERTO** (~3,5 m) e cada ponto não lido tem "❗" flutuante.
+  - Regressão refeita depois do `avatar.js` (compartilhado): todos os jogos + portal + verificador
+    abrem sem erro, e a partida completa do Cerrado roda de ponta a ponta sem erro de console.
+
+- **2ª rodada de correções do dono em 27/11/2026 — motor 0.7.2, `CACHE` `gilele-v57`.**
+  **Tudo aqui vale para os 4 jogos da Série Escolar**, não só o Cerrado — quem fizer Egito,
+  Laboratório dos Elementos e Código da Vida herda de graça (é tudo motor).
+  - **Pista comprida de ponta a ponta**: o caminho do chão (`CURVA` em `scene.js`) nasce ANTES
+    da entrada e passa DEPOIS do último portão. Pista que "acaba no meio" faz a criança achar
+    que chegou ao fim. **Regra: a pista cobre a trilha inteira, com folga nas duas pontas.**
+  - **Personagem da história não é robô** (`engine/avatar.js` + `engine/npc.js`): o `Character`
+    ganhou `opt.prefix` — o "🤖" era fixo para `kind: "bot"` e aparecia na professora. Agora só
+    bot de preenchimento leva 🤖; quem diferencia bot de jogador real no multijogador é o
+    **marcador colorido** em cima da cabeça. E o `createNPC` aceita **`genero`** ("m"/"f"): sem
+    ele, o `randomLook` sorteava ET, zumbi ou bicho para a professora. A função `pessoa()` em
+    `npc.js` monta um visual de gente, com semente pelo nome (o mesmo personagem sai igual toda
+    partida). **Regra: todo humano do JSON leva `genero`; todo bicho leva `modelo`.**
+  - **Mapa aberto: missão futura fica trancada.** A criança pode chegar numa parada adiantada.
+    Nesse caso o motor **não abre a ficha** (não ensina fora de ordem): mostra só o NOME e lembra
+    a missão de agora — "🔒 Pequi — é mais pra frente! Termine primeiro: Campo sujo" (toast com
+    descanso de 6 s). Nada é marcado como lido.
+  - **Contador de subetapa**: missão com partes mostra "2 de 5" numa pílula escura dentro da
+    caixinha da missão (`guia.missao({ passo: { feito, total } })`) e no balão da tarefa. Vale
+    para `coleta` e `rota` — e para qualquer desafio novo que tenha etapas.
+  - **BUG do aviso em loop (coleta)**: item errado voltava para o chão por TEMPO (1,4 s). Como a
+    criança continuava parada em cima, era pego de novo na hora → erro, aviso, erro, aviso, sem
+    fim. Agora o item só reaparece **quando a criança se afasta** (> 3,4 m) e depois de um
+    descanso mínimo. **Regra geral: nada que gera aviso pode voltar embaixo do jogador parado.**
+  - **Dígito verificador no código da turma** (`engine/quest/code.js`): `montarCodigoTurma("Ciências 3A")`
+    → `"CIENCIAS 3A-8"`; `conferirCodigoTurma()` devolve `{ok}` e o jogo avisa **na hora** se o
+    aluno digitou errado, com o botão Começar bloqueado. Antes, código da turma errado gerava em
+    silêncio um código de nota que a professora lia como nota qualquer. Pega **89,8%** dos erros
+    de uma letra (1 dígito). Código antigo sem dígito continua aceito (`semDigito: true`).
+    **`normSecret`/`normNick` agora tiram ACENTO**: a professora escreve "Ciências", a criança
+    digita "CIENCIAS" e dá no mesmo — erro de letra continua sendo pego.
+  - **Link da professora**: `games/<jogo>/?turma=CIENCIAS%203A-8&prof=Nome~f~ponytail~e8c15a~f97316~a0673f`.
+    O aluno clica e entra com o código já preenchido ("✅ A professora já preencheu"); só escolhe
+    o apelido. A página `verificar/` gera o link, com seletor de jogo e botão de copiar.
+  - **Perfil da professora** (item 8): a página `verificar/` ganhou "🧍 Como você aparece no jogo"
+    — nome, tipo (professora/professor), cabelo, cor do cabelo, pele e cor da roupa, com **boneco
+    de preview em SVG** desenhado na própria página (ela não tem o motor 3D). Fica em
+    `localStorage "gilele:profPerfil"` e viaja no link; **nada vai para servidor nenhum**. No jogo,
+    o perfil substitui o bot `guia` que o nó `intro` aponta como `falante`.
+  - **De brinde**: o botão "▶ Começar" da tela do aluno estava **sem texto** (o `h()` foi chamado
+    sem filho). Achado pelo teste que procurava o botão pelo nome.
+  - `tests/trilha.js` ganhou `testarDigito()` (erro de uma letra + acento) e a medição dos códigos
+    emprestados foi **corrigida**: para UM par (apelido, data, segredo) errado o deslocamento é
+    fixo, então a taxa daquele caso é 0% ou 100%; a média de ~50% só aparece variando a chave.
+    O teste antigo media um deslocamento só e acusava falha à toa.

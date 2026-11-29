@@ -103,3 +103,32 @@ export function grantWin({ half = false, delay = 1400 } = {}) {
   if (got) setTimeout(() => toast(t("unlockNew", { a: t("a_" + got) }), 5200, true), delay);
   return got;
 }
+
+/**
+ * RECOMPENSA CURTA DE ACERTO (peça genérica, 26/11/2026).
+ * A `celebrate({big:false})` dura 6,6 s — longa demais para cada resposta certa.
+ * `rewardPop()` é o brilho de 1,2 s: emoji subindo, confete fino e um som.
+ *   rewardPop();                              → ⭐ e som de acerto
+ *   rewardPop({ emoji: "🪙", text: "+10" })   → prêmio com etiqueta
+ */
+export function rewardPop({ emoji = "⭐", text = "", sound = "ok" } = {}) {
+  const b = box();
+  wave(b, 14);
+  for (let i = 0; i < 3; i++) setTimeout(() => emoji && emojiOne(b, emoji), i * 120);
+  if (text) {
+    const s = document.createElement("s");
+    s.textContent = text;
+    s.style.cssText = "left:50%;top:52%;font-weight:800;font-size:34px;text-shadow:0 2px 8px rgba(0,0,0,.45)";
+    b.appendChild(s); setTimeout(() => s.remove(), 1800);
+  }
+  if (sound) Audio.play(sound);
+  setTimeout(() => b.remove(), 2400);
+  return { stop: () => b.remove() };
+}
+/** Um emoji só (a `emoji()` interna sorteia de uma lista). */
+function emojiOne(b, e) {
+  const s = document.createElement("s");
+  s.textContent = e;
+  s.style.cssText = `left:${30 + Math.random() * 40}%;top:${55 + Math.random() * 18}%`;
+  b.appendChild(s); setTimeout(() => s.remove(), 1800);
+}

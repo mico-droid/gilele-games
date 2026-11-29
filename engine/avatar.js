@@ -292,25 +292,79 @@ export function buildAvatar(lk) {
 function roundRect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
 /** Billboard text (names, bubbles, signs). opt: { bubble, color, scale } */
 export function makeTextSprite(text, opt = {}) {
-  const cv = document.createElement("canvas"); cv.width = 512; cv.height = 128;
-  const x = cv.getContext("2d");
-  let fsz = 58; const F = (s) => `700 ${s}px Fredoka, system-ui, sans-serif`;
-  x.font = F(fsz); x.textAlign = "center"; x.textBaseline = "middle";
-  while (x.measureText(text).width > (opt.bubble ? 440 : 490) && fsz > 26) { fsz -= 4; x.font = F(fsz); }
+  // Balão de fala quebra em até 3 linhas (26/11/2026): antes era UMA linha com a fonte
+  // encolhendo até 26px, e fala comprida saía do balão cortada. Etiqueta de nome segue
+  // numa linha só (nome é curto por definição: NAME_MAX = 14).
+  const txt = String(text ?? "");
+  const MAXW = opt.bubble ? 440 : 490;
+  const cv = document.createElement("canvas");
+  const x0 = cv.getContext("2d");
+  let fsz = opt.bubble ? 52 : 58;
+  const F = (s) => `700 ${s}px Fredoka, system-ui, sans-serif`;
+
+  /** Quebra o texto em no máximo `max` linhas que caibam em MAXW. */
+  function quebrar(ctx, size, max) {
+    ctx.font = F(size);
+    const palavras = txt.split(/\s+/).filter(Boolean);
+    const linhas = [];
+    let atual = "";
+    for (const w of palavras) {
+      const tenta = atual ? atual + " " + w : w;
+      if (ctx.measureText(tenta).width <= MAXW || !atual) atual = tenta;
+      else { linhas.push(atual); atual = w; if (linhas.length >= max) break; }
+    }
+    if (atual && linhas.length < max) linhas.push(atual);
+    return linhas;
+  }
+
+  let linhas = [txt];
   if (opt.bubble) {
-    const tw = Math.min(480, x.measureText(text).width + 60);
-    x.fillStyle = "rgba(255,255,255,0.95)"; roundRect(x, (512 - tw) / 2, 10, tw, 100, 30); x.fill();
-    x.fillStyle = "#111827"; x.fillText(text, 256, 62);
+    // diminui a fonte até o texto caber em 3 linhas (e, no limite, corta com reticências)
+    while (fsz > 26) {
+      linhas = quebrar(x0, fsz, 3);
+      if (linhas.join(" ").length >= txt.replace(/\s+/g, " ").trim().length) break;
+      fsz -= 4;
+    }
+    linhas = quebrar(x0, fsz, 3);
+    const inteiro = txt.replace(/\s+/g, " ").trim();
+    if (linhas.join(" ").length < inteiro.length) {
+      const u = linhas.length - 1;
+      x0.font = F(fsz);
+      while (linhas[u].length > 4 && x0.measureText(linhas[u] + "…").width > MAXW) linhas[u] = linhas[u].slice(0, -1);
+      linhas[u] += "…";
+    }
   } else {
-    x.lineWidth = 10; x.strokeStyle = "rgba(0,0,0,0.65)"; x.strokeText(text, 256, 64);
-    x.fillStyle = opt.color || "#ffffff"; x.fillText(text, 256, 64);
+    x0.font = F(fsz);
+    while (x0.measureText(txt).width > MAXW && fsz > 26) { fsz -= 4; x0.font = F(fsz); }
+  }
+
+  const alt = Math.round(fsz * 1.22);
+  const H = opt.bubble ? Math.max(128, linhas.length * alt + 46) : 128;
+  cv.width = 512; cv.height = H;
+  const x = cv.getContext("2d");
+  x.font = F(fsz); x.textAlign = "center"; x.textBaseline = "middle";
+  if (opt.bubble) {
+    let larg = 0;
+    for (const l of linhas) larg = Math.max(larg, x.measureText(l).width);
+    const tw = Math.min(496, larg + 60);
+    x.fillStyle = "rgba(255,255,255,0.96)"; roundRect(x, (512 - tw) / 2, 8, tw, H - 16, Math.min(30, (H - 16) / 2)); x.fill();
+    x.fillStyle = "#111827";
+    const y0 = H / 2 - ((linhas.length - 1) * alt) / 2;
+    linhas.forEach((l, i) => x.fillText(l, 256, y0 + i * alt));
+  } else {
+    x.lineWidth = 10; x.strokeStyle = "rgba(0,0,0,0.65)"; x.strokeText(txt, 256, 64);
+    x.fillStyle = opt.color || "#ffffff"; x.fillText(txt, 256, 64);
   }
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearFilter;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
   const s = opt.scale || 1;
-  sp.scale.set((opt.bubble ? 3.4 : 3.0) * s, (opt.bubble ? 0.85 : 0.75) * s, 1); sp.renderOrder = 10;
+  // a altura do sprite acompanha a do canvas, senão o balão de 3 linhas fica achatado
+  sp.scale.set((opt.bubble ? 3.4 : 3.0) * s, (opt.bubble ? 3.4 * (H / 512) : 0.75) * s, 1);
+  sp.renderOrder = 10;
+  sp.userData.linhas = linhas.length;
   return sp;
 }
+
 export function disposeSprite(sp) { if (!sp) return; sp.material.map.dispose(); sp.material.dispose(); if (sp.parent) sp.parent.remove(sp); }
 
 // ------------------------------------------------------------------ Character
@@ -321,11 +375,15 @@ export function disposeSprite(sp) { if (!sp) return; sp.material.map.dispose(); 
 export class Character {
   constructor(scene, lk, opt = {}) {
     this.scene = scene; this.kind = opt.kind || "remote"; this.showLabel = opt.label !== false;
+    // Prefixo da etiqueta. O "🤖" só faz sentido para bot de preenchimento; personagem da
+    // história (professora, brigadista, bicho) NÃO é robô — quem diferencia bot de jogador
+    // real no multijogador é o marcador colorido em cima da cabeça (engine/npc.js).
+    this.prefix = opt.prefix != null ? opt.prefix : (opt.kind === "bot" ? "🤖 " : "");
     this.root = new THREE.Group(); scene.add(this.root);
     this.phase = 0; this.label = null; this.bubble = null; this.bubbleT = 0; this.extra = "";
     this.setLook(lk);
   }
-  labelText() { return (this.kind === "bot" ? "🤖 " : "") + (this.look.n || t("namePh")) + (this.extra ? "  " + this.extra : ""); }
+  labelText() { return this.prefix + (this.look.n || t("namePh")) + (this.extra ? "  " + this.extra : ""); }
   makeLabel() {
     disposeSprite(this.label); this.label = null;
     if (!this.showLabel) return;
@@ -340,7 +398,9 @@ export class Character {
   setExtra(s) { if (s === this.extra) return; this.extra = s; this.makeLabel(); }
   say(text, secs = 4) {
     disposeSprite(this.bubble); this.bubble = makeTextSprite(text, { bubble: true });
-    this.bubble.position.y = this.av.top + 0.95; this.root.add(this.bubble); this.bubbleT = secs;
+    // balão de 2–3 linhas é mais alto: sobe junto, senão cobre a cabeça do boneco
+    this.bubble.position.y = this.av.top + 0.55 + this.bubble.scale.y / 2;
+    this.root.add(this.bubble); this.bubbleT = secs;
   }
   /** pose: "walk" (default), "sit", "freeze", "wave", "drive" */
   animate(dt, speed, grounded, pose = "walk") {

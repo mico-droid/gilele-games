@@ -1,0 +1,1654 @@
+{
+  "id": "cerrado",
+  "versao": 1,
+  "serie": "3º ano EF",
+  "idade": "8 a 9 anos",
+  "materias": [
+    "Ciências",
+    "Geometria"
+  ],
+  "tempo_alvo": 20,
+  "ceu": 11593215,
+  "inicio": [
+    0,
+    12
+  ],
+  "titulo": {
+    "pt": "Expedição pelo Cerrado",
+    "en": "Cerrado Expedition",
+    "es": "Expedición por el Cerrado"
+  },
+  "missao": {
+    "pt": "Um pedaço do Cerrado saiu do equilíbrio. Descubra o que falta e conserte.",
+    "en": "A piece of the Cerrado is out of balance. Find what is missing and fix it.",
+    "es": "Un pedazo del Cerrado se desequilibró. Descubre qué falta y arréglalo."
+  },
+  "objetivos": [
+    {
+      "id": "vivo",
+      "descricao": {
+        "pt": "Diferenciar seres vivos de elementos não vivos",
+        "en": "Tell living things from non-living things",
+        "es": "Diferenciar seres vivos de elementos no vivos"
+      }
+    },
+    {
+      "id": "rota",
+      "descricao": {
+        "pt": "Seguir direções e reconhecer formas no caminho",
+        "en": "Follow directions and recognize shapes along the way",
+        "es": "Seguir direcciones y reconocer formas en el camino"
+      }
+    },
+    {
+      "id": "comer",
+      "descricao": {
+        "pt": "Saber quais plantas e animais são comestíveis ou perigosos",
+        "en": "Know which plants and animals are edible or dangerous",
+        "es": "Saber qué plantas y animales son comestibles o peligrosos"
+      }
+    },
+    {
+      "id": "cadeia",
+      "descricao": {
+        "pt": "Montar uma cadeia alimentar simples",
+        "en": "Build a simple food chain",
+        "es": "Armar una cadena alimentaria simple"
+      }
+    }
+  ],
+  "album": [
+    {
+      "id": "lobo-guara",
+      "emoji": "🐺",
+      "nome": {
+        "pt": "Lobo-guará",
+        "en": "Maned wolf",
+        "es": "Aguará guazú"
+      },
+      "fato": {
+        "pt": "Come frutas e bichinhos. Não é perigoso para gente.",
+        "en": "Eats fruit and small animals. Not dangerous to people.",
+        "es": "Come frutas y animalitos. No es peligroso para la gente."
+      }
+    },
+    {
+      "id": "tamandua",
+      "emoji": "🐜",
+      "nome": {
+        "pt": "Tamanduá-bandeira",
+        "en": "Giant anteater",
+        "es": "Oso hormiguero gigante"
+      },
+      "fato": {
+        "pt": "Come formiga e cupim. A língua dele tem 60 cm!",
+        "en": "Eats ants and termites. Its tongue is 60 cm long!",
+        "es": "Come hormigas y termitas. ¡Su lengua mide 60 cm!"
+      }
+    },
+    {
+      "id": "tatu-bola",
+      "emoji": "🦔",
+      "nome": {
+        "pt": "Tatu-bola",
+        "en": "Three-banded armadillo",
+        "es": "Tatú bolita"
+      },
+      "fato": {
+        "pt": "Vira uma bola para se proteger. É o bicho símbolo do Cerrado.",
+        "en": "Rolls into a ball to protect itself. The Cerrado's mascot.",
+        "es": "Se hace bola para protegerse. Es el animal símbolo del Cerrado."
+      }
+    },
+    {
+      "id": "sarue",
+      "emoji": "🐀",
+      "nome": {
+        "pt": "Saruê (gambá)",
+        "en": "Opossum",
+        "es": "Zarigüeya"
+      },
+      "fato": {
+        "pt": "Sai à noite e leva fruta embora. Carrega os filhotes nas costas.",
+        "en": "Comes out at night and carries fruit away. Carries babies on its back.",
+        "es": "Sale de noche y se lleva fruta. Carga a sus crías en la espalda."
+      }
+    },
+    {
+      "id": "ipe",
+      "emoji": "🌳",
+      "nome": {
+        "pt": "Ipê-amarelo",
+        "en": "Yellow ipê tree",
+        "es": "Lapacho amarillo"
+      },
+      "fato": {
+        "pt": "Fica todo amarelo na seca, antes de nascer folha nova.",
+        "en": "Turns all yellow in the dry season, before new leaves.",
+        "es": "Se pone todo amarillo en la seca, antes de las hojas nuevas."
+      }
+    },
+    {
+      "id": "pequi",
+      "emoji": "🥭",
+      "nome": {
+        "pt": "Pequi",
+        "en": "Pequi fruit",
+        "es": "Pequi"
+      },
+      "fato": {
+        "pt": "Fruta do Cerrado. Come-se raspando com os dentes: o caroço tem espinho.",
+        "en": "A Cerrado fruit. Scrape it with your teeth: the pit has spines.",
+        "es": "Fruta del Cerrado. Se raspa con los dientes: el carozo tiene espinas."
+      }
+    },
+    {
+      "id": "baru",
+      "emoji": "🥜",
+      "nome": {
+        "pt": "Baru",
+        "en": "Baru nut",
+        "es": "Baru"
+      },
+      "fato": {
+        "pt": "Castanha do Cerrado. Torrada, é comida e muito nutritiva.",
+        "en": "A Cerrado nut. Roasted, it is food and very nutritious.",
+        "es": "Castaña del Cerrado. Tostada, es comida y muy nutritiva."
+      }
+    },
+    {
+      "id": "termiteiro",
+      "emoji": "🏜️",
+      "nome": {
+        "pt": "Termiteiro",
+        "en": "Termite mound",
+        "es": "Termitero"
+      },
+      "fato": {
+        "pt": "Casa de cupim feita de terra. O monte não é vivo; os cupins são.",
+        "en": "A termite house made of soil. The mound is not alive; the termites are.",
+        "es": "Casa de termitas hecha de tierra. El montículo no vive; las termitas sí."
+      }
+    },
+    {
+      "id": "buriti",
+      "emoji": "🌴",
+      "nome": {
+        "pt": "Buriti",
+        "en": "Buriti palm",
+        "es": "Palma buriti"
+      },
+      "fato": {
+        "pt": "Palmeira das veredas. Onde tem buriti, tem água perto.",
+        "en": "Palm of the wetlands. Where there is buriti, water is near.",
+        "es": "Palma de las veredas. Donde hay buriti, hay agua cerca."
+      }
+    },
+    {
+      "id": "capivara",
+      "emoji": "🦫",
+      "nome": {
+        "pt": "Capivara",
+        "en": "Capybara",
+        "es": "Carpincho"
+      },
+      "fato": {
+        "pt": "Come capim na beira da água. É o maior roedor do mundo.",
+        "en": "Eats grass by the water. The world's largest rodent.",
+        "es": "Come pasto junto al agua. Es el roedor más grande del mundo."
+      }
+    },
+    {
+      "id": "gaviao",
+      "emoji": "🦅",
+      "nome": {
+        "pt": "Gavião-carijó",
+        "en": "Roadside hawk",
+        "es": "Taguato común"
+      },
+      "fato": {
+        "pt": "Fica no alto olhando. Come bichinhos menores que ele.",
+        "en": "Perches high and watches. Eats animals smaller than itself.",
+        "es": "Se posa alto y observa. Come animales más chicos que él."
+      }
+    }
+  ],
+  "figurantes": {
+    "quantos": 5,
+    "nomes": [
+      "Léo",
+      "Bia",
+      "Tião",
+      "Dona Zefa",
+      "Caio"
+    ],
+    "rotas": [
+      [
+        [
+          22,
+          6
+        ],
+        [
+          30,
+          -4
+        ],
+        [
+          20,
+          -12
+        ],
+        [
+          14,
+          2
+        ]
+      ],
+      [
+        [
+          -24,
+          2
+        ],
+        [
+          -32,
+          -10
+        ],
+        [
+          -20,
+          -16
+        ],
+        [
+          -16,
+          -2
+        ]
+      ],
+      [
+        [
+          18,
+          -36
+        ],
+        [
+          26,
+          -46
+        ],
+        [
+          16,
+          -54
+        ],
+        [
+          12,
+          -40
+        ]
+      ],
+      [
+        [
+          -20,
+          -70
+        ],
+        [
+          -28,
+          -80
+        ],
+        [
+          -16,
+          -86
+        ],
+        [
+          -12,
+          -72
+        ]
+      ],
+      [
+        [
+          20,
+          -96
+        ],
+        [
+          28,
+          -106
+        ],
+        [
+          18,
+          -112
+        ],
+        [
+          14,
+          -100
+        ]
+      ]
+    ],
+    "generos": [
+      "m",
+      "f",
+      "m",
+      "f",
+      "f"
+    ]
+  },
+  "nos": [
+    {
+      "tipo": "intro",
+      "min": 2,
+      "nota_pedagogica": "Apresenta a missão e o combinado da trilha. Nada é avaliado aqui.",
+      "cartoes": [
+        {
+          "pt": "Oi! Sou a Dona Marta, sua professora. Hoje a nossa turma é uma expedição de verdade no Cerrado.",
+          "en": "Hi! I'm Ms. Marta, your teacher. Today our class is a real expedition in the Cerrado.",
+          "es": "¡Hola! Soy Doña Marta, tu maestra. Hoy nuestra clase es una expedición de verdad en el Cerrado."
+        },
+        {
+          "pt": "Seu objetivo: descobrir o que saiu do lugar neste pedaço de Cerrado e devolver o equilíbrio dele.",
+          "en": "Your goal: find out what is out of place in this piece of Cerrado and bring its balance back.",
+          "es": "Tu objetivo: descubrir qué se salió de lugar en este pedazo de Cerrado y devolverle el equilibrio."
+        },
+        {
+          "pt": "Siga o caminho laranja. A plaquinha amarela sobre a sua cabeça aponta para onde ir.",
+          "en": "Follow the orange path. The yellow tag above your head points the way.",
+          "es": "Sigue el camino naranja. La placa amarilla sobre tu cabeza señala el camino."
+        }
+      ],
+      "falante": {
+        "nome": {
+          "pt": "Dona Marta",
+          "en": "Ms. Marta",
+          "es": "Doña Marta"
+        },
+        "icone": "👩‍🏫"
+      },
+      "bots": [
+        {
+          "papel": "guia",
+          "nome": {
+            "pt": "Dona Marta",
+            "en": "Ms. Marta",
+            "es": "Doña Marta"
+          },
+          "icone": "👩‍🏫",
+          "onde": [
+            2,
+            9
+          ],
+          "descanso": 40,
+          "falas": {
+            "oi": {
+              "pt": "Siga o caminho laranja. Eu fico aqui na entrada!",
+              "en": "Follow the orange path. I'll stay here at the entrance!",
+              "es": "Sigue el camino naranja. ¡Yo me quedo en la entrada!"
+            }
+          },
+          "duvidas": [
+            {
+              "pergunta": {
+                "pt": "Qual é o meu objetivo?",
+                "en": "What is my goal?",
+                "es": "¿Cuál es mi objetivo?"
+              },
+              "resposta": {
+                "pt": "Aprender em cada parada e, no fim, montar a cadeia alimentar do Cerrado.",
+                "en": "Learn at each stop and, in the end, build the Cerrado food chain.",
+                "es": "Aprender en cada parada y, al final, armar la cadena alimentaria del Cerrado."
+              }
+            },
+            {
+              "pergunta": {
+                "pt": "Como eu sei para onde ir?",
+                "en": "How do I know where to go?",
+                "es": "¿Cómo sé adónde ir?"
+              },
+              "resposta": {
+                "pt": "A seta amarela em cima da sua cabeça aponta, e a luz no chão marca o lugar.",
+                "en": "The yellow arrow above your head points, and the light marks the spot.",
+                "es": "La flecha amarilla sobre tu cabeza apunta, y la luz marca el lugar."
+              }
+            }
+          ],
+          "genero": "f",
+          "cor": "#a855f7"
+        }
+      ]
+    },
+    {
+      "tipo": "trecho",
+      "id": "campo-sujo",
+      "min": 4,
+      "centro": [
+        0,
+        -4
+      ],
+      "nota_pedagogica": "EF03CI (seres vivos x não vivos). Uma ideia nova só: o que é ser vivo.",
+      "titulo": {
+        "pt": "Campo sujo",
+        "en": "Open grassland",
+        "es": "Campo sucio"
+      },
+      "ensina": [
+        {
+          "obj": "vivo",
+          "icone": "🌱",
+          "onde": [
+            -4,
+            2
+          ],
+          "placa": {
+            "pt": "Ser vivo nasce,\ncresce, come\ne tem filhotes.",
+            "en": "A living thing is born,\ngrows, eats\nand has babies.",
+            "es": "El ser vivo nace,\ncrece, come\ny tiene crías."
+          },
+          "foto": "ser-vivo.svg",
+          "nome": {
+            "pt": "Ser vivo",
+            "en": "Living thing",
+            "es": "Ser vivo"
+          }
+        },
+        {
+          "obj": "vivo",
+          "icone": "🪨",
+          "examinar": "pedra",
+          "onde": [
+            5,
+            -1
+          ],
+          "texto": {
+            "pt": "A pedra não come e não cresce. Ela não é viva.",
+            "en": "A rock does not eat and does not grow. It is not alive.",
+            "es": "La piedra no come y no crece. No está viva."
+          },
+          "foto": "pedra.svg",
+          "nome": {
+            "pt": "Pedra",
+            "en": "Rock",
+            "es": "Piedra"
+          }
+        },
+        {
+          "obj": "vivo",
+          "icone": "🏜️",
+          "examinar": "termiteiro",
+          "onde": [
+            -9,
+            -8
+          ],
+          "texto": {
+            "pt": "O montinho de terra não é vivo. Os cupins dentro dele são!",
+            "en": "The mound of soil is not alive. The termites inside it are!",
+            "es": "El montículo de tierra no vive. ¡Las termitas de dentro sí!"
+          },
+          "foto": "termiteiro.svg",
+          "nome": {
+            "pt": "Termiteiro",
+            "en": "Termite mound",
+            "es": "Termitero"
+          }
+        }
+      ],
+      "descobertas": [
+        {
+          "album": "tatu-bola",
+          "onde": [
+            8,
+            -6
+          ]
+        },
+        {
+          "album": "termiteiro",
+          "onde": [
+            -9,
+            -11
+          ]
+        }
+      ],
+      "moedas": [
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          -4
+        ],
+        [
+          -3,
+          -6
+        ],
+        [
+          6,
+          -9
+        ],
+        [
+          -6,
+          1
+        ]
+      ],
+      "props": [
+        {
+          "tipo": "capim",
+          "onde": [
+            3,
+            3
+          ]
+        },
+        {
+          "tipo": "capim",
+          "onde": [
+            -6,
+            -3
+          ]
+        }
+      ],
+      "bots": [
+        {
+          "papel": "guia",
+          "nome": {
+            "pt": "Seu Antônio",
+            "en": "Mr. Antônio",
+            "es": "Don Antonio"
+          },
+          "icone": "🧑‍🚒",
+          "onde": [
+            -7,
+            -1
+          ],
+          "descanso": 30,
+          "falas": {
+            "oi": {
+              "pt": "Sou brigadista. Aqui é campo sujo: capim e árvore baixinha.",
+              "en": "I'm a park ranger. This is open grassland: grass and short trees.",
+              "es": "Soy brigadista. Esto es campo sucio: pasto y árboles bajitos."
+            },
+            "dica": {
+              "pt": "Olhe bem: o que come e cresce está vivo.",
+              "en": "Look closely: what eats and grows is alive.",
+              "es": "Mira bien: lo que come y crece está vivo."
+            }
+          },
+          "duvidas": [
+            {
+              "pergunta": {
+                "pt": "O que é Cerrado?",
+                "en": "What is the Cerrado?",
+                "es": "¿Qué es el Cerrado?"
+              },
+              "resposta": {
+                "pt": "É o nome deste lugar: capim, árvore torta e muita luz do sol.",
+                "en": "It's the name of this place: grass, twisted trees and lots of sun.",
+                "es": "Es el nombre de este lugar: pasto, árboles torcidos y mucho sol."
+              }
+            },
+            {
+              "pergunta": {
+                "pt": "Tem bicho perigoso?",
+                "en": "Any dangerous animals?",
+                "es": "¿Hay animales peligrosos?"
+              },
+              "resposta": {
+                "pt": "Aqui, não. Mas a gente nunca mexe em bicho sem o adulto perto.",
+                "en": "Not here. But we never touch animals without a grown-up nearby.",
+                "es": "Aquí no. Pero nunca tocamos animales sin un adulto cerca."
+              }
+            }
+          ],
+          "genero": "m",
+          "cor": "#f97316"
+        },
+        {
+          "papel": "ajuda",
+          "nome": {
+            "pt": "Tatu-bola",
+            "en": "Armadillo",
+            "es": "Tatú bolita"
+          },
+          "icone": "🦔",
+          "onde": [
+            10,
+            -11
+          ],
+          "descanso": 34,
+          "modelo": "tatu",
+          "altura": 1.1,
+          "falas": {
+            "dica": {
+              "pt": "Psst! Se não come nem cresce, não é vivo.",
+              "en": "Psst! If it doesn't eat or grow, it isn't alive.",
+              "es": "¡Psst! Si no come ni crece, no está vivo."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "desafio",
+      "id": "d-vivo",
+      "desafio": "coleta",
+      "obj": "vivo",
+      "min": 3,
+      "peso": 1,
+      "centro": [
+        -8,
+        -24
+      ],
+      "portao": [
+        0,
+        -30
+      ],
+      "nota_pedagogica": "Aplica seres vivos x não vivos. Errar devolve o objeto ao chão: nunca bloqueia.",
+      "enunciado": {
+        "pt": "Leve para o cercado só os SERES VIVOS.",
+        "en": "Take only the LIVING THINGS to the pen.",
+        "es": "Lleva al corral solo los SERES VIVOS."
+      },
+      "criterio": "vivo",
+      "quantos": 4,
+      "itens": [
+        {
+          "id": "muda-ipe",
+          "emoji": "🌱",
+          "vivo": true,
+          "onde": [
+            -12,
+            -20
+          ],
+          "nome": {
+            "pt": "Muda de ipê",
+            "en": "Ipê seedling",
+            "es": "Plantín de lapacho"
+          }
+        },
+        {
+          "id": "formiga",
+          "emoji": "🐜",
+          "vivo": true,
+          "onde": [
+            -4,
+            -19
+          ],
+          "nome": {
+            "pt": "Formiga",
+            "en": "Ant",
+            "es": "Hormiga"
+          }
+        },
+        {
+          "id": "capim-vivo",
+          "emoji": "🌾",
+          "vivo": true,
+          "onde": [
+            -13,
+            -28
+          ],
+          "nome": {
+            "pt": "Touceira de capim",
+            "en": "Grass tuft",
+            "es": "Mata de pasto"
+          }
+        },
+        {
+          "id": "passarinho",
+          "emoji": "🐦",
+          "vivo": true,
+          "onde": [
+            -3,
+            -28
+          ],
+          "nome": {
+            "pt": "Passarinho",
+            "en": "Little bird",
+            "es": "Pajarito"
+          }
+        },
+        {
+          "id": "pedra-i",
+          "emoji": "🪨",
+          "vivo": false,
+          "onde": [
+            -8,
+            -18
+          ],
+          "nome": {
+            "pt": "Pedra",
+            "en": "Rock",
+            "es": "Piedra"
+          }
+        },
+        {
+          "id": "agua-i",
+          "emoji": "💧",
+          "vivo": false,
+          "onde": [
+            -15,
+            -24
+          ],
+          "nome": {
+            "pt": "Poça de água",
+            "en": "Puddle",
+            "es": "Charco"
+          }
+        },
+        {
+          "id": "areia-i",
+          "emoji": "🏖️",
+          "vivo": false,
+          "onde": [
+            -2,
+            -24
+          ],
+          "nome": {
+            "pt": "Punhado de areia",
+            "en": "Handful of sand",
+            "es": "Puñado de arena"
+          }
+        }
+      ],
+      "dicas": [
+        {
+          "pt": "Pergunte: isso come? Isso cresce?",
+          "en": "Ask: does it eat? Does it grow?",
+          "es": "Pregunta: ¿come? ¿crece?"
+        },
+        {
+          "pt": "Pedra, água e areia não comem e não crescem.",
+          "en": "Rock, water and sand do not eat and do not grow.",
+          "es": "Piedra, agua y arena no comen ni crecen."
+        },
+        {
+          "pt": "Ser vivo nasce, cresce, come e tem filhotes. Planta também é ser vivo!",
+          "en": "A living thing is born, grows, eats and has babies. A plant is alive too!",
+          "es": "El ser vivo nace, crece, come y tiene crías. ¡La planta también vive!"
+        }
+      ],
+      "recompensa": {
+        "moedas": 10,
+        "album": "ipe"
+      },
+      "bots": [
+        {
+          "papel": "atrapalha",
+          "nome": {
+            "pt": "Saruê",
+            "en": "Opossum",
+            "es": "Zarigüeya"
+          },
+          "icone": "🐀",
+          "onde": [
+            -14,
+            -22
+          ],
+          "descanso": 38,
+          "modelo": "sarue",
+          "altura": 1.0,
+          "rota": [
+            [
+              -15,
+              -20
+            ],
+            [
+              -17,
+              -27
+            ],
+            [
+              -12,
+              -30
+            ]
+          ],
+          "falas": {
+            "graca": {
+              "pt": "Hehe! Escondi um fruto por aí. Não vale nota, viu?",
+              "en": "Hehe! I hid a fruit somewhere. It doesn't cost you points!",
+              "es": "¡Je! Escondí una fruta por ahí. ¡No te quita nota!"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "trecho",
+      "id": "vereda",
+      "min": 3,
+      "centro": [
+        0,
+        -40
+      ],
+      "nota_pedagogica": "EF03MA (localização espacial) + formas planas. Direções e formas no mapa.",
+      "titulo": {
+        "pt": "Vereda",
+        "en": "Wetland path",
+        "es": "Vereda"
+      },
+      "ensina": [
+        {
+          "obj": "rota",
+          "icone": "🗺️",
+          "onde": [
+            -3,
+            -38
+          ],
+          "placa": {
+            "pt": "No mapa: em frente,\nà direita,\nà esquerda.",
+            "en": "On the map: ahead,\nto the right,\nto the left.",
+            "es": "En el mapa: al frente,\na la derecha,\na la izquierda."
+          },
+          "foto": "mapa-formas.svg",
+          "nome": {
+            "pt": "O mapa",
+            "en": "The map",
+            "es": "El mapa"
+          }
+        },
+        {
+          "obj": "rota",
+          "icone": "🔺",
+          "examinar": "mapa",
+          "onde": [
+            3,
+            -40
+          ],
+          "texto": {
+            "pt": "Cada poste tem uma forma: triângulo, quadrado e círculo.",
+            "en": "Each post has a shape: triangle, square and circle.",
+            "es": "Cada poste tiene una forma: triángulo, cuadrado y círculo."
+          },
+          "foto": "mapa-formas.svg",
+          "nome": {
+            "pt": "As formas",
+            "en": "The shapes",
+            "es": "Las formas"
+          }
+        },
+        {
+          "obj": "rota",
+          "icone": "🌴",
+          "examinar": "buriti",
+          "onde": [
+            -8,
+            -42
+          ],
+          "texto": {
+            "pt": "Onde tem buriti, tem água perto. Isto é uma vereda.",
+            "en": "Where there is buriti, water is near. This is a wetland.",
+            "es": "Donde hay buriti, hay agua cerca. Esto es una vereda."
+          },
+          "foto": "buriti.svg",
+          "nome": {
+            "pt": "Buriti",
+            "en": "Buriti palm",
+            "es": "Palma buriti"
+          }
+        }
+      ],
+      "descobertas": [
+        {
+          "album": "buriti",
+          "onde": [
+            -10,
+            -46
+          ]
+        },
+        {
+          "album": "capivara",
+          "onde": [
+            -16,
+            -42
+          ]
+        }
+      ],
+      "moedas": [
+        [
+          1,
+          -36
+        ],
+        [
+          -2,
+          -44
+        ],
+        [
+          4,
+          -48
+        ],
+        [
+          0,
+          -52
+        ]
+      ],
+      "bots": [
+        {
+          "papel": "informante",
+          "nome": {
+            "pt": "Dona Célia",
+            "en": "Ms. Célia",
+            "es": "Doña Celia"
+          },
+          "icone": "🔭",
+          "onde": [
+            6,
+            -37
+          ],
+          "descanso": 30,
+          "falas": {
+            "oi": {
+              "pt": "Sou pesquisadora. Quer ajuda com o mapa?",
+              "en": "I'm a researcher. Need help with the map?",
+              "es": "Soy investigadora. ¿Quieres ayuda con el mapa?"
+            }
+          },
+          "duvidas": [
+            {
+              "pergunta": {
+                "pt": "O que é 'à direita'?",
+                "en": "What is 'to the right'?",
+                "es": "¿Qué es 'a la derecha'?"
+              },
+              "resposta": {
+                "pt": "É o lado da sua mão de escrever, olhando para a frente.",
+                "en": "It's the side of your writing hand, looking forward.",
+                "es": "Es el lado de tu mano de escribir, mirando al frente."
+              }
+            },
+            {
+              "pergunta": {
+                "pt": "Quais formas eu procuro?",
+                "en": "Which shapes?",
+                "es": "¿Qué formas busco?"
+              },
+              "resposta": {
+                "pt": "Triângulo tem 3 lados, quadrado tem 4 iguais e círculo é redondo.",
+                "en": "A triangle has 3 sides, a square has 4 equal ones, a circle is round.",
+                "es": "El triángulo tiene 3 lados, el cuadrado 4 iguales y el círculo es redondo."
+              }
+            }
+          ],
+          "genero": "f",
+          "cor": "#06b6d4"
+        }
+      ]
+    },
+    {
+      "tipo": "desafio",
+      "id": "d-rota",
+      "desafio": "rota",
+      "obj": "rota",
+      "min": 3,
+      "peso": 1,
+      "centro": [
+        0,
+        -54
+      ],
+      "portao": [
+        0,
+        -62
+      ],
+      "nota_pedagogica": "EF03MA localização e formas: percorrer na ordem dada, lendo direção e forma.",
+      "enunciado": {
+        "pt": "Chegue ao posto de observação na ordem certa dos postes.",
+        "en": "Reach the lookout following the posts in the right order.",
+        "es": "Llega al puesto de observación en el orden correcto de los postes."
+      },
+      "pontos": [
+        {
+          "onde": [
+            -6,
+            -52
+          ],
+          "forma": "triangulo",
+          "instrucao": {
+            "pt": "1º: vá em frente e vire à ESQUERDA no poste do TRIÂNGULO 🔺",
+            "en": "1st: go ahead and turn LEFT at the TRIANGLE post 🔺",
+            "es": "1º: ve al frente y gira a la IZQUIERDA en el poste del TRIÁNGULO 🔺"
+          }
+        },
+        {
+          "onde": [
+            7,
+            -56
+          ],
+          "forma": "quadrado",
+          "instrucao": {
+            "pt": "2º: atravesse até o poste do QUADRADO 🟦, do outro lado",
+            "en": "2nd: cross to the SQUARE post 🟦 on the other side",
+            "es": "2º: cruza hasta el poste del CUADRADO 🟦, del otro lado"
+          }
+        },
+        {
+          "onde": [
+            0,
+            -60
+          ],
+          "forma": "circulo",
+          "instrucao": {
+            "pt": "3º: agora o poste do CÍRCULO 🟢, na frente do posto",
+            "en": "3rd: now the CIRCLE post 🟢, in front of the lookout",
+            "es": "3º: ahora el poste del CÍRCULO 🟢, frente al puesto"
+          }
+        }
+      ],
+      "dicas": [
+        {
+          "pt": "Olhe o poste que está brilhando: é o próximo.",
+          "en": "Look at the glowing post: that's the next one.",
+          "es": "Mira el poste que brilla: es el siguiente."
+        },
+        {
+          "pt": "Conte os lados: 3 é triângulo, 4 iguais é quadrado.",
+          "en": "Count the sides: 3 is a triangle, 4 equal is a square.",
+          "es": "Cuenta los lados: 3 es triángulo, 4 iguales es cuadrado."
+        },
+        {
+          "pt": "A ordem é triângulo, quadrado e círculo. Vá de um em um.",
+          "en": "The order is triangle, square, circle. One at a time.",
+          "es": "El orden es triángulo, cuadrado y círculo. De uno en uno."
+        }
+      ],
+      "recompensa": {
+        "moedas": 10,
+        "album": "gaviao"
+      },
+      "bots": [
+        {
+          "papel": "informante",
+          "nome": {
+            "pt": "Léa",
+            "en": "Léa",
+            "es": "Léa"
+          },
+          "icone": "🧑‍🚒",
+          "onde": [
+            9,
+            -63
+          ],
+          "descanso": 30,
+          "falas": {
+            "oi": {
+              "pt": "Daqui de cima a gente vê o parque todo.",
+              "en": "From up here we can see the whole park.",
+              "es": "Desde aquí arriba se ve todo el parque."
+            }
+          },
+          "duvidas": [
+            {
+              "pergunta": {
+                "pt": "Para que serve o posto?",
+                "en": "What's the lookout for?",
+                "es": "¿Para qué sirve el puesto?"
+              },
+              "resposta": {
+                "pt": "Para ver fumaça de longe e avisar antes do fogo crescer.",
+                "en": "To spot smoke far away and warn before fire grows.",
+                "es": "Para ver humo de lejos y avisar antes de que el fuego crezca."
+              }
+            }
+          ],
+          "genero": "f",
+          "cor": "#f97316"
+        }
+      ]
+    },
+    {
+      "tipo": "trecho",
+      "id": "cerradao",
+      "min": 3,
+      "centro": [
+        0,
+        -72
+      ],
+      "nota_pedagogica": "EF03CI: plantas do Cerrado, comestíveis e perigosas. Nunca provar nada sem adulto.",
+      "titulo": {
+        "pt": "Cerradão",
+        "en": "Dense Cerrado",
+        "es": "Cerradón"
+      },
+      "ensina": [
+        {
+          "obj": "comer",
+          "icone": "🥭",
+          "examinar": "pequizeiro",
+          "onde": [
+            -4,
+            -70
+          ],
+          "texto": {
+            "pt": "Pequi é comida! Raspe com os dentes: o caroço tem espinho.",
+            "en": "Pequi is food! Scrape it with your teeth: the pit has spines.",
+            "es": "¡El pequi es comida! Ráspalo con los dientes: el carozo tiene espinas."
+          },
+          "foto": "pequi.svg",
+          "nome": {
+            "pt": "Pequi",
+            "en": "Pequi",
+            "es": "Pequi"
+          }
+        },
+        {
+          "obj": "comer",
+          "icone": "🥜",
+          "examinar": "baru",
+          "onde": [
+            5,
+            -74
+          ],
+          "texto": {
+            "pt": "Baru é castanha. Torrada, dá energia e é bem gostosa.",
+            "en": "Baru is a nut. Roasted, it gives energy and tastes great.",
+            "es": "El baru es castaña. Tostada, da energía y es rica."
+          },
+          "foto": "baru.svg",
+          "nome": {
+            "pt": "Baru",
+            "en": "Baru",
+            "es": "Baru"
+          }
+        },
+        {
+          "obj": "comer",
+          "icone": "⚠️",
+          "onde": [
+            0,
+            -78
+          ],
+          "placa": {
+            "pt": "Nunca prove fruto\nsem um adulto\ndizer que pode.",
+            "en": "Never taste a fruit\nwithout a grown-up\nsaying it's safe.",
+            "es": "Nunca pruebes un fruto\nsin que un adulto\ndiga que se puede."
+          },
+          "foto": "pequi.svg",
+          "nome": {
+            "pt": "Cuidado!",
+            "en": "Careful!",
+            "es": "¡Cuidado!"
+          }
+        }
+      ],
+      "descobertas": [
+        {
+          "album": "pequi",
+          "onde": [
+            -6,
+            -74
+          ]
+        },
+        {
+          "album": "baru",
+          "onde": [
+            7,
+            -77
+          ]
+        },
+        {
+          "album": "tamandua",
+          "onde": [
+            -10,
+            -80
+          ]
+        }
+      ],
+      "moedas": [
+        [
+          2,
+          -68
+        ],
+        [
+          -3,
+          -76
+        ],
+        [
+          6,
+          -80
+        ],
+        [
+          0,
+          -82
+        ]
+      ],
+      "bots": [
+        {
+          "papel": "colega",
+          "nome": {
+            "pt": "Rafa",
+            "en": "Rafa",
+            "es": "Rafa"
+          },
+          "icone": "🧒",
+          "onde": [
+            -7,
+            -67
+          ],
+          "descanso": 44,
+          "falas": {
+            "oi": {
+              "pt": "Olha o pé de pequi! Dá vontade, né?",
+              "en": "Look at the pequi tree! Tempting, isn't it?",
+              "es": "¡Mira el pequi! Da ganas, ¿no?"
+            },
+            "pensa": {
+              "pt": "Será que dá pra morder o pequi inteiro? Acho que não...",
+              "en": "Can you bite the whole pequi? I don't think so...",
+              "es": "¿Se puede morder el pequi entero? Creo que no..."
+            }
+          },
+          "genero": "f",
+          "cor": "#22c55e"
+        },
+        {
+          "papel": "ajuda",
+          "nome": {
+            "pt": "Tatu-bola",
+            "en": "Armadillo",
+            "es": "Tatú bolita"
+          },
+          "icone": "🦔",
+          "onde": [
+            7,
+            -76
+          ],
+          "descanso": 34,
+          "modelo": "tatu",
+          "altura": 1.1,
+          "falas": {
+            "dica": {
+              "pt": "O que a gente come aqui: pequi e baru. O resto, nem toque.",
+              "en": "What we eat here: pequi and baru. Don't touch the rest.",
+              "es": "Lo que comemos aquí: pequi y baru. Lo demás, ni lo toques."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "desafio",
+      "id": "d-comer",
+      "desafio": "quiz",
+      "obj": "comer",
+      "min": 2,
+      "peso": 1,
+      "centro": [
+        0,
+        -84
+      ],
+      "portao": [
+        0,
+        -86
+      ],
+      "nota_pedagogica": "Checagem rápida de comestível x perigoso. 2 a 3 alternativas, como na Tabuada.",
+      "enunciado": {
+        "pt": "Comestível ou perigoso?",
+        "en": "Edible or dangerous?",
+        "es": "¿Comestible o peligroso?"
+      },
+      "perguntas": [
+        {
+          "icone": "🥭",
+          "enunciado": {
+            "pt": "Achei um pequi no chão. O que eu faço?",
+            "en": "I found a pequi on the ground. What do I do?",
+            "es": "Encontré un pequi en el suelo. ¿Qué hago?"
+          },
+          "alternativas": [
+            {
+              "icone": "✅",
+              "certa": true,
+              "texto": {
+                "pt": "Mostro para o adulto e raspo com os dentes",
+                "en": "Show a grown-up and scrape it with my teeth",
+                "es": "Se lo muestro al adulto y lo raspo con los dientes"
+              }
+            },
+            {
+              "icone": "❌",
+              "texto": {
+                "pt": "Mordo o caroço com força",
+                "en": "Bite the pit hard",
+                "es": "Muerdo el carozo con fuerza"
+              }
+            }
+          ]
+        },
+        {
+          "icone": "🍄",
+          "enunciado": {
+            "pt": "E um cogumelo que eu não conheço?",
+            "en": "And a mushroom I don't know?",
+            "es": "¿Y un hongo que no conozco?"
+          },
+          "alternativas": [
+            {
+              "icone": "❌",
+              "texto": {
+                "pt": "Experimento um pedacinho",
+                "en": "Try a little piece",
+                "es": "Pruebo un pedacito"
+              }
+            },
+            {
+              "icone": "✅",
+              "certa": true,
+              "texto": {
+                "pt": "Não mexo e chamo o adulto",
+                "en": "Leave it and call a grown-up",
+                "es": "No lo toco y llamo al adulto"
+              }
+            },
+            {
+              "icone": "❌",
+              "texto": {
+                "pt": "Levo no bolso para casa",
+                "en": "Put it in my pocket",
+                "es": "Me lo llevo en el bolsillo"
+              }
+            }
+          ]
+        },
+        {
+          "icone": "🥜",
+          "enunciado": {
+            "pt": "Qual destes é comida do Cerrado?",
+            "en": "Which of these is Cerrado food?",
+            "es": "¿Cuál de estos es comida del Cerrado?"
+          },
+          "alternativas": [
+            {
+              "icone": "🥜",
+              "certa": true,
+              "texto": {
+                "pt": "Castanha de baru torrada",
+                "en": "Roasted baru nut",
+                "es": "Castaña de baru tostada"
+              }
+            },
+            {
+              "icone": "🪨",
+              "texto": {
+                "pt": "Pedrinha do caminho",
+                "en": "Pebble from the path",
+                "es": "Piedrita del camino"
+              }
+            }
+          ]
+        }
+      ],
+      "dicas": [
+        {
+          "pt": "Na dúvida, não leve à boca. Chame o adulto.",
+          "en": "If in doubt, don't eat it. Call a grown-up.",
+          "es": "Si dudas, no lo comas. Llama al adulto."
+        },
+        {
+          "pt": "Pequi e baru são comida. Cogumelo desconhecido, nunca.",
+          "en": "Pequi and baru are food. Unknown mushroom, never.",
+          "es": "Pequi y baru son comida. Hongo desconocido, nunca."
+        },
+        {
+          "pt": "A regra do parque: só come o que o adulto disse que pode.",
+          "en": "Park rule: only eat what a grown-up says is safe.",
+          "es": "Regla del parque: solo comes lo que el adulto autorizó."
+        }
+      ],
+      "recompensa": {
+        "moedas": 10,
+        "album": "sarue"
+      }
+    },
+    {
+      "tipo": "trecho",
+      "id": "corrego",
+      "min": 3,
+      "centro": [
+        0,
+        -96
+      ],
+      "nota_pedagogica": "EF03CI cadeia alimentar: produtor, quem come planta e quem come bicho.",
+      "titulo": {
+        "pt": "Beira do córrego",
+        "en": "Creek bank",
+        "es": "Orilla del arroyo"
+      },
+      "ensina": [
+        {
+          "obj": "cadeia",
+          "icone": "☀️",
+          "onde": [
+            -3,
+            -94
+          ],
+          "placa": {
+            "pt": "O sol faz a planta\ncrescer. Tudo\ncomeça nele.",
+            "en": "The sun makes plants\ngrow. Everything\nstarts there.",
+            "es": "El sol hace crecer\nla planta. Todo\nempieza en él."
+          },
+          "foto": "cadeia-alimentar.svg",
+          "nome": {
+            "pt": "Tudo começa no sol",
+            "en": "It all starts with the sun",
+            "es": "Todo empieza en el sol"
+          }
+        },
+        {
+          "obj": "cadeia",
+          "icone": "🦫",
+          "onde": [
+            4,
+            -98
+          ],
+          "placa": {
+            "pt": "A capivara come\ncapim. O capim\nnão come ninguém.",
+            "en": "The capybara eats\ngrass. Grass eats\nnobody.",
+            "es": "El carpincho come\npasto. El pasto\nno come a nadie."
+          },
+          "foto": "capivara.svg",
+          "nome": {
+            "pt": "Capivara",
+            "en": "Capybara",
+            "es": "Carpincho"
+          }
+        },
+        {
+          "obj": "cadeia",
+          "icone": "🐺",
+          "examinar": "tronco",
+          "onde": [
+            -6,
+            -100
+          ],
+          "texto": {
+            "pt": "O lobo-guará come fruta e bichinhos. Ele vem depois na fila.",
+            "en": "The maned wolf eats fruit and small animals. It comes later in line.",
+            "es": "El aguará guazú come fruta y animalitos. Viene después en la fila."
+          },
+          "foto": "lobo-guara.svg",
+          "nome": {
+            "pt": "Lobo-guará",
+            "en": "Maned wolf",
+            "es": "Aguará guazú"
+          }
+        }
+      ],
+      "descobertas": [
+        {
+          "album": "lobo-guara",
+          "onde": [
+            -8,
+            -104
+          ]
+        }
+      ],
+      "moedas": [
+        [
+          1,
+          -92
+        ],
+        [
+          -2,
+          -98
+        ],
+        [
+          5,
+          -104
+        ],
+        [
+          0,
+          -108
+        ]
+      ],
+      "bots": [
+        {
+          "papel": "informante",
+          "nome": {
+            "pt": "Seu Antônio",
+            "en": "Mr. Antônio",
+            "es": "Don Antonio"
+          },
+          "icone": "🧑‍🚒",
+          "onde": [
+            -4,
+            -91
+          ],
+          "descanso": 30,
+          "falas": {
+            "oi": {
+              "pt": "Chegamos na água. Aqui dá para ver quem come quem.",
+              "en": "We reached the water. Here you can see who eats whom.",
+              "es": "Llegamos al agua. Aquí se ve quién come a quién."
+            }
+          },
+          "duvidas": [
+            {
+              "pergunta": {
+                "pt": "O que é cadeia alimentar?",
+                "en": "What is a food chain?",
+                "es": "¿Qué es la cadena alimentaria?"
+              },
+              "resposta": {
+                "pt": "É a fila do quem-come-quem. Começa sempre no sol e na planta.",
+                "en": "It's the who-eats-whom line. It always starts with sun and plant.",
+                "es": "Es la fila de quién-come-a-quién. Empieza siempre en el sol y la planta."
+              }
+            },
+            {
+              "pergunta": {
+                "pt": "E se faltar capim?",
+                "en": "What if the grass is gone?",
+                "es": "¿Y si falta el pasto?"
+              },
+              "resposta": {
+                "pt": "Aí falta comida para quem come capim. A fila toda sente.",
+                "en": "Then there's no food for grass-eaters. The whole line feels it.",
+                "es": "Entonces falta comida para quien come pasto. Toda la fila lo siente."
+              }
+            }
+          ],
+          "genero": "m",
+          "cor": "#f97316"
+        }
+      ]
+    },
+    {
+      "tipo": "desafio",
+      "id": "d-cadeia",
+      "desafio": "ordenar",
+      "obj": "cadeia",
+      "min": 3,
+      "peso": 2,
+      "centro": [
+        0,
+        -110
+      ],
+      "portao": [
+        0,
+        -112
+      ],
+      "nota_pedagogica": "Desafio final: aplica cadeia alimentar e fecha a missão (recuperar o equilíbrio). Peso 2.",
+      "enunciado": {
+        "pt": "Monte a fila do quem-come-quem e devolva o equilíbrio ao Cerrado.",
+        "en": "Build the who-eats-whom line and bring balance back to the Cerrado.",
+        "es": "Arma la fila de quién-come-a-quién y devuelve el equilibrio al Cerrado."
+      },
+      "sequencia": [
+        {
+          "id": "sol",
+          "emoji": "☀️",
+          "texto": {
+            "pt": "Sol",
+            "en": "Sun",
+            "es": "Sol"
+          }
+        },
+        {
+          "id": "capim",
+          "emoji": "🌾",
+          "texto": {
+            "pt": "Capim",
+            "en": "Grass",
+            "es": "Pasto"
+          }
+        },
+        {
+          "id": "capivara",
+          "emoji": "🦫",
+          "texto": {
+            "pt": "Capivara",
+            "en": "Capybara",
+            "es": "Carpincho"
+          }
+        },
+        {
+          "id": "lobo",
+          "emoji": "🐺",
+          "texto": {
+            "pt": "Lobo-guará",
+            "en": "Maned wolf",
+            "es": "Aguará guazú"
+          }
+        }
+      ],
+      "dicas": [
+        {
+          "pt": "Tudo começa no sol.",
+          "en": "Everything starts with the sun.",
+          "es": "Todo empieza en el sol."
+        },
+        {
+          "pt": "Depois vem a planta, depois quem come planta.",
+          "en": "Then the plant, then who eats the plant.",
+          "es": "Después la planta, después quien come planta."
+        },
+        {
+          "pt": "A ordem é sol, capim, capivara e lobo-guará.",
+          "en": "The order is sun, grass, capybara and maned wolf.",
+          "es": "El orden es sol, pasto, carpincho y aguará guazú."
+        }
+      ],
+      "recompensa": {
+        "moedas": 20,
+        "album": "capivara"
+      },
+      "bots": [
+        {
+          "papel": "colega",
+          "nome": {
+            "pt": "Rafa",
+            "en": "Rafa",
+            "es": "Rafa"
+          },
+          "icone": "🧒",
+          "onde": [
+            4,
+            -107
+          ],
+          "descanso": 44,
+          "falas": {
+            "oi": {
+              "pt": "Último desafio! Eu começaria pelo lobo... ou não?",
+              "en": "Last challenge! I'd start with the wolf... or not?",
+              "es": "¡Último desafío! Yo empezaría por el lobo... ¿o no?"
+            },
+            "pensa": {
+              "pt": "Pensa comigo: quem não come ninguém fica no começo.",
+              "en": "Think with me: whoever eats nobody goes first.",
+              "es": "Piensa conmigo: quien no come a nadie va primero."
+            }
+          },
+          "genero": "f",
+          "cor": "#22c55e"
+        }
+      ]
+    },
+    {
+      "tipo": "conclusao",
+      "min": 2
+    }
+  ]
+}

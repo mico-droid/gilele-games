@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ver a nota pelo código · Gilelê Games</title>
+<meta name="description" content="Página do professor: descubra a nota do aluno a partir do código de 4 dígitos da Série Escolar do Gilelê Games.">
+<meta name="theme-color" content="#0F2A3D">
+<link rel="icon" href="../icons/portal.svg">
+<link rel="apple-touch-icon" href="../icons/portal-192.png">
+<style>
+:root{--bg:#0F2A3D;--card:#15374f;--line:#27536f;--fg:#eef4f8;--mut:#9fb8c9;--am:#E8A33D;--ok:#22c55e;--bad:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:22px 16px 60px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+header img{width:34px;height:34px}
+h1{font-size:1.5rem;margin:0}
+h2{font-size:1.05rem;margin:26px 0 8px;color:var(--am)}
+p{color:var(--mut);margin:.5em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 4px;font-weight:600}
+input,textarea,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0c2334;color:var(--fg);font:inherit}
+textarea{min-height:120px;resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+input.cod{font-size:28px;letter-spacing:8px;text-align:center;font-weight:800}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>div{flex:1 1 150px}
+button{margin-top:14px;width:100%;padding:13px;border:0;border-radius:11px;background:var(--am);color:#2a1a04;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+button.alt{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:600;font-size:15px;padding:9px}
+#res{margin-top:16px;text-align:center;font-weight:800;font-size:2.4rem;line-height:1.2;min-height:1.2em}
+#res.ok{color:var(--ok)} #res.bad{color:var(--bad);font-size:1.5rem}
+#resSub{text-align:center;color:var(--mut);font-size:.88rem}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+th{color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+td.n{font-weight:800;font-size:1.1rem}
+td.bad{color:var(--bad);font-weight:600}
+.tools{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}
+.tools button{width:auto;margin:0;padding:6px 11px;font-size:13px;background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:600}
+.tools button.sel{background:var(--am);color:#2a1a04;border-color:var(--am)}
+small{color:var(--mut);font-size:.82rem}
+h3{font-size:.95rem;margin:18px 0 6px;color:var(--fg)}
+.big{margin-top:10px;text-align:center;font-size:1.9rem;font-weight:800;letter-spacing:2px;color:var(--am);
+ background:#0c2334;border:1px dashed var(--line);border-radius:12px;padding:12px 8px;word-break:break-all}
+.link{margin-top:8px;background:#0c2334;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+ font:13px ui-monospace,Menlo,monospace;color:var(--fg);word-break:break-all;min-height:20px}
+.prof{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-top:8px}
+.prof #pv{flex:0 0 132px;background:#0c2334;border:1px solid var(--line);border-radius:12px;padding:6px}
+.prof #pv svg{display:block;width:120px;height:170px}
+.profcols{flex:1 1 240px;min-width:230px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{width:auto;margin:0;padding:6px 11px;font-size:13px;font-weight:700;background:transparent;
+ color:var(--mut);border:1px solid var(--line);border-radius:999px}
+.chips button.sel{background:var(--am);color:#2a1a04;border-color:var(--am)}
+.chips.sw button{width:30px;height:30px;padding:0;border-radius:50%}
+.chips.sw button.sel{outline:3px solid var(--am);outline-offset:2px}
+footer{margin-top:40px;color:var(--mut);font-size:.85rem;text-align:center}
+a{color:var(--am)}
+.hint{background:#0c2334;border-left:3px solid var(--am);border-radius:0 8px 8px 0;padding:9px 12px;margin-top:10px;font-size:.88rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+  <div class="tools" id="langs"></div>
+  <header>
+    <img src="../icons/portal.svg" alt="">
+    <h1 data-t="h1">Ver a nota pelo código</h1>
+  </header>
+  <p data-t="sub">O jogo mostra ao aluno um código de 4 dígitos. O código <b>carrega a nota</b>, cifrada com o código da sua turma. Print editado não muda nada: o que vale é o que sai daqui.</p>
+
+  <div class="card">
+    <h2 data-t="secSecret">🔑 Código da turma</h2>
+    <p data-t="secretWhy">O mesmo que você passou para a turma. Fica salvo neste navegador: digite uma vez só.</p>
+    <input id="seg" maxlength="32" placeholder="CIENCIAS3A" autocomplete="off">
+    <button class="alt" id="limpar" data-t="clear">Esquecer o código da turma neste aparelho</button>
+  </div>
+
+
+  <div class="card">
+    <h2 data-t="secTurma">👩‍🏫 Minha turma e o link para os alunos</h2>
+    <p data-t="turmaWhy">Escreva o nome da turma. O sistema acrescenta um <b>dígito verificador</b>: se o aluno digitar errado, o jogo avisa na hora, em vez de gerar uma nota errada em silêncio.</p>
+    <label for="base" data-t="lBase">Nome da turma</label>
+    <input id="base" maxlength="28" placeholder="Ciências 3A" autocomplete="off">
+    <div class="big" id="turmaOut">—</div>
+    <button class="alt" id="copTurma" data-t="copTurma">Copiar o código da turma</button>
+
+    <h3 data-t="secProf">🧍 Como você aparece no jogo</h3>
+    <p data-t="profWhy">A professora que recebe a turma na entrada do jogo pode ser você. Isto viaja no link — nada é salvo em servidor nenhum.</p>
+    <div class="prof">
+      <div id="pv"></div>
+      <div class="profcols">
+        <label for="pnome" data-t="lPNome">Seu nome no jogo</label>
+        <input id="pnome" maxlength="14" placeholder="Dona Marta" autocomplete="off">
+        <label data-t="lPTipo">Tipo</label>
+        <div class="chips" id="ptipo"></div>
+        <label data-t="lPCabelo">Cabelo</label>
+        <div class="chips" id="pcabelo"></div>
+        <label data-t="lPCorCabelo">Cor do cabelo</label>
+        <div class="chips sw" id="pcorcab"></div>
+        <label data-t="lPPele">Pele</label>
+        <div class="chips sw" id="ppele"></div>
+        <label data-t="lPCor">Cor da roupa</label>
+        <div class="chips sw" id="pcor"></div>
+      </div>
+    </div>
+
+    <h3 data-t="secLink">🔗 Link para mandar para a turma</h3>
+    <label for="jogo" data-t="lJogo">Jogo</label>
+    <select id="jogo"><option value="../games/cerrado/">Expedição pelo Cerrado — 3º ano</option></select>
+    <div class="link" id="linkOut">—</div>
+    <button id="copLink" data-t="copLink">Copiar o link</button>
+    <p class="ez-msg" data-t="linkWhy" style="color:var(--mut);font-size:.86rem">Quem abrir este link já entra com o código da turma preenchido e com você na entrada. O aluno só escolhe o apelido.</p>
+  </div>
+
+  <div class="card">
+    <h2 data-t="secOne">🧍 Um aluno</h2>
+    <div class="row">
+      <div>
+        <label for="nick" data-t="lNick">Apelido (igual ao que ele digitou)</label>
+        <input id="nick" maxlength="14" placeholder="Zé" autocomplete="off">
+      </div>
+      <div>
+        <label for="data" data-t="lDate">Data da partida</label>
+        <input id="data" type="date">
+      </div>
+    </div>
+    <label for="cod" data-t="lCode">Código de 4 dígitos</label>
+    <input id="cod" class="cod" maxlength="4" inputmode="numeric" placeholder="0000" autocomplete="off">
+    <button id="ver" data-t="btn">Ver a nota</button>
+    <div id="res"></div>
+    <div id="resSub"></div>
+  </div>
+
+  <div class="card">
+    <h2 data-t="secList">📋 A turma de uma vez</h2>
+    <p data-t="listWhy">Cole uma linha por aluno: <b>apelido e código</b>, separados por espaço, vírgula, ponto e vírgula ou tabulação. Dá para colar direto de uma planilha.</p>
+    <textarea id="lista" placeholder="Zé 7314&#10;Ana, 2048&#10;João;9930"></textarea>
+    <button id="verLista" data-t="btnList">Ver as notas da turma</button>
+    <div id="tabela"></div>
+    <button class="alt" id="copiar" data-t="copy" style="display:none">Copiar para a planilha</button>
+  </div>
+
+  <div class="hint" data-t="limit">⚠️ Limite honesto: com 4 dígitos, um código de outro aluno, de outro dia ou de outra turma é recusado na maioria das vezes — mas às vezes passa e mostra uma nota qualquer. Por isso confira sempre o apelido e a data junto com o código.</div>
+
+  <footer>
+    <a href="../jogos.html" data-t="portal">🏠 Gilelê Games</a> ·
+    <a href="../privacidade.html" data-t="privacy">🔒 Privacidade</a><br>
+    <small data-t="foot">Nada é enviado para nenhum servidor: a conta é feita aqui no seu navegador.</small>
+  </footer>
+</main>
+
+<script type="module">
+// A MESMA função que o jogo usa para gerar o código (engine/quest/code.js).
+// Gerar e ler têm de ser um arquivo só — senão a nota lida sai errada.
+import { lerCodigo, normDate, montarCodigoTurma, conferirCodigoTurma } from "../engine/quest/code.js";
+
+const S = {
+  pt: { h1: "Ver a nota pelo código", sub: 'O jogo mostra ao aluno um código de 4 dígitos. O código <b>carrega a nota</b>, cifrada com o código da sua turma. Print editado não muda nada: o que vale é o que sai daqui.',
+    secTurma: "👩‍🏫 Minha turma e o link para os alunos",
+    turmaWhy: "Escreva o nome da turma. O sistema acrescenta um <b>dígito verificador</b>: se o aluno digitar errado, o jogo avisa na hora, em vez de gerar uma nota errada em silêncio.",
+    lBase: "Nome da turma", copTurma: "Copiar o código da turma", secProf: "🧍 Como você aparece no jogo",
+    profWhy: "A professora que recebe a turma na entrada do jogo pode ser você. Isto viaja no link — nada é salvo em servidor nenhum.",
+    lPNome: "Seu nome no jogo", lPTipo: "Tipo", lPCabelo: "Cabelo", lPCorCabelo: "Cor do cabelo", lPPele: "Pele", lPCor: "Cor da roupa",
+    secLink: "🔗 Link para mandar para a turma", lJogo: "Jogo", copLink: "Copiar o link",
+    linkWhy: "Quem abrir este link já entra com o código da turma preenchido e com você na entrada. O aluno só escolhe o apelido.",
+    tipoF: "Professora", tipoM: "Professor", cabCurto: "Curto", cabLongo: "Longo", cabRabo: "Rabo", cabMarias: "Marias", cabChanel: "Chanel", cabEspetado: "Espetado", cabCacheado: "Cacheado",
+    digitoRuim: "⚠️ Esse código não confere: o último número não bate com o resto. Confira a digitação.",
+    digitoBom: "✅ Código da turma confere.", semDigito: "ℹ️ Código antigo, sem dígito verificador. Gere um novo acima para o jogo poder avisar o aluno.",
+    secSecret: "🔑 Código da turma", secretWhy: "O mesmo que você passou para a turma. Fica salvo neste navegador: digite uma vez só.",
+    clear: "Esquecer o código da turma neste aparelho", secOne: "🧍 Um aluno", lNick: "Apelido (igual ao que ele digitou)",
+    lDate: "Data da partida", lCode: "Código de 4 dígitos", btn: "Ver a nota", secList: "📋 A turma de uma vez",
+    listWhy: "Cole uma linha por aluno: <b>apelido e código</b>, separados por espaço, vírgula, ponto e vírgula ou tabulação. Dá para colar direto de uma planilha.",
+    btnList: "Ver as notas da turma", copy: "Copiar para a planilha",
+    limit: "⚠️ Limite honesto: com 4 dígitos, um código de outro aluno, de outro dia ou de outra turma é recusado na maioria das vezes — mas às vezes passa e mostra uma nota qualquer. Por isso confira sempre o apelido e a data junto com o código.",
+    portal: "🏠 Gilelê Games", privacy: "🔒 Privacidade", foot: "Nada é enviado para nenhum servidor: a conta é feita aqui no seu navegador.",
+    nota: "Nota", invalido: "Código inválido", semSeg: "Digite primeiro o código da turma.", semCod: "Digite o código de 4 dígitos.",
+    semNick: "Digite o apelido do aluno.", thNick: "Apelido", thCode: "Código", thNota: "Nota", copiado: "Copiado!",
+    ruim: "Confira o apelido, a data e o código da turma.", vazio: "Cole a lista de apelidos e códigos.", linhaRuim: "linha sem código de 4 dígitos" },
+  en: { h1: "Read the grade from the code", sub: 'The game shows the student a 4-digit code. The code <b>carries the grade</b>, encrypted with your class code. An edited screenshot changes nothing: what counts is what comes out here.',
+    secTurma: "👩‍🏫 My class and the link for the students",
+    turmaWhy: "Type the class name. The system adds a <b>check digit</b>: if a student mistypes it, the game says so right away instead of silently producing a wrong grade.",
+    lBase: "Class name", copTurma: "Copy the class code", secProf: "🧍 How you appear in the game",
+    profWhy: "The teacher who greets the class at the entrance can be you. This travels in the link — nothing is stored on any server.",
+    lPNome: "Your name in the game", lPTipo: "Type", lPCabelo: "Hair", lPCorCabelo: "Hair colour", lPPele: "Skin", lPCor: "Clothes colour",
+    secLink: "🔗 Link to send to the class", lJogo: "Game", copLink: "Copy the link",
+    linkWhy: "Whoever opens this link starts with the class code already filled in and with you at the entrance. The student only picks a nickname.",
+    tipoF: "Teacher (f)", tipoM: "Teacher (m)", cabCurto: "Short", cabLongo: "Long", cabRabo: "Ponytail", cabMarias: "Pigtails", cabChanel: "Bob", cabEspetado: "Spiky", cabCacheado: "Curly",
+    digitoRuim: "⚠️ That code doesn't check out: the last number doesn't match the rest. Check the typing.",
+    digitoBom: "✅ Class code checks out.", semDigito: "ℹ️ Old code, no check digit. Generate a new one above so the game can warn the student.",
+    secSecret: "🔑 Class code", secretWhy: "The same one you gave the class. It stays in this browser: type it once.",
+    clear: "Forget the class code on this device", secOne: "🧍 One student", lNick: "Nickname (exactly as typed)",
+    lDate: "Date played", lCode: "4-digit code", btn: "Read the grade", secList: "📋 Whole class at once",
+    listWhy: "Paste one line per student: <b>nickname and code</b>, separated by space, comma, semicolon or tab. You can paste straight from a spreadsheet.",
+    btnList: "Read the class grades", copy: "Copy for the spreadsheet",
+    limit: "⚠️ Honest limit: with 4 digits, a code from another student, another day or another class is rejected most of the time — but sometimes it passes and shows a random grade. Always check the nickname and the date along with the code.",
+    portal: "🏠 Gilelê Games", privacy: "🔒 Privacy", foot: "Nothing is sent to any server: the maths happens in your browser.",
+    nota: "Grade", invalido: "Invalid code", semSeg: "Type the class code first.", semCod: "Type the 4-digit code.",
+    semNick: "Type the student's nickname.", thNick: "Nickname", thCode: "Code", thNota: "Grade", copiado: "Copied!",
+    ruim: "Check the nickname, the date and the class code.", vazio: "Paste the list of nicknames and codes.", linhaRuim: "line without a 4-digit code" },
+  es: { h1: "Ver la nota por el código", sub: 'El juego muestra al alumno un código de 4 dígitos. El código <b>lleva la nota</b>, cifrada con el código de tu clase. Una captura editada no cambia nada: vale lo que sale de aquí.',
+    secTurma: "👩‍🏫 Mi clase y el enlace para los alumnos",
+    turmaWhy: "Escribe el nombre de la clase. El sistema agrega un <b>dígito verificador</b>: si el alumno lo escribe mal, el juego avisa al instante en vez de generar una nota equivocada en silencio.",
+    lBase: "Nombre de la clase", copTurma: "Copiar el código de la clase", secProf: "🧍 Cómo apareces en el juego",
+    profWhy: "La maestra que recibe a la clase en la entrada puedes ser tú. Esto viaja en el enlace — nada se guarda en ningún servidor.",
+    lPNome: "Tu nombre en el juego", lPTipo: "Tipo", lPCabelo: "Pelo", lPCorCabelo: "Color de pelo", lPPele: "Piel", lPCor: "Color de ropa",
+    secLink: "🔗 Enlace para mandar a la clase", lJogo: "Juego", copLink: "Copiar el enlace",
+    linkWhy: "Quien abra este enlace entra con el código de la clase ya puesto y contigo en la entrada. El alumno solo elige su apodo.",
+    tipoF: "Maestra", tipoM: "Maestro", cabCurto: "Corto", cabLongo: "Largo", cabRabo: "Coleta", cabMarias: "Coletas", cabChanel: "Bob", cabEspetado: "Punta", cabCacheado: "Rizado",
+    digitoRuim: "⚠️ Ese código no cuadra: el último número no coincide con el resto. Revisa lo escrito.",
+    digitoBom: "✅ El código de la clase cuadra.", semDigito: "ℹ️ Código antiguo, sin dígito verificador. Genera uno nuevo arriba para que el juego pueda avisar al alumno.",
+    secSecret: "🔑 Código de la clase", secretWhy: "El mismo que diste a la clase. Queda guardado en este navegador: escríbelo una sola vez.",
+    clear: "Olvidar el código de la clase en este aparato", secOne: "🧍 Un alumno", lNick: "Apodo (igual al que escribió)",
+    lDate: "Fecha de la partida", lCode: "Código de 4 dígitos", btn: "Ver la nota", secList: "📋 Toda la clase de una vez",
+    listWhy: "Pega una línea por alumno: <b>apodo y código</b>, separados por espacio, coma, punto y coma o tabulación. Puedes pegar directo de una planilla.",
+    btnList: "Ver las notas de la clase", copy: "Copiar para la planilla",
+    limit: "⚠️ Límite honesto: con 4 dígitos, un código de otro alumno, de otro día o de otra clase se rechaza la mayoría de las veces — pero a veces pasa y muestra una nota cualquiera. Revisa siempre el apodo y la fecha junto con el código.",
+    portal: "🏠 Gilelê Games", privacy: "🔒 Privacidad", foot: "Nada se envía a ningún servidor: la cuenta se hace en tu navegador.",
+    nota: "Nota", invalido: "Código no válido", semSeg: "Escribe primero el código de la clase.", semCod: "Escribe el código de 4 dígitos.",
+    semNick: "Escribe el apodo del alumno.", thNick: "Apodo", thCode: "Código", thNota: "Nota", copiado: "¡Copiado!",
+    ruim: "Revisa el apodo, la fecha y el código de la clase.", vazio: "Pega la lista de apodos y códigos.", linhaRuim: "línea sin código de 4 dígitos" },
+};
+const KEY_LANG = "gilele:lang", KEY_SEC = "gilele:qSegredo";
+const ls = { get(k, d = "") { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } },
+             set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+             del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+
+let lang = ["pt", "en", "es"].includes(ls.get(KEY_LANG)) ? ls.get(KEY_LANG) : (navigator.language || "pt").slice(0, 2);
+if (!S[lang]) lang = "pt";
+const T = (k) => (S[lang][k] ?? S.pt[k] ?? k);
+const $ = (id) => document.getElementById(id);
+
+function aplicar() {
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+  document.querySelectorAll("[data-t]").forEach((el) => { el.innerHTML = T(el.dataset.t); });
+  document.title = T("h1") + " · Gilelê Games";
+  $("langs").replaceChildren(...["pt", "en", "es"].map((l) => {
+    const b = document.createElement("button");
+    b.textContent = l.toUpperCase(); if (l === lang) b.className = "sel";
+    b.onclick = () => { lang = l; ls.set(KEY_LANG, l); aplicar(); if (window.__redesenha) window.__redesenha(); };
+    return b;
+  }));
+}
+
+// o segredo da turma fica salvo (a professora digita uma vez só)
+$("seg").value = ls.get(KEY_SEC, "");
+$("seg").addEventListener("input", () => ls.set(KEY_SEC, $("seg").value));
+$("limpar").onclick = () => { ls.del(KEY_SEC); $("seg").value = ""; $("seg").focus(); };
+$("data").value = normDate(new Date());
+$("cod").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4); });
+
+const virg = (n) => n.toFixed(1).replace(".", ",");
+function dizer(txt, cls, sub = "") {
+  $("res").textContent = txt; $("res").className = cls || "";
+  $("resSub").textContent = sub;
+}
+
+$("ver").onclick = () => {
+  const segredo = $("seg").value.trim();
+  if (!segredo) { dizer("—", "bad", T("semSeg")); $("seg").focus(); return; }
+  const apelido = $("nick").value.trim();
+  if (!apelido) { dizer("—", "bad", T("semNick")); $("nick").focus(); return; }
+  const codigo = $("cod").value.trim();
+  if (codigo.length !== 4) { dizer("—", "bad", T("semCod")); $("cod").focus(); return; }
+  const r = lerCodigo({ codigo, apelido, segredo, data: $("data").value });
+  if (r.ok) dizer(T("nota") + " " + virg(r.nota), "ok", apelido + " · " + $("data").value);
+  else dizer(T("invalido"), "bad", T("ruim"));
+};
+["cod", "nick", "seg"].forEach((id) => $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") $("ver").click(); }));
+
+let ultimaTabela = "";
+$("verLista").onclick = () => {
+  const segredo = $("seg").value.trim();
+  const alvo = $("tabela");
+  if (!segredo) { alvo.innerHTML = '<p class="bad">' + T("semSeg") + "</p>"; return; }
+  const data = $("data").value;
+  const linhas = $("lista").value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (!linhas.length) { alvo.innerHTML = "<p>" + T("vazio") + "</p>"; $("copiar").style.display = "none"; return; }
+  const linhasTxt = [];
+  const tb = document.createElement("table");
+  tb.innerHTML = `<thead><tr><th>${T("thNick")}</th><th>${T("thCode")}</th><th>${T("thNota")}</th></tr></thead>`;
+  const body = document.createElement("tbody");
+  for (const l of linhas) {
+    // apelido + código: o código é o último grupo de 4 dígitos da linha
+    const m = l.match(/^(.*?)[\s,;\t]+(\d{4})\s*$/) || l.match(/^(\d{4})[\s,;\t]+(.*)$/);
+    let apelido = "", codigo = "";
+    if (m && /^\d{4}$/.test(m[2])) { apelido = m[1].replace(/[,;\t]+$/, "").trim(); codigo = m[2]; }
+    else if (m) { apelido = m[2].trim(); codigo = m[1]; }
+    const tr = document.createElement("tr");
+    if (!codigo || !apelido) {
+      tr.innerHTML = `<td>${l.replace(/[<>&]/g, "")}</td><td>—</td><td class="bad">${T("linhaRuim")}</td>`;
+    } else {
+      const r = lerCodigo({ codigo, apelido, segredo, data });
+      const nota = r.ok ? virg(r.nota) : T("invalido");
+      tr.innerHTML = `<td>${apelido.replace(/[<>&]/g, "")}</td><td>${codigo}</td>` +
+        (r.ok ? `<td class="n">${nota}</td>` : `<td class="bad">${nota}</td>`);
+      linhasTxt.push(apelido + "\t" + codigo + "\t" + (r.ok ? virg(r.nota) : ""));
+    }
+    body.appendChild(tr);
+  }
+  tb.appendChild(body);
+  alvo.replaceChildren(tb);
+  ultimaTabela = linhasTxt.join("\n");
+  $("copiar").style.display = linhasTxt.length ? "" : "none";
+};
+$("copiar").onclick = async () => {
+  try { await navigator.clipboard.writeText(ultimaTabela); $("copiar").textContent = "✔ " + T("copiado"); }
+  catch (e) { prompt(T("copy"), ultimaTabela); }
+  setTimeout(() => { $("copiar").textContent = T("copy"); }, 1800);
+};
+
+
+// ---------------------------------------------------------------- turma, perfil e link
+const CABELOS_F = [["long","cabLongo"],["ponytail","cabRabo"],["pigtails","cabMarias"],["bob","cabChanel"],["curly","cabCacheado"]];
+const CABELOS_M = [["short","cabCurto"],["spiky","cabEspetado"],["curly","cabCacheado"]];
+const CORES_CAB = ["#1f1a17","#5b3a1e","#a0673f","#e8c15a","#c2410c","#e5e7eb"];
+const PELES     = ["#f9d7b9","#f4c095","#e0a878","#c68642","#a0673f","#6b4226"];
+const CORES_ROUPA = ["#a855f7","#ec4899","#3b82f6","#06b6d4","#22c55e","#f97316","#ef4444","#facc15"];
+const KEY_PROF = "gilele:profPerfil";
+
+let prof = (() => {
+  try { return JSON.parse(ls.get(KEY_PROF, "")) || null; } catch (e) { return null; }
+})() || { nome: "", g: "f", h: "long", hc: "#5b3a1e", pele: "#f4c095", cor: "#a855f7" };
+
+/** Boneco em SVG, com as mesmas peças do boneco do jogo (cabeça, cabelo, corpo, calça). */
+function desenhaProf() {
+  const { g, h: cab, hc, pele, cor } = prof;
+  const cabelo = {
+    long:   `<path d="M26 34 q34 -26 68 0 l0 54 l-12 0 l0 -40 q-22 10 -44 0 l0 40 l-12 0Z" fill="${hc}"/>`,
+    ponytail:`<path d="M26 34 q34 -26 68 0 l0 14 q-34 -12 -68 0Z" fill="${hc}"/><ellipse cx="100" cy="66" rx="9" ry="20" fill="${hc}"/>`,
+    pigtails:`<path d="M26 34 q34 -26 68 0 l0 14 q-34 -12 -68 0Z" fill="${hc}"/><circle cx="22" cy="60" r="12" fill="${hc}"/><circle cx="98" cy="60" r="12" fill="${hc}"/>`,
+    bob:    `<path d="M26 34 q34 -26 68 0 l0 34 l-12 0 l0 -22 q-22 10 -44 0 l0 22 l-12 0Z" fill="${hc}"/>`,
+    curly:  `<path d="M26 36 q34 -28 68 0 l0 10 q-34 -14 -68 0Z" fill="${hc}"/><circle cx="30" cy="34" r="11" fill="${hc}"/><circle cx="60" cy="24" r="13" fill="${hc}"/><circle cx="90" cy="34" r="11" fill="${hc}"/>`,
+    short:  `<path d="M26 36 q34 -26 68 0 l0 12 q-34 -14 -68 0Z" fill="${hc}"/>`,
+    spiky:  `<path d="M26 38 l10 -18 l10 14 l10 -20 l10 18 l10 -16 l10 16 l8 -10 l0 18 q-34 -14 -68 0Z" fill="${hc}"/>`,
+  }[cab] || "";
+  return `<svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg">
+    <rect x="34" y="92" width="52" height="42" rx="5" fill="#ffffff"/>
+    <rect x="34" y="92" width="52" height="9" rx="4" fill="${cor}"/>
+    <rect x="26" y="96" width="12" height="34" rx="5" fill="${pele}"/>
+    <rect x="82" y="96" width="12" height="34" rx="5" fill="${pele}"/>
+    <rect x="38" y="134" width="18" height="30" rx="4" fill="${g === "f" ? cor : "#3b82f6"}"/>
+    <rect x="64" y="134" width="18" height="30" rx="4" fill="${g === "f" ? cor : "#3b82f6"}"/>
+    <text x="60" y="118" font-family="system-ui" font-size="9" font-weight="700" fill="#1f2937" text-anchor="middle">Gilelê</text>
+    <rect x="34" y="34" width="52" height="54" rx="9" fill="${pele}"/>
+    ${cabelo}
+    <circle cx="48" cy="60" r="4" fill="#111827"/><circle cx="72" cy="60" r="4" fill="#111827"/>
+    <path d="M48 72 q12 10 24 0" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function chips(el, lista, atual, onPick, cor) {
+  el.replaceChildren(...lista.map((it) => {
+    const [val, chave] = Array.isArray(it) ? it : [it, null];
+    const b = document.createElement("button");
+    if (cor) b.style.background = val; else b.textContent = T(chave);
+    if (val === atual) b.classList.add("sel");
+    b.onclick = () => { onPick(val); };
+    return b;
+  }));
+}
+
+function salvarProf() { ls.set(KEY_PROF, JSON.stringify(prof)); }
+
+function desenharTudo() {
+  $("pv").innerHTML = desenhaProf();
+  chips($("ptipo"), [["f", "tipoF"], ["m", "tipoM"]], prof.g, (v) => {
+    prof.g = v;
+    const lista = v === "f" ? CABELOS_F : CABELOS_M;
+    if (!lista.some(([k]) => k === prof.h)) prof.h = lista[0][0];
+    salvarProf(); desenharTudo();
+  });
+  chips($("pcabelo"), prof.g === "f" ? CABELOS_F : CABELOS_M, prof.h, (v) => { prof.h = v; salvarProf(); desenharTudo(); });
+  chips($("pcorcab"), CORES_CAB, prof.hc, (v) => { prof.hc = v; salvarProf(); desenharTudo(); }, true);
+  chips($("ppele"), PELES, prof.pele, (v) => { prof.pele = v; salvarProf(); desenharTudo(); }, true);
+  chips($("pcor"), CORES_ROUPA, prof.cor, (v) => { prof.cor = v; salvarProf(); desenharTudo(); }, true);
+  atualizaLink();
+}
+
+let codigoTurma = "";
+function atualizaLink() {
+  const base = $("base").value.trim();
+  codigoTurma = base ? montarCodigoTurma(base) : "";
+  $("turmaOut").textContent = codigoTurma || "—";
+  // o código gerado aqui já entra no campo de conferir notas
+  if (codigoTurma && !$("seg").value.trim()) { $("seg").value = codigoTurma; ls.set(KEY_SEC, codigoTurma); conferirSeg(); }
+  const hex = (c) => c.replace(/^#/, "");
+  const p = [prof.nome || "", prof.g, prof.h, hex(prof.hc), hex(prof.cor), hex(prof.pele)].join("~");
+  const base2 = location.href.replace(/[^/]*$/, "");
+  const url = codigoTurma
+    ? new URL($("jogo").value, base2).href + "?turma=" + encodeURIComponent(codigoTurma) + (prof.nome ? "&prof=" + encodeURIComponent(p) : "")
+    : "";
+  $("linkOut").textContent = url || "—";
+  $("copLink").disabled = !url;
+}
+
+/** O campo de conferir notas também avisa quando o dígito não bate. */
+function conferirSeg() {
+  const v = $("seg").value.trim();
+  let el = document.getElementById("segMsg");
+  if (!el) { el = document.createElement("p"); el.id = "segMsg"; el.style.cssText = "font-weight:700;margin:6px 0 0"; $("seg").after(el); }
+  if (!v) { el.textContent = ""; return; }
+  const r = conferirCodigoTurma(v);
+  if (!r.ok && r.erro === "digito") { el.textContent = T("digitoRuim"); el.style.color = "var(--bad)"; }
+  else if (r.semDigito) { el.textContent = T("semDigito"); el.style.color = "var(--mut)"; }
+  else { el.textContent = T("digitoBom"); el.style.color = "var(--ok)"; }
+}
+
+$("base").addEventListener("input", atualizaLink);
+$("pnome").addEventListener("input", () => { prof.nome = $("pnome").value; salvarProf(); atualizaLink(); });
+$("jogo").addEventListener("change", atualizaLink);
+$("seg").addEventListener("input", conferirSeg);
+$("pnome").value = prof.nome || "";
+
+async function copiar(txt, btn, chave) {
+  try { await navigator.clipboard.writeText(txt); btn.textContent = "✔ " + T("copiado"); }
+  catch (e) { prompt(T(chave), txt); }
+  setTimeout(() => { btn.textContent = T(chave); }, 1800);
+}
+$("copTurma").onclick = () => codigoTurma && copiar(codigoTurma, $("copTurma"), "copTurma");
+$("copLink").onclick = () => $("linkOut").textContent !== "—" && copiar($("linkOut").textContent, $("copLink"), "copLink");
+
+window.__redesenha = () => { desenharTudo(); conferirSeg(); };
+desenharTudo();
+conferirSeg();
+
+aplicar();
+// serviço offline: a mesma casca dos jogos (PWA da raiz)
+if ("serviceWorker" in navigator && location.protocol !== "file:") addEventListener("load", () => navigator.serviceWorker.register("../sw.js").catch(() => {}));
+</script>
+</body>
+</html>

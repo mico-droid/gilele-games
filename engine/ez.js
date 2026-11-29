@@ -2,7 +2,7 @@
 //   import { THREE, createWorld, createPhysics, createBody, Character, ... } from "../../engine/ez.js";
 import * as THREE from "./three.js";
 export { THREE };
-export const VERSION = "0.6.1";
+export const VERSION = "0.7.2";
 export * from "./core.js";
 export * from "./storage.js";
 export * from "./i18n.js";
@@ -25,3 +25,9 @@ export * from "./traffic.js";
 export * from "./throw.js";
 export * from "./unlocks.js";
 export * from "./party.js";
+// Peças genéricas novas (26/11/2026) — todas desligadas por padrão:
+export * from "./npc.js";        // bots com papel, figurantes, conversa com frases prontas
+export * from "./pickups.js";    // objetos para encontrar e colecionáveis
+export * from "./profile.js";    // perfil local do jogador (moedas, jogos, notas)
+export * from "./finish.js";     // tela de comemoração final
+export * from "./guide.js";      // caixinha da missão sobre a cabeça + seta + facho de luz
