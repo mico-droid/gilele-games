@@ -20,7 +20,9 @@ export const ACCS = ["none", "hat", "cap", "glasses", "crown", "headphones", "ca
 export const ACC_HAIR = ["afro", "emo"];
 export const FACES = ["normal", "happy", "smug", "sigma"];
 export const HAIRS = { m: ["short", "spiky", "curly", "none"], f: ["long", "ponytail", "pigtails", "bob", "curly", "none"] };
-export const ALLHAIR = ["none", "short", "spiky", "curly", "long", "ponytail", "pigtails", "bob"];
+// "curlylong" (cacheado longo) só existe para a professora do link (verificar/): não entra no
+// editor dos alunos, que precisa ficar igual ao dos HTML avulsos. Blackpower = acessório "afro".
+export const ALLHAIR = ["none", "short", "spiky", "curly", "long", "ponytail", "pigtails", "bob", "curlylong"];
 export const KIND_SKIN = { fox: "#f97316", et: "#22c55e", zombie: "#7fae6a" };
 export const DEFAULT_LOOK = { n: "", g: "m", h: "short", hc: "#5b3a1e", c: ["#f4c095", "#ec4899", "#f4c095", "#3b82f6"], a: "none", f: "normal" };
 
@@ -78,6 +80,14 @@ function buildHair(head, lk) {
   } else if (h === "curly") {
     for (let i = 0; i < 9; i++) { const x = (i % 3 - 1) * 0.26, z = (Math.floor(i / 3) - 1) * 0.26; part(0.3, 0.3, 0.3, c, x, 0.5 + (i % 2) * 0.05, z, head); }
     [[-0.4, 0.15], [0.4, 0.15], [-0.4, -0.15], [0.4, -0.15]].forEach(([x, z]) => part(0.22, 0.3, 0.26, c, x, 0.25, z, head)); part(0.8, 0.4, 0.2, c, 0, 0.18, -0.36, head);
+  }
+  if (h === "curlylong") {
+    // cacheado longo: o volume do cacheado em cima + cachos descendo até as costas
+    for (let i = 0; i < 16; i++) { const x = (i % 4 - 1.5) * 0.27, z = (Math.floor(i / 4) - 1.5) * 0.27; part(0.34, 0.34, 0.34, c, x, 0.52 + ((i * 7) % 3) * 0.04, z, head); }
+    for (let j = 0; j < 6; j++) [-1, 1].forEach((s) => part(0.36, 0.34, 0.42, c, s * (0.5 + (j % 2) * 0.04), 0.35 - j * 0.27, -0.14 + (j % 2) * 0.08, head));
+    part(1.1, 1.6, 0.38, c, 0, -0.3, -0.48, head);
+    for (let j = 0; j < 4; j++) part(0.34, 0.32, 0.36, c, (j - 1.5) * 0.32, -1.12 - (j % 2) * 0.08, -0.46, head);
+    part(0.8, 0.12, 0.08, c, 0, 0.32, 0.37, head);
   }
   if (h === "long") { part(0.8, 1.0, 0.14, c, 0, -0.08, -0.36, head); part(0.1, 0.85, 0.5, c, -0.38, -0.02, -0.08, head); part(0.1, 0.85, 0.5, c, 0.38, -0.02, -0.08, head); part(0.76, 0.12, 0.07, c, 0, 0.31, 0.36, head); }
   if (h === "bob") { part(0.8, 0.55, 0.14, c, 0, 0.08, -0.36, head); part(0.1, 0.55, 0.62, c, -0.38, 0.08, -0.04, head); part(0.1, 0.55, 0.62, c, 0.38, 0.08, -0.04, head); part(0.76, 0.14, 0.07, c, 0, 0.3, 0.36, head); }
@@ -213,7 +223,7 @@ export function buildAvatar(lk) {
     else if (fox) { if (lk.a !== "glasses") { part(0.1, 0.14, 0.03, INK, -0.15, 0.1, 0.355, head, false); part(0.1, 0.14, 0.03, INK, 0.15, 0.1, 0.355, head, false); } }
     else if (et) { [-1, 1].forEach((s) => { const e = part(0.28, 0.17, 0.03, "#0b0b0b", s * 0.16, 0.04, 0.355, head, false); e.rotation.z = s * 0.4; part(0.05, 0.05, 0.02, "#ffffff", s * 0.12, 0.08, 0.372, head, false); }); part(0.12, 0.03, 0.03, "#14532d", 0, -0.18, 0.355, head, false); }
     else faceNormal(head, lk);
-    if (!fox && !et && !zom && !ACC_HAIR.includes(lk.a)) { buildHair(head, lk); up = lk.h !== "none" ? (lk.h === "curly" && girl ? 0.2 : 0.08) : 0; }
+    if (!fox && !et && !zom && !ACC_HAIR.includes(lk.a)) { buildHair(head, lk); up = lk.h !== "none" ? ((lk.h === "curly" && girl) || lk.h === "curlylong" ? 0.2 : 0.08) : 0; }
   }
   const hd = kind === "smiley" ? 1.55 : 1;
   const ink = INK;

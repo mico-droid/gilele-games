@@ -33,13 +33,13 @@ addStrings({
     qGate: "Portão", qGoGate: "🚪 Vá até o portão", qGateOpen: "O portão abriu! 🎉", qGateShut: "O portão só abre com a resposta certa.",
     qRead: "📖 Leia as placas e examine as coisas ({a}/{b})", qReadShort: "{a}/{b} placas", qStepOf: "{a} de {b}", qLocked: "🔒 {a} — é mais pra frente!", qFinishFirst: "Termine primeiro: {a}", qPlan: "A trilha tem estas paradas:", qTalk: "💬 Conversar", qLook: "🔍 Examinar",
     qWhyLearn: "Para aprender a {a}.", qWhyGate: "O portão só abre com a resposta certa — e aí o caminho continua!", qGateOf: "🚪 Portão: {a}", qReadDo: "Ache as placas com ❗ e leia todas", qGoGateDo: "Siga a seta até o portão", qPhStep: "Trecho {a} de {b}", qPhGate: "Portão {a} de {b}",
-    qNote: "Nota", qCode: "Código", qNoSecret: "Sem o código da turma não dá para gerar o código da nota.",
+    qNote: "Nota", qCode: "Código", qNoSecret: "Sem o código da sala não dá para gerar o código da nota.",
     qLearned: "Você aprendeu", qReview: "Para rever em casa", qReviewGen: "vale olhar a placa deste trecho de novo.",
     qDone: "Trilha completa!", qDoneSub: "Mostre o código para a professora.", qAgain: "Jogar de novo",
     qAlbum: "Álbum", qAlbumN: "{a} de {b} cartas", qNewCard: "🃏 Carta nova: {a}!",
-    qNick: "Seu apelido", qSecret: "Código da turma (a professora passa)", qSecretWhy: "Serve para gerar o código da sua nota. Fica só neste aparelho.",
-    qSecretBad: "⚠️ Esse código da turma não confere. Confira a letra por letra com a professora.",
-    qSecretOk: "✅ Código da turma certo!", qFromLink: "✅ A professora já preencheu o código da turma.",
+    qNick: "Seu apelido", qSecret: "Código da sala (a professora passa)", qSecretWhy: "Serve para gerar o código da sua nota. Fica só neste aparelho.",
+    qSecretBad: "⚠️ Esse código da sala não confere. Confira a letra por letra com a professora.",
+    qSecretOk: "✅ Código da sala certo!", qFromLink: "✅ A professora já preencheu o código da sala.",
     qNoNick: "Escreva o seu apelido para começar.",
     qStart: "▶ Começar", qStep: "Trecho {a} de {b}", qTeacher: "👩‍🏫 Para professores",
     qNext: "Próximo ▶", qBack: "◀ Voltar", qGot: "Entendi", qTime: "~{a} min",
@@ -176,22 +176,24 @@ export async function runQuest(cfg = {}) {
     console.error("[quest] trilha.json", e);
     return;
   }
-  // LINK DA PROFESSORA: ?turma=CIENCIAS3A-8&prof=Marta~f~long~5b3a1e~a855f7~f4c095
+  // LINK DA PROFESSORA: ?turma=CIENCIAS3A.8&prof=Marta~f~long~5b3a1e~a855f7~f4c095~happy
+  // (cabelo "afro" = blackpower, que no boneco é o acessório afro; o 7º campo é o rosto)
   // Assim o aluno não digita nada: clica no link que ela mandou e já começa.
   const qs = new URLSearchParams(location.search);
   const turmaLink = qs.get("turma") || "";
   const profLink = (() => {
     const v = qs.get("prof");
     if (!v) return null;
-    const [nome, genero, cabelo, corCabelo, corDetalhe, pele] = v.split("~");
+    const [nome, genero, cabelo, corCabelo, corDetalhe, pele, rosto] = v.split("~");
+    const afro = cabelo === "afro";
     return {
       nome: (nome || "").slice(0, 20),
       look: {
         n: (nome || "").slice(0, 14), g: genero === "m" ? "m" : "f",
-        h: cabelo || "long", hc: "#" + (corCabelo || "5b3a1e").replace(/^#/, ""),
+        h: afro ? "none" : (cabelo || "long"), hc: "#" + (corCabelo || "5b3a1e").replace(/^#/, ""),
         c: ["#" + (pele || "f4c095").replace(/^#/, ""), "#" + (corDetalhe || "a855f7").replace(/^#/, ""),
             "#" + (pele || "f4c095").replace(/^#/, ""), "#3b82f6"],
-        a: "none", f: "happy",
+        a: afro ? "afro" : "none", f: rosto || "happy",
       },
     };
   })();
@@ -610,7 +612,7 @@ export async function runQuest(cfg = {}) {
   /** Apelido + código da turma: só no aparelho, sem login (ECA Digital). */
   function telaAluno() {
     const nick = h("input.ez-input", { maxlength: 14, value: getApelido() || getNick() || "", placeholder: t("namePh") });
-    const sec = h("input.ez-input", { maxlength: 40, value: getSegredo(), placeholder: "CIENCIAS3A-8" });
+    const sec = h("input.ez-input", { maxlength: 40, value: getSegredo(), placeholder: "CIENCIAS3A.8" });
     const recado = h("p.ez-msg", { style: { margin: "4px 0 0", fontWeight: "700" } });
     const btn = h("button.ez-btn.ok.wide", { style: { marginTop: "12px" }, "data-k": "next", onclick: () => entrar() }, t("qStart"));
 

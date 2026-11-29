@@ -310,14 +310,19 @@ function testarCodigo() {
   };
   const taxas = [
     ["apelido do colega", porChave((k) => ({ apelido: "Outro" + k }))],
-    ["data de outro dia", porChave((k) => ({ data: "2026-10-" + String((k % 28) + 1).padStart(2, "0") }))],
     ["outra turma", porChave((k) => ({ segredo: "OUTRA" + k }))],
   ];
   let recusados = 0;
   for (const [nome, taxa] of taxas) {
     if (taxa < 35 || taxa > 65) { falhas++; console.log(`  ❌ ${nome}: ${taxa.toFixed(0)}% recusados — esperado ~50%.`); }
     else recusados++;
-    console.log(`  · ${nome}: ${taxa.toFixed(0)}% recusados de cara (nos outros, a nota que sai é aleatória — a professora confere apelido e data).`);
+    console.log(`  · ${nome}: ${taxa.toFixed(0)}% recusados de cara (nos outros, a nota que sai é aleatória — a professora confere o apelido).`);
+  }
+  // a data não entra mais no código (29/11/2026): outro dia tem de dar a MESMA nota
+  {
+    const c = gerarCodigo({ nota: 7.5, apelido: "Zé", segredo: "CIENCIAS3A.8", data: "2026-11-26", nonce: 3 });
+    const r = lerCodigo({ codigo: c, apelido: "Zé", segredo: "CIENCIAS3A-8", data: "2027-02-10" });
+    if (!r.ok || Math.abs(r.nota - 7.5) > 1e-9) { falhas++; console.log("  ❌ o código mudou com a data ou com o separador (. ou -)."); }
   }
   // chute aleatório: a recusa esperada é ~49,5%
   let bons = 0, total = 4000;
@@ -325,7 +330,7 @@ function testarCodigo() {
     const c = String(Math.floor(Math.random() * 10000)).padStart(4, "0");
     if (lerCodigo({ codigo: c, apelido: "Zé", segredo: "CIENCIAS3A", data: "2026-11-26" }).ok) bons++;
   }
-  console.log(`\n🔐 código da nota: ${n} idas-e-voltas, ${falhas} falha(s) · ${recusados}/3 códigos emprestados recusados · chute aleatório aceito em ${(bons / total * 100).toFixed(1)}% (esperado ~50,5%)`);
+  console.log(`\n🔐 código da nota: ${n} idas-e-voltas, ${falhas} falha(s) · ${recusados}/2 códigos emprestados recusados · chute aleatório aceito em ${(bons / total * 100).toFixed(1)}% (esperado ~50,5%)`);
   if (falhas) erros.push(`❌ código da nota: ${falhas} ida(s)-e-volta(s) com resultado errado.`);
 }
 
@@ -346,7 +351,7 @@ function testarDigito() {
   }
   // acento não pode virar erro: a criança digita "CIENCIAS", a professora escreveu "Ciências"
   const comAcento = montarCodigoTurma("Ciências 3A");
-  const semAcento = conferirCodigoTurma("CIENCIAS 3A-" + comAcento.slice(-1));
+  const semAcento = conferirCodigoTurma("CIENCIAS 3A." + comAcento.slice(-1));
   if (!semAcento.ok) { falhas++; console.log("  ❌ o mesmo código com e sem acento deu diferente."); }
   console.log(`\n🔢 dígito da turma: ${(pego / n * 100).toFixed(1)}% dos erros de uma letra são pegos na hora (${pego}/${n}) · acento não atrapalha`);
 }

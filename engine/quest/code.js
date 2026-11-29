@@ -11,7 +11,7 @@
 //
 // Limite honesto, aceito de propósito: o aluno digita o segredo da turma, então ele
 // conhece o segredo; quem abrir o código-fonte consegue fabricar um código válido.
-// O objetivo é impedir print editado, código emprestado e código de outro dia — sem
+// O objetivo é impedir print editado e código emprestado de colega ou de outra turma — sem
 // nenhuma infraestrutura. Para apertar: 5 dígitos, ou verificação num servidor.
 
 // ---------------------------------------------------------------- SHA-256 em JS puro
@@ -89,7 +89,10 @@ export const MAX_PAYLOAD = 5049;   // 100 + 101 * 49
  */
 const semAcento = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 export const normNick = (s) => semAcento(s).trim().toUpperCase();
-export const normSecret = (s) => semAcento(s).trim().toUpperCase();
+// O separador do dígito verificador é PONTO (pedido do dono, 29/11/2026: o traço é difícil no
+// teclado do celular). O traço antigo continua aceito e vira ponto aqui, então "X-8" e "X.8"
+// dão o mesmo segredo — o código da nota não muda conforme o aluno digitou um ou outro.
+export const normSecret = (s) => semAcento(s).trim().toUpperCase().replace(/\s*[-.]\s*(\d)$/, ".$1");
 /** Data no formato do código: AAAA-MM-DD. Aceita Date, "AAAA-MM-DD" ou nada (= hoje, local). */
 export function normDate(d) {
   if (d instanceof Date) {
@@ -101,9 +104,15 @@ export function normDate(d) {
   return normDate(new Date());
 }
 
-/** H = 4 primeiros bytes de sha256(segredo|apelido|data), em 0..9999. */
+/**
+ * H = 4 primeiros bytes de sha256(segredo|apelido), em 0..9999.
+ * A DATA SAIU do código (pedido do dono, 29/11/2026: "a professora não precisa saber a data
+ * da partida, isso só complica"). O parâmetro `data` continua aceito e é ignorado, para não
+ * quebrar quem chama. Consequência aceita: o código do mesmo aluno na mesma turma vale em
+ * qualquer dia (a professora vê a nota da última partida que o aluno mostrar).
+ */
 export function hashH(segredo, apelido, data) {
-  const b = sha256Bytes(normSecret(segredo) + "|" + normNick(apelido) + "|" + normDate(data));
+  const b = sha256Bytes(normSecret(segredo) + "|" + normNick(apelido));
   const n = ((b[0] << 24) | (b[1] << 16) | (b[2] << 8) | b[3]) >>> 0;
   return n % 10000;
 }
@@ -140,9 +149,9 @@ export function lerCodigo({ codigo, apelido, segredo, data } = {}) {
 // uma nota qualquer sem desconfiar. Agora o código da turma termina com um dígito que
 // confere o resto: errou uma letra, o jogo avisa na hora (pedido do dono, 27/11/2026).
 //
-//   montarCodigoTurma("CIENCIAS3A")  →  "CIENCIAS3A-7"
-//   conferirCodigoTurma("CIENCIAS3A-7")  →  { ok: true, base: "CIENCIAS3A" }
-//   conferirCodigoTurma("CIENCIAS3B-7")  →  { ok: false, erro: "digito" }
+//   montarCodigoTurma("CIENCIAS3A")  →  "CIENCIAS3A.7"
+//   conferirCodigoTurma("CIENCIAS3A.7")  →  { ok: true, base: "CIENCIAS3A" }   (o "-7" antigo também vale)
+//   conferirCodigoTurma("CIENCIAS3B.7")  →  { ok: false, erro: "digito" }
 //
 // Um dígito pega ~90% dos erros de digitação — o suficiente para avisar o aluno na hora,
 // que é o objetivo. O código inteiro (com o dígito) é o que entra no hash da nota.
@@ -154,9 +163,9 @@ export function digitoTurma(base) {
 }
 /** Base + dígito, no formato que a professora passa para a turma. */
 export function montarCodigoTurma(base) {
-  const b = normSecret(base).replace(/-+$/, "");
+  const b = normSecret(base).replace(/[-.\s]+$/, "");
   if (!b) return "";
-  return b + "-" + digitoTurma(b);
+  return b + "." + digitoTurma(b);
 }
 /**
  * Confere um código da turma digitado.
@@ -167,10 +176,10 @@ export function montarCodigoTurma(base) {
 export function conferirCodigoTurma(txt) {
   const s = normSecret(txt);
   if (!s) return { ok: false, erro: "vazio" };
-  const m = s.match(/^(.*)-(\d)$/);
+  const m = s.match(/^(.*)\.(\d)$/);
   if (!m) return { ok: true, semDigito: true, base: s, completo: s };
   const base = m[1].trim();
   if (!base) return { ok: false, erro: "vazio" };
   if (digitoTurma(base) !== m[2]) return { ok: false, erro: "digito", base };
-  return { ok: true, base, completo: base + "-" + m[2] };
+  return { ok: true, base, completo: base + "." + m[2] };
 }

@@ -523,3 +523,20 @@
     (o artifact não fica na raiz do domínio, então `../../` "funciona" localmente e engana).
   - Portal: o Cerrado segue em **"Em desenvolvimento/testes"** (dono confirmou em 29/11/2026).
   - Fotos reais das fichas: o dono decidiu deixar as ilustrações `.svg` por enquanto.
+
+- **Correções da publicação do Cerrado (29/11/2026) — `CACHE` `gilele-v60`:**
+  - Jogo renomeado para **"Expedição ao Cerrado"** (EN "Cerrado Expedition", ES "Expedición al Cerrado"); no
+    portal aparece "Expedição ao Cerrado (3º ano)". O `cerTitle`/`cerDesc` aparecia cru porque as strings tinham
+    ficado FORA dos objetos `pt/en/es` do `addStrings` em `jogos.html` — conferir isso ao acrescentar chaves.
+  - `verificar/` virou **"Área dos Professores"** com duas seções: **➕ Crie uma sala** (4 passos: nome da turma
+    → código da sala; nome do professor; visual; link + copiar + enviar pelo WhatsApp via `wa.me/?text=`) e
+    **📊 Ver notas** (código da sala + "Um aluno" / "Vários de uma vez"). Na tela do aluno o texto também virou
+    "código da sala".
+  - **Separador do dígito verificador = PONTO** (`CIENCIAS 3A.8`): traço é difícil no teclado do celular.
+    `normSecret` converte `-D` final em `.D`, então código antigo com traço continua valendo e dá a mesma nota.
+  - **A data saiu do código da nota** (`hashH` ignora `data`): a professora não precisa informar a data.
+    Consequência aceita: o código do mesmo aluno na mesma sala vale em qualquer dia.
+  - Visual da professora: cabelos **Cacheado longo** (`curlylong`, existe no `ALLHAIR` mas NÃO no editor dos
+    alunos) e **Black power** (no link vem `afro` → no boneco é `h:"none", a:"afro"`); cores de cabelo azul, rosa,
+    verde e vermelho; e **rosto** (os 4 dos alunos: feliz, normal, debochado, sério/bravo), 7º campo do `prof=`.
+  - `index.html`: 4º destaque do topo "Em 3 idiomas" (grade 2×2).

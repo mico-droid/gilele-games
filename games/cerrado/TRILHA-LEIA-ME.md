@@ -109,7 +109,7 @@ Mais quatro campos de bot:
 A professora monta tudo na página **`verificar/`** (link "👩‍🏫 Para professores" no portal):
 
 - Escreve o nome da turma e o sistema devolve o código com **dígito verificador**
-  (`Ciências 3A` → `CIENCIAS 3A-8`). Se o aluno digitar errado, o jogo avisa na hora, em vez de
+  (`Ciências 3A` → `CIENCIAS 3A.8`). Se o aluno digitar errado, o jogo avisa na hora, em vez de
   gerar uma nota errada em silêncio. Acento não atrapalha: `CIENCIAS` e `Ciências` dão o mesmo.
 - Monta **como ela aparece no jogo** (nome, cabelo, cor, pele) e vê o boneco ali mesmo.
 - Copia o **link** e manda para a turma. Quem abre o link já entra com o código preenchido e com

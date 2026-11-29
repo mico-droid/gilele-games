@@ -1,4 +1,4 @@
-// Expedição pelo Cerrado — CENÁRIO E PALETA DE PROPS DO TEMA.
+// Expedição ao Cerrado — CENÁRIO E PALETA DE PROPS DO TEMA.
 //
 // É o único arquivo "visual" do jogo. O trilha.json cita os props pelo nome
 // ("examinar": "pedra", "props": [{ "tipo": "termiteiro", ... }]) e o motor resolve aqui.
