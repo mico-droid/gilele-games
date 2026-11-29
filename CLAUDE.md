@@ -540,3 +540,11 @@
     alunos) e **Black power** (no link vem `afro` → no boneco é `h:"none", a:"afro"`); cores de cabelo azul, rosa,
     verde e vermelho; e **rosto** (os 4 dos alunos: feliz, normal, debochado, sério/bravo), 7º campo do `prof=`.
   - `index.html`: 4º destaque do topo "Em 3 idiomas" (grade 2×2).
+- **Prova da nota para a professora (29/11/2026, item 7) — `CACHE` `gilele-v61`. Vale para TODOS os jogos da
+  Série Escolar** (está em `openConclusao`, `engine/quest/grade.js`): quando a partida foi feita com código de
+  sala, a tela final mostra "📸 Mostre para a professora" — tirar print OU "📤 Enviar para a professora"
+  (`navigator.share`, senão copia) / "💬 WhatsApp". O link (`linkConferencia`) é
+  `verificar/?sala=…&apelido=…&cod=…&nota=…&jogo=…#notas`. A Área dos Professores (`conferirLinkDoAluno`) abre em
+  "Ver notas › Um aluno", já preenchida, e **recalcula a nota pelo código** — a `nota` do link é só o que o aluno
+  alega: mostra "✅ Confere", "⚠️ Não confere (vale a do código)" ou "❌ código inválido", e avisa se a sala do link
+  for diferente da sala salva no aparelho da professora. Não troca a sala salva dela.

@@ -173,6 +173,7 @@ button.zap{background:#22c55e;color:#052e16}
       <button id="ver" data-t="btn">Ver a nota</button>
       <div id="res"></div>
       <div id="resSub"></div>
+      <div id="prova" class="hint" hidden></div>
     </div>
 
     <div id="pVarios" hidden>
@@ -196,7 +197,7 @@ button.zap{background:#22c55e;color:#052e16}
 <script type="module">
 // A MESMA função que o jogo usa para gerar o código (engine/quest/code.js).
 // Gerar e ler têm de ser um arquivo só — senão a nota lida sai errada.
-import { lerCodigo, montarCodigoTurma, conferirCodigoTurma } from "../engine/quest/code.js";
+import { lerCodigo, montarCodigoTurma, conferirCodigoTurma, normSecret } from "../engine/quest/code.js";
 
 const S = {
   pt: { h1: "Área dos Professores", sub: "Crie a sala da sua turma e veja as notas dos alunos. Tudo fica neste navegador: sem cadastro e sem senha.",
@@ -225,7 +226,7 @@ const S = {
     portal: "🏠 Gilelê Games", privacy: "🔒 Privacidade", foot: "Nada é enviado para nenhum servidor: a conta é feita aqui no seu navegador.",
     nota: "Nota", invalido: "Código inválido", semSeg: "Digite primeiro o código da sala.", semCod: "Digite o código de 4 números.",
     semNick: "Digite o apelido do aluno.", thNick: "Apelido", thCode: "Código", thNota: "Nota", copiado: "Copiado!",
-    ruim: "Confira o apelido e o código da sala.", vazio: "Cole a lista de apelidos e códigos.", linhaRuim: "linha sem código de 4 números" },
+    ruim: "Confira o apelido e o código da sala.", provaTitulo: "📩 Resultado enviado pelo aluno", provaOk: "✅ Confere! {a} tirou {n} de verdade.", provaDif: "⚠️ Não confere: a mensagem diz {x}, mas o código mostra {n}. Vale a nota do código.", provaInv: "❌ O código não confere com este apelido e esta sala. Peça para o aluno mostrar a tela ou jogar de novo.", salaLink: "Sala do link: {s}.", salaOutra: "⚠️ Atenção: a sala do link ({s}) é diferente da sala salva neste aparelho ({m}). Se não for uma turma sua, desconfie.", vazio: "Cole a lista de apelidos e códigos.", linhaRuim: "linha sem código de 4 números" },
   en: { h1: "Teachers' Area", sub: "Create your class room and read your students' grades. Everything stays in this browser: no sign-up, no password.",
     goCreate: "➕ Create a room", goGrades: "📊 See grades",
     secCreate: "➕ Create a room", createWhy: "Set up the room in 4 steps and get the link to send to your class.",
@@ -252,7 +253,7 @@ const S = {
     portal: "🏠 Gilelê Games", privacy: "🔒 Privacy", foot: "Nothing is sent to any server: the maths happens in your browser.",
     nota: "Grade", invalido: "Invalid code", semSeg: "Type the room code first.", semCod: "Type the 4-digit code.",
     semNick: "Type the student's nickname.", thNick: "Nickname", thCode: "Code", thNota: "Grade", copiado: "Copied!",
-    ruim: "Check the nickname and the room code.", vazio: "Paste the list of nicknames and codes.", linhaRuim: "line without a 4-digit code" },
+    ruim: "Check the nickname and the room code.", provaTitulo: "📩 Result sent by the student", provaOk: "✅ It checks out! {a} really got {n}.", provaDif: "⚠️ It doesn't match: the message says {x}, but the code shows {n}. The code's grade is the one that counts.", provaInv: "❌ The code doesn't match this nickname and room. Ask the student to show the screen or play again.", salaLink: "Room in the link: {s}.", salaOutra: "⚠️ Careful: the room in the link ({s}) is different from the room saved on this device ({m}). If it isn't one of your classes, be suspicious.", vazio: "Paste the list of nicknames and codes.", linhaRuim: "line without a 4-digit code" },
   es: { h1: "Área de Maestros", sub: "Crea la sala de tu clase y mira las notas de los alumnos. Todo queda en este navegador: sin registro y sin contraseña.",
     goCreate: "➕ Crea una sala", goGrades: "📊 Ver notas",
     secCreate: "➕ Crea una sala", createWhy: "En 4 pasos armas la sala y recibes el enlace para mandar a la clase.",
@@ -279,7 +280,7 @@ const S = {
     portal: "🏠 Gilelê Games", privacy: "🔒 Privacidad", foot: "Nada se envía a ningún servidor: la cuenta se hace en tu navegador.",
     nota: "Nota", invalido: "Código no válido", semSeg: "Escribe primero el código de la sala.", semCod: "Escribe el código de 4 números.",
     semNick: "Escribe el apodo del alumno.", thNick: "Apodo", thCode: "Código", thNota: "Nota", copiado: "¡Copiado!",
-    ruim: "Revisa el apodo y el código de la sala.", vazio: "Pega la lista de apodos y códigos.", linhaRuim: "línea sin código de 4 números" },
+    ruim: "Revisa el apodo y el código de la sala.", provaTitulo: "📩 Resultado enviado por el alumno", provaOk: "✅ ¡Cuadra! {a} sacó {n} de verdad.", provaDif: "⚠️ No cuadra: el mensaje dice {x}, pero el código muestra {n}. Vale la nota del código.", provaInv: "❌ El código no cuadra con este apodo y esta sala. Pide al alumno que muestre la pantalla o juegue de nuevo.", salaLink: "Sala del enlace: {s}.", salaOutra: "⚠️ Atención: la sala del enlace ({s}) es distinta de la sala guardada en este aparato ({m}). Si no es una clase tuya, desconfía.", vazio: "Pega la lista de apodos y códigos.", linhaRuim: "línea sin código de 4 números" },
 };
 const KEY_LANG = "gilele:lang", KEY_SEC = "gilele:qSegredo", KEY_BASE = "gilele:profBase";
 const ls = { get(k, d = "") { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } },
@@ -525,10 +526,39 @@ $("zapLink").onclick = () => {
   window.open("https://wa.me/?text=" + encodeURIComponent(T("zapMsg") + "\n" + u), "_blank", "noopener");
 };
 
+// ---------------------------------------------------------------- LINK DO ALUNO (fim do jogo)
+// verificar/?sala=…&apelido=…&cod=…&nota=…#notas — o aluno manda pela tela de conclusão.
+// A nota do link é só o que o aluno ALEGA: a nota de verdade sai do código, recalculada aqui.
+function conferirLinkDoAluno() {
+  const q = new URLSearchParams(location.search);
+  const cod = (q.get("cod") || "").replace(/\D/g, "").slice(0, 4);
+  if (!cod) return;
+  const apelido = (q.get("apelido") || "").slice(0, 14), salaLink = (q.get("sala") || "").slice(0, 32);
+  const alegada = parseFloat(q.get("nota"));
+  const minha = ls.get(KEY_SEC, "").trim();
+  const sala = salaLink || minha;
+  $("seg").value = sala; conferirSeg();          // só no campo: não troca a sala salva da professora
+  modo("um"); $("nick").value = apelido; $("cod").value = cod;
+  const fmt = (k, o) => T(k).replace(/\{(\w)\}/g, (_, c) => o[c] ?? "");
+  const r = lerCodigo({ codigo: cod, apelido, segredo: sala });
+  $("ver").click();
+  const linhas = ["<b>" + T("provaTitulo") + "</b>"];
+  const esc = (x) => String(x).replace(/[<>&"]/g, "");
+  if (!r.ok) linhas.push(T("provaInv"));
+  else if (Number.isFinite(alegada) && Math.abs(alegada - r.nota) > 0.05) linhas.push(fmt("provaDif", { x: virg(alegada), n: virg(r.nota) }));
+  else linhas.push(fmt("provaOk", { a: esc(apelido), n: virg(r.nota) }));
+  if (minha && salaLink && normSecret(minha) !== normSecret(salaLink)) linhas.push(fmt("salaOutra", { s: esc(salaLink), m: esc(minha) }));
+  else if (salaLink) linhas.push(fmt("salaLink", { s: esc(salaLink) }));
+  const el = $("prova"); el.innerHTML = linhas.join("<br>"); el.hidden = false;
+  el.style.borderLeftColor = !r.ok ? "var(--bad)" : (Number.isFinite(alegada) && Math.abs(alegada - r.nota) > 0.05 ? "var(--am)" : "var(--ok)");
+  setTimeout(() => $("notas").scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+}
+
 window.__redesenha = () => { desenharTudo(); conferirSeg(); };
 aplicar();
 desenharTudo();
 conferirSeg();
+conferirLinkDoAluno();
 
 // serviço offline: a mesma casca dos jogos (PWA da raiz)
 if ("serviceWorker" in navigator && location.protocol !== "file:") addEventListener("load", () => navigator.serviceWorker.register("../sw.js").catch(() => {}));

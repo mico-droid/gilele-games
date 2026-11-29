@@ -4,7 +4,7 @@
 // Acerto na 1ª tentativa = peso cheio · 2ª = 70% · depois = 40% (ver challenges.js).
 // O código de 4 dígitos sai de engine/quest/code.js — a MESMA função que a página
 // verificar/ usa para ler. Apelido e segredo da turma ficam só em localStorage.
-import { h } from "../ui.js";
+import { h, toast } from "../ui.js";
 import { t } from "../i18n.js";
 import { shared } from "../storage.js";
 import { openFinishScreen } from "../finish.js";
@@ -74,6 +74,18 @@ export function openConclusao(o = {}) {
 
   const semSegredo = codigo ? null : h("p.ez-msg", "ℓ " + t("qNoSecret"));
 
+  // PROVA PARA A PROFESSORA (vale para todos os jogos da Série Escolar, pedido do dono em 29/11/2026):
+  // só aparece quando a partida foi feita com código de sala. O aluno tira print OU manda o link,
+  // que abre a Área dos Professores já na conferência (verificar/?sala=…&apelido=…&cod=…&nota=…).
+  // A página NÃO confia na nota do link: ela recalcula a partir do código e compara.
+  const linkProva = codigo ? linkConferencia({ gameId, apelido, segredo, codigo, nota }) : "";
+  const prova = codigo ? h("div", { style: { margin: "10px 0 2px", padding: "10px 12px", borderRadius: "12px", background: "rgba(232,163,61,.14)", border: "1px solid rgba(232,163,61,.5)", textAlign: "left" } },
+    h("h3", { style: { margin: "0 0 4px" } }, t("qProof")),
+    h("p.ez-msg", { style: { margin: "0 0 8px", textAlign: "left" } }, t("qProofWhy")),
+    h("div.ez-row", { style: { gap: "8px", flexWrap: "wrap" } },
+      h("button.ez-btn.ok", { style: { flex: "2 1 180px" }, onclick: () => enviarProva(linkProva, false) }, t("qProofBtn")),
+      h("button.ez-btn", { style: { flex: "1 1 110px", background: "#22c55e", color: "#052e16" }, onclick: () => enviarProva(linkProva, true) }, t("qProofZap")))) : null;
+
   const cumpridos = objetivos.length
     ? h("div", h("h3", { style: { marginBottom: "2px" } }, "🎯 " + t("qLearned")),
         h("div.ez-row", { style: { flexWrap: "wrap", justifyContent: "center", gap: "5px" } },
@@ -94,8 +106,25 @@ export function openConclusao(o = {}) {
   const scr = openFinishScreen({
     gameId, icon: "🏁", title: titulo || t("qDone"), subtitle: t("qDoneSub"),
     coins: moedas, collectibles: album ? album.paraFinal() : [], nota,
-    rows: [linhaNota, semSegredo, cumpridos, rever].filter(Boolean),
+    rows: [linhaNota, semSegredo, prova, cumpridos, rever].filter(Boolean),
     buttons: botoes.length ? botoes : null,
   });
   return scr;
+}
+
+/** Link que abre a conferência na Área dos Professores (verificar/), relativo ao jogo (games/<id>/). */
+export function linkConferencia({ gameId, apelido, segredo, codigo, nota }) {
+  const u = new URL("../../verificar/", location.href);
+  u.search = new URLSearchParams({ sala: segredo || "", apelido: apelido || "", cod: codigo || "", nota: String(nota ?? ""), jogo: gameId || "" }).toString();
+  u.hash = "notas";
+  return u.href;
+}
+
+/** Compartilha (menu do celular) → senão copia; `zap` abre o WhatsApp com a mensagem pronta. */
+async function enviarProva(url, zap) {
+  const msg = t("qProofMsg");
+  if (zap) { window.open("https://wa.me/?text=" + encodeURIComponent(msg + "\n" + url), "_blank", "noopener"); return; }
+  try { if (navigator.share) { await navigator.share({ title: msg, text: msg, url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(msg + "\n" + url); toast(t("qProofCopied"), 3200); }
+  catch (e) { prompt(t("qProofCopied"), url); }
 }
