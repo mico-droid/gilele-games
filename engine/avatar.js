@@ -15,14 +15,22 @@ export const SKINS = ["#f9d7b9", "#f4c095", "#e0a878", "#c68642", "#a0673f", "#6
 export const HAIRCOLS = ["#1f1a17", "#5b3a1e", "#a0673f", "#e8c15a", "#c2410c", "#ec4899", "#3b82f6", "#e5e7eb"];
 export const KINDS = ["m", "f", "fox", "et", "horse", "smiley", "zombie"];
 // Acessórios: os três primeiros vêm liberados; o resto é desbloqueado jogando (ver engine/unlocks.js).
-export const ACCS = ["none", "hat", "cap", "glasses", "crown", "headphones", "cape", "afro", "pet", "catears", "emo", "halo", "horns"];
+// "afro" deixou de ser acessório (29/11/2026): virou o cabelo Black power, liberado para todos.
+export const ACCS = ["none", "hat", "cap", "glasses", "crown", "headphones", "cape", "pet", "catears", "emo", "halo", "horns"];
 /** Acessórios que ocupam o lugar do cabelo (não dá para usar junto). */
-export const ACC_HAIR = ["afro", "emo"];
+export const ACC_HAIR = ["emo"];
 export const FACES = ["normal", "happy", "smug", "sigma"];
-export const HAIRS = { m: ["short", "spiky", "curly", "none"], f: ["long", "ponytail", "pigtails", "bob", "curly", "none"] };
-// "curlylong" (cacheado longo) só existe para a professora do link (verificar/): não entra no
-// editor dos alunos, que precisa ficar igual ao dos HTML avulsos. Blackpower = acessório "afro".
-export const ALLHAIR = ["none", "short", "spiky", "curly", "long", "ponytail", "pigtails", "bob", "curlylong"];
+/**
+ * Cabelos — lista ÚNICA para qualquer personagem (menino, menina, bicho, ET, cavalo, zumbi,
+ * carinha, professor, professora), na ordem pedida pelo dono em 29/11/2026:
+ * curto, espetado, longo, rabo, maria-chiquinha, chanel, cacheado, careca, black power — e o
+ * easter egg "Super" (mechas grandes para cima, de herói de desenho; o nome é só "Super").
+ * Mesma lista nos HTML avulsos (Parkour Tabuada, EZ Obby) e na Área dos Professores.
+ */
+export const HAIR_LIST = ["short", "spiky", "long", "ponytail", "pigtails", "bob", "curly", "none", "afro", "super"];
+export const HAIRS = { m: HAIR_LIST, f: HAIR_LIST };   // forma antiga mantida para quem ainda lê HAIRS.m/f
+// "curlylong" (cacheado longo) continua aceito (links antigos da professora), mas não está na lista.
+export const ALLHAIR = HAIR_LIST.concat(["curlylong"]);
 export const KIND_SKIN = { fox: "#f97316", et: "#22c55e", zombie: "#7fae6a" };
 export const DEFAULT_LOOK = { n: "", g: "m", h: "short", hc: "#5b3a1e", c: ["#f4c095", "#ec4899", "#f4c095", "#3b82f6"], a: "none", f: "normal" };
 
@@ -31,6 +39,8 @@ const okColor = (c) => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c);
 export function sanitizeLook(o) {
   if (!o || typeof o !== "object") o = {};
   const c = Array.isArray(o.c) && o.c.length === 4 && o.c.every(okColor) ? o.c.slice() : DEFAULT_LOOK.c.slice();
+  // look antigo com o acessório "afro" (black power) vira o cabelo "afro"
+  if (o.a === "afro") o = { ...o, a: "none", h: "afro" };
   return {
     n: cleanName(o.n),   // tamanho + palavrão (words.js): vale para o nome local e para o que chega pela rede
     g: KINDS.includes(o.g) ? o.g : "m",
@@ -48,7 +58,7 @@ export function randomLook(name = "", { accs } = {}) {
   const g = Math.random() < 0.8 ? pick(["m", "f"]) : pick(KINDS);
   const skin = KIND_SKIN[g] || pick(SKINS);
   const pool = accs || openAccs();
-  return sanitizeLook({ n: name, g, h: pick(HAIRS[g === "f" ? "f" : "m"]), hc: pick(HAIRCOLS), c: [skin, pick(PALETTE), skin, pick(PALETTE)], a: Math.random() < 0.6 ? "none" : pick(pool), f: pick(FACES) });
+  return sanitizeLook({ n: name, g, h: pick(HAIR_LIST), hc: pick(HAIRCOLS), c: [skin, pick(PALETTE), skin, pick(PALETTE)], a: Math.random() < 0.6 ? "none" : pick(pool), f: pick(FACES) });
 }
 /**
  * O visual do boneco é compartilhado por todos os jogos Gilelê.
@@ -88,6 +98,23 @@ function buildHair(head, lk) {
     part(1.1, 1.6, 0.38, c, 0, -0.3, -0.48, head);
     for (let j = 0; j < 4; j++) part(0.34, 0.32, 0.36, c, (j - 1.5) * 0.32, -1.12 - (j % 2) * 0.08, -0.46, head);
     part(0.8, 0.12, 0.08, c, 0, 0.32, 0.37, head);
+  }
+  if (h === "afro") {   // black power (era o acessório "afro" até 29/11/2026)
+    // anel em volta, deixando a FRENTE livre (senão cobre os olhos e o rosto escolhido)
+    for (let i = 0; i < 22; i++) { const a = (i / 22) * Math.PI * 2; if (Math.sin(a) > 0.55) continue; part(0.34, 0.34, 0.34, c, Math.cos(a) * 0.5, 0.12 + (i % 2) * 0.08, Math.sin(a) * 0.5, head); }
+    for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 + 0.3; part(0.32, 0.32, 0.32, c, Math.cos(a) * 0.32, 0.44, Math.sin(a) * 0.32, head); }
+    part(0.86, 0.36, 0.86, c, 0, 0.32, 0, head);
+    part(0.78, 0.1, 0.08, c, 0, 0.2, 0.36, head, false);
+    return;
+  }
+  if (h === "super") {   // easter egg (29/11/2026): mechas grandes apontando para cima e para trás
+    part(0.76, 0.42, 0.12, c, 0, 0.2, -0.33, head); part(0.08, 0.25, 0.62, c, -0.36, 0.24, -0.04, head); part(0.08, 0.25, 0.62, c, 0.36, 0.24, -0.04, head);
+    [[0, 0.04, 0.72, -0.2, 0], [-0.22, 0.02, 0.6, -0.15, 0.38], [0.22, 0.02, 0.6, -0.15, -0.38], [-0.13, -0.2, 0.66, -0.5, 0.16],
+     [0.13, -0.2, 0.66, -0.5, -0.16], [0, -0.3, 0.6, -0.85, 0], [-0.33, -0.12, 0.46, -0.35, 0.8], [0.33, -0.12, 0.46, -0.35, -0.8],
+     [-0.3, 0.15, 0.4, 0, 0.95], [0.3, 0.15, 0.4, 0, -0.95]]
+      .forEach(([x, z, hh, rx, rz]) => { const m = part(0.22, hh, 0.22, c, x, 0.42 + hh * 0.42, z, head); m.rotation.set(rx, 0, rz); });
+    [[-0.16, 0.12], [0.14, -0.12]].forEach(([x, r]) => { const m = part(0.16, 0.3, 0.07, c, x, 0.3, 0.37, head, false); m.rotation.z = r; });   // franja
+    return;
   }
   if (h === "long") { part(0.8, 1.0, 0.14, c, 0, -0.08, -0.36, head); part(0.1, 0.85, 0.5, c, -0.38, -0.02, -0.08, head); part(0.1, 0.85, 0.5, c, 0.38, -0.02, -0.08, head); part(0.76, 0.12, 0.07, c, 0, 0.31, 0.36, head); }
   if (h === "bob") { part(0.8, 0.55, 0.14, c, 0, 0.08, -0.36, head); part(0.1, 0.55, 0.62, c, -0.38, 0.08, -0.04, head); part(0.1, 0.55, 0.62, c, 0.38, 0.08, -0.04, head); part(0.76, 0.14, 0.07, c, 0, 0.3, 0.36, head); }
@@ -131,15 +158,19 @@ function faceSigma(head) {
   part(0.1, 0.08, 0.03, INK, -0.15, 0.07, 0.355, head, false); part(0.1, 0.08, 0.03, INK, 0.15, 0.07, 0.355, head, false);
   part(0.2, 0.04, 0.03, INK, 0.02, -0.15, 0.355, head, false); part(0.04, 0.06, 0.03, INK, 0.12, -0.12, 0.355, head, false);
 }
-function buildHorseHead(head, lk) {
+function buildHorseHead(head, lk, face = "normal") {
   const br = "#8b5a2b", mz = "#d6b38a", mane = lk.hc || "#1f1a17";
   part(0.62, 0.8, 0.7, br, 0, 0.05, -0.05, head); part(0.5, 0.45, 0.6, br, 0, -0.18, 0.45, head); part(0.52, 0.32, 0.2, mz, 0, -0.24, 0.78, head);
   part(0.06, 0.07, 0.02, INK, -0.12, -0.2, 0.885, head, false); part(0.06, 0.07, 0.02, INK, 0.12, -0.2, 0.885, head, false);
-  [-1, 1].forEach((s) => { part(0.03, 0.13, 0.13, INK, s * 0.315, 0.15, 0.15, head, false); part(0.12, 0.27, 0.1, br, s * 0.18, 0.56, -0.15, head); });
+  // boca no focinho, conforme o rosto (os olhos de frente vêm do rosto escolhido)
+  if (face === "happy") { part(0.3, 0.07, 0.02, "#7f1d1d", 0, -0.34, 0.885, head, false); part(0.05, 0.06, 0.02, "#7f1d1d", -0.15, -0.3, 0.885, head, false); part(0.05, 0.06, 0.02, "#7f1d1d", 0.15, -0.3, 0.885, head, false); }
+  else if (face === "smug") { part(0.24, 0.04, 0.02, INK, 0.05, -0.34, 0.885, head, false); part(0.04, 0.08, 0.02, INK, 0.18, -0.31, 0.885, head, false); }
+  else if (face === "sigma") part(0.22, 0.04, 0.02, INK, 0, -0.34, 0.885, head, false);
+  [-1, 1].forEach((s) => { if (face === "normal") part(0.03, 0.13, 0.13, INK, s * 0.315, 0.15, 0.15, head, false); part(0.12, 0.27, 0.1, br, s * 0.18, 0.56, -0.15, head); });
   part(0.14, 1.0, 0.5, mane, 0, 0.12, -0.34, head); part(0.14, 0.22, 0.36, mane, 0, 0.52, 0.08, head);
 }
-function buildSmileyHead(head) {
-  part(1.1, 1.1, 1.1, "#facc15", 0, 0.2, 0, head);
+/** Olhos e sorriso clássicos da carinha (rosto "normal"); os outros rostos usam as funções comuns. */
+function buildSmileyFace(head) {
   part(0.13, 0.28, 0.03, INK, -0.2, 0.36, 0.555, head, false); part(0.13, 0.28, 0.03, INK, 0.2, 0.36, 0.555, head, false);
   [[-0.36, 0.02, 0.12], [-0.25, -0.1, 0.14], [0, -0.17, 0.38], [0.25, -0.1, 0.14], [0.36, 0.02, 0.12]].forEach(([x, y, w]) => part(w, 0.08, 0.03, INK, x, y, 0.555, head, false));
 }
@@ -198,8 +229,35 @@ export function buildAvatar(lk) {
   }
   if (lk.bot) { part(0.7, 0.7, 0.7, c[0], 0, 0, 0, head); part(0.56, 0.16, 0.03, "#22d3ee", 0, 0.06, 0.355, head, false); part(0.06, 0.4, 0.06, "#9ca3af", 0, 0.55, 0, head); part(0.14, 0.14, 0.14, "#ef4444", 0, 0.78, 0, head); return ret; }
   let up = 0;
-  if (kind === "horse") { buildHorseHead(head, lk); up = 0.1; }
-  else if (kind === "smiley") { buildSmileyHead(head); up = 0.42; }
+  // Rosto e cabelo valem para TODOS os tipos (29/11/2026). Cavalo e carinha têm cabeça de outro
+  // tamanho, então rosto e cabelo são montados num grupo "crânio" que imita a cabeça padrão
+  // (cubo de 0,7 no centro) — as mesmas funções servem para todo mundo.
+  const hairUp = (h) => h === "none" ? 0 : h === "super" ? 0.5 : h === "afro" ? 0.26 : (h === "curly" && girl) || h === "curlylong" ? 0.2 : 0.08;
+  const skull = (x, y, z, s) => { const k = new THREE.Group(); k.position.set(x, y, z); k.scale.setScalar(s); head.add(k); return k; };
+  const drawFace = (grp) => {
+    if (face === "smug") faceSmug(grp);
+    else if (face === "sigma") faceSigma(grp);
+    else if (face === "happy") faceHappy(grp, lk);
+    else faceNormal(grp, lk);
+  };
+  const hairOk = !ACC_HAIR.includes(lk.a);
+  // guarda as peças do cabelo (ret.hair): a comemoração de vitória faz o cabelo piscar de cor
+  ret.hair = [];
+  const hairOn = (grp) => { const n0 = grp.children.length; buildHair(grp, lk); ret.hair.push(...grp.children.slice(n0)); };
+  if (kind === "horse") {
+    buildHorseHead(head, lk, face);
+    // olhos/sobrancelhas na testa (acima do focinho); a boca vai no focinho (buildHorseHead)
+    const k = skull(0, 0.13, 0, 0.9);   // z 0: o rosto encosta na frente da cabeça (0,3)
+    if (face !== "normal") drawFace(k);
+    if (hairOk) { const kh = skull(0, 0.1, -0.05, 0.9); hairOn(kh); up = 0.1 + hairUp(lk.h) * 0.9; } else up = 0.1;
+  }
+  else if (kind === "smiley") {
+    part(1.1, 1.1, 1.1, "#facc15", 0, 0.2, 0, head);
+    const k = skull(0, 0.2, 0, 1.1 / 0.7);
+    if (face === "normal") buildSmileyFace(head); else drawFace(k);
+    if (hairOk) hairOn(k);
+    up = 0.42 + (hairOk ? hairUp(lk.h) * 1.1 / 0.7 : 0);
+  }
   else {
     if (et) { head.position.y = 2.46; head.scale.set(1.28, 1.22, 1.25); }
     part(0.7, 0.7, 0.7, c[0], 0, 0, 0, head);
@@ -211,20 +269,22 @@ export function buildAvatar(lk) {
       ret.tail = tail;
     }
     if (zom) {
-      part(0.72, 0.12, 0.72, "#3f3f2e", 0, 0.38, 0, head); part(0.22, 0.16, 0.22, "#3f3f2e", -0.18, 0.5, 0.1, head); part(0.16, 0.12, 0.16, "#3f3f2e", 0.2, 0.48, -0.12, head);
-      [-1, 1].forEach((s) => { part(0.18, 0.16, 0.03, "#1c1917", s * 0.16, 0.08, 0.355, head, false); part(0.07, 0.07, 0.02, "#ef4444", s * 0.16, 0.07, 0.372, head, false); });
-      part(0.34, 0.06, 0.03, "#1c1917", 0, -0.2, 0.355, head, false); [-0.12, 0, 0.12].forEach((x) => part(0.03, 0.14, 0.035, "#1c1917", x, -0.2, 0.36, head, false));
+      // couro cabeludo escuro só quando o zumbi está careca (senão briga com o cabelo)
+      if (lk.h === "none" || !hairOk) { part(0.72, 0.12, 0.72, "#3f3f2e", 0, 0.38, 0, head); part(0.22, 0.16, 0.22, "#3f3f2e", -0.18, 0.5, 0.1, head); part(0.16, 0.12, 0.16, "#3f3f2e", 0.2, 0.48, -0.12, head); }
+      if (face === "normal") {
+        [-1, 1].forEach((s) => { part(0.18, 0.16, 0.03, "#1c1917", s * 0.16, 0.08, 0.355, head, false); part(0.07, 0.07, 0.02, "#ef4444", s * 0.16, 0.07, 0.372, head, false); });
+        part(0.34, 0.06, 0.03, "#1c1917", 0, -0.2, 0.355, head, false); [-0.12, 0, 0.12].forEach((x) => part(0.03, 0.14, 0.035, "#1c1917", x, -0.2, 0.36, head, false));
+      } else drawFace(head);
     }
     if (et) [-1, 1].forEach((s) => { part(0.04, 0.32, 0.04, "#4d7c0f", s * 0.15, 0.5, 0, head); part(0.11, 0.11, 0.11, "#facc15", s * 0.15, 0.7, 0, head); });
     if (zom) {}
-    else if (face === "smug") faceSmug(head);
-    else if (face === "sigma") faceSigma(head);
-    else if (face === "happy") faceHappy(head, lk);
+    else if (face !== "normal") drawFace(head);
     else if (fox) { if (lk.a !== "glasses") { part(0.1, 0.14, 0.03, INK, -0.15, 0.1, 0.355, head, false); part(0.1, 0.14, 0.03, INK, 0.15, 0.1, 0.355, head, false); } }
     else if (et) { [-1, 1].forEach((s) => { const e = part(0.28, 0.17, 0.03, "#0b0b0b", s * 0.16, 0.04, 0.355, head, false); e.rotation.z = s * 0.4; part(0.05, 0.05, 0.02, "#ffffff", s * 0.12, 0.08, 0.372, head, false); }); part(0.12, 0.03, 0.03, "#14532d", 0, -0.18, 0.355, head, false); }
     else faceNormal(head, lk);
-    if (!fox && !et && !zom && !ACC_HAIR.includes(lk.a)) { buildHair(head, lk); up = lk.h !== "none" ? ((lk.h === "curly" && girl) || lk.h === "curlylong" ? 0.2 : 0.08) : 0; }
+    if (hairOk) { hairOn(head); up = hairUp(lk.h); }
   }
+  ret.top += Math.max(0, up - (kind === "smiley" ? 0.42 : kind === "horse" ? 0.1 : 0) - 0.1);   // cabelo alto (Super, black power) empurra o nome para cima
   const hd = kind === "smiley" ? 1.55 : 1;
   const ink = INK;
   if (lk.a === "hat") { part(0.98 * hd, 0.06, 0.98 * hd, "#1f2937", 0, 0.38 + up, 0, head); part(0.64 * hd, 0.55, 0.64 * hd, "#1f2937", 0, 0.68 + up, 0, head); part(0.66 * hd, 0.1, 0.66 * hd, c[1], 0, 0.47 + up, 0, head); }
@@ -261,13 +321,6 @@ export function buildAvatar(lk) {
   else if (lk.a === "halo") {
     const gold = "#fde047", y0 = 0.72 + up;
     for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; part(0.11, 0.07, 0.11, gold, Math.cos(a) * 0.3 * hd, y0, Math.sin(a) * 0.3 * hd, head, false); }
-  }
-  else if (lk.a === "afro") {
-    const f = lk.hc;
-    for (let i = 0; i < 22; i++) { const a = (i / 22) * Math.PI * 2; part(0.34, 0.34, 0.34, f, Math.cos(a) * 0.5 * hd, 0.12 + (i % 2) * 0.08, Math.sin(a) * 0.5 * hd, head); }   // volume em volta
-    for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 + 0.3; part(0.32, 0.32, 0.32, f, Math.cos(a) * 0.32 * hd, 0.44, Math.sin(a) * 0.32 * hd, head); }            // topo
-    part(0.86 * hd, 0.36, 0.86 * hd, f, 0, 0.32, 0, head);
-    part(0.78 * hd, 0.1, 0.08, f, 0, 0.2, 0.36 * hd, head, false);              // linha do cabelo
   }
   else if (lk.a === "emo") {
     const f = lk.hc;
@@ -416,10 +469,16 @@ export class Character {
   animate(dt, speed, grounded, pose = "walk") {
     const a = this.av, amt = Math.min(1, speed / 7);
     a.armL.rotation.z = a.armR.rotation.z = 0;
+    if (pose !== "power") a.legL.rotation.z = a.legR.rotation.z = 0;
     if (pose === "freeze") { a.legL.rotation.x = a.legR.rotation.x = 0; a.armL.rotation.x = a.armR.rotation.x = -0.3; }
     else if (pose === "sit" || pose === "drive") {
       a.legL.rotation.x = a.legR.rotation.x = -1.45;
       a.armL.rotation.x = a.armR.rotation.x = pose === "drive" ? -1.2 : -2.9;
+    }
+    else if (pose === "power") {   // pose de força da vitória: braços flexionados, pernas abertas, tremendo de energia
+      this.phase += dt * 40; const tr = Math.sin(this.phase) * 0.03;
+      a.armL.rotation.x = a.armR.rotation.x = -0.35 + tr; a.armL.rotation.z = -0.75 - tr; a.armR.rotation.z = 0.75 + tr;
+      a.legL.rotation.x = a.legR.rotation.x = 0; a.legL.rotation.z = -0.16; a.legR.rotation.z = 0.16;
     }
     else if (pose === "wave") { this.phase += dt * 8; a.armR.rotation.x = -2.8; a.armR.rotation.z = 0.4 + Math.sin(this.phase) * 0.4; a.armL.rotation.x = 0; a.legL.rotation.x = a.legR.rotation.x = 0; }
     else if (grounded) {

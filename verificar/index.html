@@ -210,7 +210,7 @@ const S = {
     linkWhy: "Quem abrir o link já entra na sala, com você na entrada. O aluno só escolhe o apelido.",
     zapMsg: "Turma, vamos jogar! Abram o link (a sala já vem preenchida) e escolham um apelido:",
     tipoF: "Professora", tipoM: "Professor",
-    cabCurto: "Curto", cabLongo: "Liso longo", cabRabo: "Rabo", cabMarias: "Marias", cabChanel: "Chanel", cabEspetado: "Espetado",
+    cabCurto: "Curto", cabLongo: "Longo", cabRabo: "Rabo", cabMarias: "Maria-chiquinha", cabCareca: "Careca", cabChanel: "Chanel", cabEspetado: "Espetado",
     cabCacheado: "Cacheado", cabCachLongo: "Cacheado longo", cabBlack: "Black power",
     fNormal: "Normal", fFeliz: "Feliz", fDebochada: "Debochada", fDebochado: "Debochado", fSeria: "Séria/brava", fSerio: "Sério/bravo",
     secGrades: "📊 Ver notas", gradesWhy: "No fim do jogo, cada aluno recebe um código de 4 números. Esse código <b>carrega a nota</b>: print editado não muda nada, o que vale é o que sai daqui.",
@@ -237,7 +237,7 @@ const S = {
     linkWhy: "Whoever opens the link goes straight into the room, with you at the entrance. Students only pick a nickname.",
     zapMsg: "Class, let's play! Open the link (the room is already filled in) and pick a nickname:",
     tipoF: "Teacher (f)", tipoM: "Teacher (m)",
-    cabCurto: "Short", cabLongo: "Long straight", cabRabo: "Ponytail", cabMarias: "Pigtails", cabChanel: "Bob", cabEspetado: "Spiky",
+    cabCurto: "Short", cabLongo: "Long", cabCareca: "Bald", cabRabo: "Ponytail", cabMarias: "Pigtails", cabChanel: "Bob", cabEspetado: "Spiky",
     cabCacheado: "Curly", cabCachLongo: "Long curly", cabBlack: "Afro",
     fNormal: "Normal", fFeliz: "Happy", fDebochada: "Smug", fDebochado: "Smug", fSeria: "Serious/stern", fSerio: "Serious/stern",
     secGrades: "📊 See grades", gradesWhy: "At the end of the game each student gets a 4-digit code. That code <b>carries the grade</b>: an edited screenshot changes nothing, what counts is what comes out here.",
@@ -264,7 +264,7 @@ const S = {
     linkWhy: "Quien abra el enlace entra directo a la sala, contigo en la entrada. El alumno solo elige su apodo.",
     zapMsg: "¡Clase, a jugar! Abran el enlace (la sala ya viene puesta) y elijan un apodo:",
     tipoF: "Maestra", tipoM: "Maestro",
-    cabCurto: "Corto", cabLongo: "Liso largo", cabRabo: "Coleta", cabMarias: "Coletas", cabChanel: "Bob", cabEspetado: "Punta",
+    cabCurto: "Corto", cabLongo: "Largo", cabCareca: "Calvo", cabRabo: "Coleta", cabMarias: "Coletas", cabChanel: "Bob", cabEspetado: "Punta",
     cabCacheado: "Rizado", cabCachLongo: "Rizado largo", cabBlack: "Afro",
     fNormal: "Normal", fFeliz: "Feliz", fDebochada: "Burlona", fDebochado: "Burlón", fSeria: "Seria/brava", fSerio: "Serio/bravo",
     secGrades: "📊 Ver notas", gradesWhy: "Al final del juego cada alumno recibe un código de 4 números. Ese código <b>lleva la nota</b>: una captura editada no cambia nada, vale lo que sale de aquí.",
@@ -381,9 +381,10 @@ $("copiar").onclick = async () => {
 
 
 // ---------------------------------------------------------------- CRIE UMA SALA: turma, perfil e link
-// "curlylong" e "afro" (black power) só existem para a professora: no jogo, afro vira o acessório afro.
-const CABELOS_F = [["long","cabLongo"],["curly","cabCacheado"],["curlylong","cabCachLongo"],["afro","cabBlack"],["ponytail","cabRabo"],["pigtails","cabMarias"],["bob","cabChanel"]];
-const CABELOS_M = [["short","cabCurto"],["spiky","cabEspetado"],["curly","cabCacheado"],["afro","cabBlack"]];
+// Cabelos: a MESMA lista para professora e professor, igual à dos alunos e de todos os jogos
+// (HAIR_LIST em engine/avatar.js, 29/11/2026). "curlylong" de links antigos continua desenhando.
+const CABELOS = [["short","cabCurto"],["spiky","cabEspetado"],["long","cabLongo"],["ponytail","cabRabo"],["pigtails","cabMarias"],["bob","cabChanel"],["curly","cabCacheado"],["none","cabCareca"],["afro","cabBlack"]];
+const CABELOS_F = CABELOS, CABELOS_M = CABELOS;
 const ROSTOS_F = [["happy","fFeliz"],["normal","fNormal"],["smug","fDebochada"],["sigma","fSeria"]];
 const ROSTOS_M = [["happy","fFeliz"],["normal","fNormal"],["smug","fDebochado"],["sigma","fSerio"]];
 const CORES_CAB = ["#1f1a17","#5b3a1e","#a0673f","#e8c15a","#c2410c","#e5e7eb","#3b82f6","#ec4899","#22c55e","#dc2626"];
