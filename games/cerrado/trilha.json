@@ -13,6 +13,11 @@
     0,
     12
   ],
+  "corredor": {
+    "largura": 9,
+    "nota": "Fecha o mundo: caminho + clareiras com cerca viva. As clareiras saem sozinhas do conteúdo; extra = [x, z, raio] para marcos do cenário (posto de observação).",
+    "extra": [[9, -66, 4]]
+  },
   "titulo": {
     "pt": "Expedição pelo Cerrado",
     "en": "Cerrado Expedition",
@@ -622,7 +627,7 @@
       "peso": 1,
       "centro": [
         -8,
-        -24
+        -21
       ],
       "portao": [
         0,
@@ -1049,7 +1054,7 @@
           "icone": "🧑‍🚒",
           "onde": [
             9,
-            -63
+            -58
           ],
           "descanso": 30,
           "falas": {

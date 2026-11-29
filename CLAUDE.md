@@ -486,4 +486,30 @@
     Playwright segue `GAME.guia.alvo` em passos de 1,6 m, fecha as fichas e resolve quiz/ordenar com a
     resposta do JSON; coleta e rota se resolvem só seguindo a seta. Termina em ~4 min, sem erro de console.
     Precisa de `GAME.guia` e `GAME.painel` (expostos). CDNs mapeadas para cópias locais (npm pack).
-  - **Pendente (dono decide):** fechar o mundo em corredor — proposta enviada no chat de 29/11.
+  - **Mundo fechado em CORREDOR (opção A escolhida pelo dono, 29/11/2026) — motor 0.8.1, `CACHE` `gilele-v59`.**
+    `engine/corridor.js` (`createCorridor`, genérico e desligado por padrão): grade de 1 m com o que é
+    andável — faixa do caminho + uma **clareira CONVEXA por parada** (fecho convexo do conteúdo + o
+    pedaço do caminho mais perto, engordado) — e toda célula vizinha vira **cerca viva** (moitas em
+    InstancedMesh + mourões) com **colisão de 5 m** (o pulo do motor chega a ~3,6 m). A cerca é baixa
+    para a câmera: a criança VÊ o que vem adiante, mas só chega passando pelos portões.
+    - Liga com `"corredor": { "largura": 9, "extra": [[x, z, raio]] }` no `trilha.json`. As clareiras
+      saem **sozinhas** do conteúdo (placas, bots e as rotas deles, cartas, moedas, props, itens da
+      coleta, postes da rota); `extra` é só para marco do cenário fora do JSON. `"clareira": raio`
+      num nó muda o tamanho da dele. O `buildTerrain` do jogo devolve `{ caminho }` (a mesma `CURVA`
+      da pista), que o corredor segue.
+    - **Portão de parede a parede**: `corr.portao()` fecha a linha do portão até a cerca, mesmo onde
+      o corredor alarga; e `addGate` ganhou `blockH` (colisão invisível mais alta que o portão).
+    - **Convexa de propósito**: com clareiras em "dedos" (um círculo por ponto + ligação), a seta
+      apontava reto e a criança batia na cerca entre dois dedos (o teste ficava preso).
+    - **Regra para o JSON**: nada de uma parada pode ficar ATRÁS do próprio portão. Achado e corrigido
+      no Cerrado: a roda de itens da coleta (centro −24, raio 7) passava do portão em −30 → centro e
+      cercado foram para −21; o informante da rota (9, −63) estava atrás do portão em −62 → (9, −58).
+    - Também saiu um **cupinzeiro no meio da pista** (−1, −16) que travava o boneco (já existia).
+    - Teste (Playwright, fora do repo): pela grade (`GAME.corredor.alcanca(ax,az,bx,bz,abertos)`) —
+      do início chega na frente do 1º portão e não passa dele; com os portões abertos chega ao fim;
+      todo conteúdo `dentro()`; e **andando de verdade** (teclas + pulo) contra a cerca e o portão o
+      boneco não sai. A partida inteira com colisão termina em ~4,7 min, sem erro.
+    - Os 5 figurantes (`figurantes.rotas`) continuam andando FORA da cerca (são enfeite, sem física):
+      dão vida ao que se vê por cima da cerca.
+  - Portal: o Cerrado segue em **"Em desenvolvimento/testes"** (dono confirmou em 29/11/2026).
+  - Fotos reais das fichas: o dono decidiu deixar as ilustrações `.svg` por enquanto.

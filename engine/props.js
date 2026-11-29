@@ -116,7 +116,7 @@ export function addMover(phys, a, b, { w = 4, h = 1, d = 4, color = "#a855f7", p
  *   g.open();                      // abre com animação e som
  *   world.onUpdate(g.update);      // (ou chame g.update(dt) no loop)
  */
-export function addGate(world, phys, { x = 0, z = 0, ry = 0, width = 5, height = 2.6, color = "#a9714b", postColor = "#6b4226", locked = true } = {}) {
+export function addGate(world, phys, { x = 0, z = 0, ry = 0, width = 5, height = 2.6, color = "#a9714b", postColor = "#6b4226", locked = true, blockH = 0 } = {}) {
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; world.scene.add(g);
   const hw = width / 2;
   part(0.32, height + 0.5, 0.32, postColor, -hw - 0.16, (height + 0.5) / 2, 0, g);
@@ -129,7 +129,10 @@ export function addGate(world, phys, { x = 0, z = 0, ry = 0, width = 5, height =
     for (let i = 0; i < 4; i++) part(0.18, height, 0.14, color, -sx * (0.25 + i * (hw - 0.5) / 3), height / 2, 0, L);
     leaves.push({ L, sx });
   }
-  const cfg = { x, y: height / 2, z, w: Math.abs(Math.cos(ry)) * width + Math.abs(Math.sin(ry)) * 0.4, h: height, d: Math.abs(Math.cos(ry)) * 0.4 + Math.abs(Math.sin(ry)) * width, mesh: false };
+  // blockH: altura da colisão (invisível) acima do portão — com o pulo alto do motor (~3,6 m)
+  // dava para pular um portão de 2,6 m. O corredor usa 5 m, igual à cerca.
+  const bh = Math.max(height, blockH || 0);
+  const cfg = { x, y: bh / 2, z, w: Math.abs(Math.cos(ry)) * width + Math.abs(Math.sin(ry)) * 0.4, h: bh, d: Math.abs(Math.cos(ry)) * 0.4 + Math.abs(Math.sin(ry)) * width, mesh: false };
   let box = locked ? phys.addBox(cfg) : null;
   let k = locked ? 0 : 1, want = k;
   const api = {

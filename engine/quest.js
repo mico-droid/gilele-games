@@ -17,7 +17,7 @@ import {
   addStrings, t, getLang, onLangChange, h, screen, toast, openSettings, openRoomPanel, roomPill,
   openQuickChat, chatText, homeScreen, createCoins, addSign, addGate, createPickups,
   createNPC, createCrowd, openNpcTalk, Audio, registerPWA, initGTM, track, rewardPop, createGuide,
-  getNick, setNick, addLabel, disposeSprite, createMissionPanel,
+  getNick, setNick, addLabel, disposeSprite, createMissionPanel, createCorridor,
 } from "./ez.js";
 import { runChallenge } from "./quest/challenges.js";
 import { createGrade, openConclusao, getApelido, setApelido, getSegredo, setSegredo } from "./quest/grade.js";
@@ -223,7 +223,8 @@ export async function runQuest(cfg = {}) {
   input.addButton({ label: "💬", action: "chat", hold: false });
   input.setVisible(false);
 
-  if (terrain) terrain(world, phys, sc, { L, props });
+  // terrain pode devolver { caminho: [[x,z],…] } — a pista do cenário, usada pelo corredor
+  const cenario = (terrain && terrain(world, phys, sc, { L, props })) || {};
 
   const spawn = { x: (T.inicio && T.inicio[0]) || 0, y: 0.05, z: (T.inicio && T.inicio[1]) || 8 };
   const room = createRoom({ gameId, max: 4 });
@@ -313,10 +314,57 @@ export async function runQuest(cfg = {}) {
     }
     if (no.tipo === "desafio") {
       const g = no.portao || centro;
-      portoes.set(no, addGate(world, phys, { x: g[0], z: g[1], ry: g[2] || 0, width: no.largura_portao || 5.4 }));
+      portoes.set(no, addGate(world, phys, { x: g[0], z: g[1], ry: g[2] || 0, width: no.largura_portao || 5.4, blockH: T.corredor ? 5 : 0 }));
       (no.props || []).forEach((p) => { if (props[p.tipo]) props[p.tipo](world, phys, p.onde[0], p.onde[1], p.opcoes || {}); });
     }
   });
+
+  // ---------------------------------------------------------------- corredor (mundo fechado)
+  // Mundo aberto não serve para 8 anos: com "corredor" no JSON, a trilha vira um caminho com
+  // clareiras, cercado por cerca viva, e cada portão fecha de parede a parede — o próximo
+  // trecho só abre quando o anterior termina (pedido do dono, 29/11/2026, opção A).
+  // A clareira de cada parada sai SOZINHA do conteúdo do JSON (placas, bots, cartas, moedas,
+  // itens da coleta, postes da rota): mudou o JSON, mudou o corredor.
+  let corredor = null;
+  if (T.corredor) {
+    const cfgC = T.corredor === true ? {} : T.corredor;
+    const pts = [], grupos = [];
+    let pts0 = pts;
+    const add = (p, r) => { if (Array.isArray(p) && p.length >= 2) pts0.push([p[0], p[1], r]); };
+    nos.forEach((no, idx) => {
+      // cada parada é um GRUPO: vira uma clareira convexa só (nada de "dedos" de cerca)
+      pts0 = []; grupos.push(pts0);
+      const centro = no.centro || [0, -idx * 22];
+      if (no.tipo === "trecho") add(centro, no.clareira ?? cfgC.clareira ?? 8);
+      if (no.tipo === "desafio" && no.centro) add(no.centro, no.clareira ?? 5);
+      (no.ensina || []).forEach((en, k) => add(en.onde || [centro[0] + (k - 1) * 5, centro[1]], 3.2));
+      (no.bots || []).forEach((b) => { add(b.onde || centro, 2.6); (b.rota || []).forEach((p) => add(p, 2)); });
+      (no.descobertas || []).forEach((d) => add(d.onde || centro, 2.2));
+      (no.moedas || []).forEach((m) => add(m, 1.8));
+      (no.props || []).forEach((pp) => add(pp.onde, 3));
+      if (no.desafio === "coleta") {
+        const its = no.itens || [], [cx, cz] = no.centro || no.portao || centro;
+        its.forEach((it, k) => { const a = (k / Math.max(1, its.length)) * Math.PI * 2; add(it.onde || [cx + Math.cos(a) * 7, cz + Math.sin(a) * 7], 2.6); });
+        // os itens ficam numa roda de 7 m: a clareira cobre a roda inteira, senão a seta
+        // aponta reto para um item e a criança bate na cerca entre dois "dedos" da clareira
+        if (its.some((it) => !it.onde)) add([cx, cz], 10);
+      }
+      (no.pontos || []).forEach((pp) => add(pp.onde, 3));
+    });
+    pts0 = pts;
+    (cfgC.extra || []).forEach((e) => add(e, e[2] ?? 4));
+    add(T.inicio || [spawn.x, spawn.z], 4);
+    corredor = createCorridor(world, phys, {
+      caminho: cfgC.caminho || cenario.caminho || [], largura: cfgC.largura || 9, pontos: pts, grupos,
+      heightAt: sc.heightAt, folhas: cfgC.folhas,
+    });
+    nos.forEach((no, idx) => {
+      if (no.tipo !== "desafio") return;
+      const g = no.portao || no.centro || [0, -idx * 22];
+      corredor.portao(g[0], g[1], g[2] || 0, no.largura_portao || 5.4);
+    });
+    corredor.construir();
+  }
 
   // ---------------------------------------------------------------- HUD
   const pillObj = h("div.ez-pill");
@@ -721,7 +769,7 @@ export async function runQuest(cfg = {}) {
 
   // atalhos para testar no console (padrão do repo)
   window.GAME = {
-    world, phys, me, cam, input, room, bots, povo, album, grade, trilha: T, nos, portoes, pontosEnsino, painel, guia,
+    world, phys, me, cam, input, room, bots, povo, album, grade, trilha: T, nos, portoes, pontosEnsino, painel, guia, corredor,
     get atual() { return atual ? (atual.id || atual.tipo) : null; },
     get estado() { return { playing, lendo, telas: document.querySelectorAll('.ez-screen').length, pausado: world.paused }; },
     pular: () => { pontosEnsino.forEach((p) => { p.visto = true; if (p.marca) { disposeSprite(p.marca); p.marca = null; } }); },

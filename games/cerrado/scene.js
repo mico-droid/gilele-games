@@ -310,7 +310,11 @@ export function buildTerrain(world, phys, sc) {
 
   // campo sujo (trecho 1): capim, cupinzeiros e árvore baixa e torta, bem espaçada
   for (let i = 0; i < 22; i++) PROPS.capim(world, phys, -26 + (i * 7) % 52, 12 - (i * 5) % 38);
-  for (let i = 0; i < 6; i++) PROPS.termiteiro(world, phys, -18 + i * 8.5, -2 - (i % 3) * 7, { h: 1.4 + (i % 3) * 0.5 });
+  for (let i = 0; i < 6; i++) {
+    const x = -18 + i * 8.5, z = -2 - (i % 3) * 7;
+    if (Math.abs(x) < 6) continue;                   // um caía NO MEIO da pista (−1, −16) e travava o boneco
+    PROPS.termiteiro(world, phys, x, z, { h: 1.4 + (i % 3) * 0.5 });
+  }
   // termiteiros pelo parque inteiro: é o marco visual do bioma
   for (let i = 0; i < 16; i++) {
     const x = -46 + ((i * 17) % 92), z = 14 - ((i * 23) % 128);
@@ -351,8 +355,11 @@ export function buildTerrain(world, phys, sc) {
 
   // marcos de cenário citados pela trilha
   PROPS.posto(world, phys, 9, -66, {});   // ao LADO do caminho: em cima do portão a escada empurrava o boneco
-  PROPS.cercado(world, phys, -8, -24, { rotulo: "🐾 cercado" });
+  // a roda dos itens da coleta (7 m em volta) tem de ficar ANTES do portão (z = −30)
+  PROPS.cercado(world, phys, -8, -21, { rotulo: "🐾 cercado" });
   PROPS.mapa(world, phys, 3, -40, { ry: -0.3 });
   PROPS.tronco(world, phys, -5, -70, {});
   PROPS.ninho(world, phys, 7, -10, {});
+  // a pista vai para o motor: com "corredor" no trilha.json, a cerca viva acompanha ela
+  return { caminho: CURVA };
 }
