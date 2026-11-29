@@ -3,7 +3,7 @@
 import {
   THREE, createWorld, createPhysics, endFrame, createInput, createFollowCamera, createPlayer, createBot,
   createRoom, createRemotePlayers, loadLook, randomLook, Audio, t, onLangChange, h, toast, screen, openAvatarEditor,
-  openSettings, openRoomPanel, roomPill, openQuickChat, chatText, installButton, gameLinks, homeScreen, celebrate, grantWin, createAvatarPreview, registerPWA,
+  openSettings, openRoomPanel, roomPill, openQuickChat, chatText, installButton, gameLinks, homeScreen, celebrate, grantWin, victoryPose, createAvatarPreview, registerPWA,
   track, initGTM, isTouch, isMobile, createStore, VERSION, onAppHide,
 } from "../../engine/ez.js";
 import { tx, setKidMode } from "./strings.js";
@@ -763,6 +763,7 @@ function endChapter(how = "forced") {
   if (st.ended) return;
   st.ended = 1; playing = false; input.setVisible(false);
   const party = celebrate({ big: true });                           // festa grande: ~22 s com a trilha de vitória
+  victoryPose({ world, me });                                       // pose de força + aura + câmera girando (29/11/2026)
   grantWin();                                                      // terminar o capítulo = item novo
   const { total } = grade();
   const best = Math.max(total, +store.get("best", 0)); store.set("best", best); store.del("save");

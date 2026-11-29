@@ -2,7 +2,7 @@
 import { t, LANGS, LANG_NAMES, getLang, setLang, onLangChange } from "./i18n.js";
 import { Audio } from "./audio.js";
 import {
-  KINDS, HAIRS, HAIRCOLS, PALETTE, SKINS, ACCS, FACES, KIND_SKIN, sanitizeLook, randomLook, saveLook, createAvatarPreview, openAccs,
+  KINDS, HAIR_LIST, ACC_HAIR, HAIRCOLS, PALETTE, SKINS, ACCS, FACES, KIND_SKIN, sanitizeLook, randomLook, saveLook, createAvatarPreview, openAccs,
 } from "./avatar.js";
 import { accOrder, isUnlocked } from "./unlocks.js";
 import { isBadName, NAME_MAX } from "./words.js";
@@ -109,24 +109,16 @@ export function openAvatarEditor(look, onSave, { onCancel } = {}) {
       h("h3", t("kind")), chips(KINDS, lk.g, (k) => t("k_" + k), (g) => {
         const c = lk.c.slice(); if (KIND_SKIN[g]) { c[0] = KIND_SKIN[g]; if (c[2] === lk.c[0]) c[2] = c[0]; }
         else if (KIND_SKIN[lk.g]) { c[0] = SKINS[1]; c[2] = SKINS[1]; }
-        const hs = HAIRS[g === "f" ? "f" : "m"]; set({ g, c, h: hs.includes(lk.h) ? lk.h : hs[0] });
+        set({ g, c });   // o cabelo fica: a lista é a mesma para todos os tipos
       }),
       h("h3", t("skin")), swatches(SKINS.concat(Object.values(KIND_SKIN)), lk.c[0], (col) => { const c = lk.c.slice(); if (c[2] === c[0]) c[2] = col; c[0] = col; set({ c }); }),
     ];
-    // Aba do cabelo: bicho/ET/zumbi/carinha não usam cabelo, mas a aba NÃO pode ficar vazia
-    // (o dono abria o editor com um boneco sorteado desses e não via opção nenhuma — 25/11/2026).
-    // Agora ela sempre mostra a cor e, quando o tipo não tem cabelo, deixa trocar o tipo ali mesmo.
-    if (tab === "hair") {
-      const human = lk.g === "m" || lk.g === "f";
-      body = human
-        ? [h("h3", t("hair")), chips(HAIRS[lk.g === "f" ? "f" : "m"], lk.h, (x) => t("h_" + x), (x) => set({ h: x })), h("h3", t("hairColor")), swatches(HAIRCOLS, lk.hc, (x) => set({ hc: x }))]
-        : [h("p.ez-msg", t("noHair")),
-           chips(["m", "f"], null, (k) => t("k_" + k), (g) => {
-             const c = lk.c.slice(); if (KIND_SKIN[lk.g]) { c[0] = SKINS[1]; c[2] = SKINS[1]; }
-             const hs = HAIRS[g === "f" ? "f" : "m"]; set({ g, c, h: hs.includes(lk.h) && lk.h !== "none" ? lk.h : hs[0] });
-           }),
-           h("h3", t("hairColor")), swatches(HAIRCOLS, lk.hc, (x) => set({ hc: x }))];
-    }
+    // Aba do cabelo: a MESMA lista para todos os tipos (29/11/2026) — bicho, ET, cavalo, zumbi e
+    // carinha também usam cabelo. Emo ocupa o lugar do cabelo: aviso em vez de sumir com a aba.
+    if (tab === "hair") body = [
+      h("h3", t("hair")), chips(HAIR_LIST, lk.h, (x) => t("h_" + x), (x) => set({ h: x, a: ACC_HAIR.includes(lk.a) ? "none" : lk.a })),
+      h("h3", t("hairColor")), swatches(HAIRCOLS, lk.hc, (x) => set({ hc: x })),
+    ];
     if (tab === "colors") body = [
       h("h3", t("shirt")), swatches(PALETTE, lk.c[1], (x) => setC(1, x)),
       h("h3", t("pants")), swatches(PALETTE, lk.c[3], (x) => setC(3, x)),
@@ -378,6 +370,7 @@ export function homeScreen(o = {}) {
       cam.lookAt(at.x, (at.y || 0) + 2, at.z);   // vista de cima, como uma maquete: nunca entra dentro de parede
     });
     stopScenic = () => {
+      if (!alive) return;   // idempotente: o close() interno e o scr.close() chamam os dois
       alive = false; if (off) off();
       cam.position.set(keep.x, keep.y, keep.z); cam.quaternion.copy(keep.q);
     };

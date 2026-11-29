@@ -17,7 +17,7 @@ import {
   addStrings, t, getLang, onLangChange, h, screen, toast, openSettings, openRoomPanel, roomPill,
   openQuickChat, chatText, homeScreen, createCoins, addSign, addGate, createPickups,
   createNPC, createCrowd, openNpcTalk, Audio, registerPWA, initGTM, track, rewardPop, createGuide,
-  getNick, setNick, addLabel, disposeSprite, createMissionPanel, createCorridor,
+  getNick, setNick, addLabel, disposeSprite, createMissionPanel, createCorridor, victoryPose,
 } from "./ez.js";
 import { runChallenge } from "./quest/challenges.js";
 import { createGrade, openConclusao, getApelido, setApelido, getSegredo, setSegredo } from "./quest/grade.js";
@@ -31,13 +31,13 @@ addStrings({
     qTeachAgain: "Vamos ver de novo", qTry: "Tentar de novo", qRight: "Isso!", qOrder: "Ponha na ordem",
     qFit: "Encaixe cada peça", qCombine: "Junte as peças", qHere: "aqui", qPickFirst: "Toque numa peça primeiro.",
     qGate: "Portão", qGoGate: "🚪 Vá até o portão", qGateOpen: "O portão abriu! 🎉", qGateShut: "O portão só abre com a resposta certa.",
-    qRead: "📖 Leia as placas e examine as coisas ({a}/{b})", qReadShort: "{a}/{b} placas", qStepOf: "{a} de {b}", qLocked: "🔒 {a} — é mais pra frente!", qFinishFirst: "Termine primeiro: {a}", qPlan: "A trilha tem estas paradas:", qTalk: "💬 Conversar", qLook: "🔍 Examinar",
+    qRead: "📖 Leia as placas e examine as coisas ({a}/{b})", qReadShort: "{a}/{b} placas", qStepOf: "{a} de {b}", qLocked: "🔒 {a} — é mais pra frente!", qFinishFirst: "Termine primeiro: {a}", qPlan: "A trilha tem estas paradas:", qTalk: "💬 Conversar com {a}", qKey: "({a})", qLook: "🔍 Examinar",
     qWhyLearn: "Para aprender a {a}.", qWhyGate: "O portão só abre com a resposta certa — e aí o caminho continua!", qGateOf: "🚪 Portão: {a}", qReadDo: "Ache as placas com ❗ e leia todas", qGoGateDo: "Siga a seta até o portão", qPhStep: "Trecho {a} de {b}", qPhGate: "Portão {a} de {b}",
     qNote: "Nota", qCode: "Código", qNoSecret: "Sem o código da sala não dá para gerar o código da nota.",
     qLearned: "Você aprendeu", qReview: "Para rever em casa", qReviewGen: "vale olhar a placa deste trecho de novo.",
     qDone: "Trilha completa!", qDoneSub: "Mostre o código para a professora.", qAgain: "Jogar de novo",
     qAlbum: "Álbum", qAlbumN: "{a} de {b} cartas", qNewCard: "🃏 Carta nova: {a}!",
-    qNick: "Seu apelido", qSecret: "Código da sala (a professora passa)", qSecretWhy: "Serve para gerar o código da sua nota. Fica só neste aparelho.",
+    qNick: "Seu apelido", qSecret: "Código da sala (opcional — a professora passa)", qFun: "🎈 Jogar só por diversão (sem código)", qFunWhy: "Sem código da sala você joga igualzinho, só não sai o código da nota para a professora.", qSecretWhy: "Serve para gerar o código da sua nota. Fica só neste aparelho.",
     qSecretBad: "⚠️ Esse código da sala não confere. Confira a letra por letra com a professora.",
     qSecretOk: "✅ Código da sala certo!", qFromLink: "✅ A professora já preencheu o código da sala.", qProof: "📸 Mostre para a professora", qProofWhy: "Tire um print desta tela OU toque no botão abaixo e mande o link para a professora. O link abre a conferência da nota: ela vê na hora se a nota é sua mesmo.", qProofBtn: "📤 Enviar para a professora", qProofZap: "💬 WhatsApp", qProofMsg: "Professora, terminei o jogo! Confira minha nota:", qProofCopied: "Link copiado! Cole na conversa com a professora.",
     qNoNick: "Escreva o seu apelido para começar.",
@@ -51,13 +51,13 @@ addStrings({
     qTeachAgain: "Let's look again", qTry: "Try again", qRight: "Yes!", qOrder: "Put them in order",
     qFit: "Fit each piece", qCombine: "Combine the pieces", qHere: "here", qPickFirst: "Tap a piece first.",
     qGate: "Gate", qGoGate: "🚪 Go to the gate", qGateOpen: "The gate opened! 🎉", qGateShut: "The gate only opens with the right answer.",
-    qRead: "📖 Read the signs and examine things ({a}/{b})", qReadShort: "{a}/{b} signs", qStepOf: "{a} of {b}", qLocked: "🔒 {a} — that's further ahead!", qFinishFirst: "Finish this first: {a}", qPlan: "The trail has these stops:", qTalk: "💬 Talk", qLook: "🔍 Examine",
+    qRead: "📖 Read the signs and examine things ({a}/{b})", qReadShort: "{a}/{b} signs", qStepOf: "{a} of {b}", qLocked: "🔒 {a} — that's further ahead!", qFinishFirst: "Finish this first: {a}", qPlan: "The trail has these stops:", qTalk: "💬 Talk to {a}", qKey: "({a})", qLook: "🔍 Examine",
     qWhyLearn: "To learn to {a}.", qWhyGate: "The gate only opens with the right answer — then the trail goes on!", qGateOf: "🚪 Gate: {a}", qReadDo: "Find the signs with ❗ and read them all", qGoGateDo: "Follow the arrow to the gate", qPhStep: "Part {a} of {b}", qPhGate: "Gate {a} of {b}",
     qNote: "Grade", qCode: "Code", qNoSecret: "Without the class code we can't build your grade code.",
     qLearned: "You learned", qReview: "To review at home", qReviewGen: "worth reading this part's sign again.",
     qDone: "Trail complete!", qDoneSub: "Show the code to your teacher.", qAgain: "Play again",
     qAlbum: "Album", qAlbumN: "{a} of {b} cards", qNewCard: "🃏 New card: {a}!",
-    qNick: "Your nickname", qSecret: "Class code (your teacher gives it)", qSecretWhy: "It builds your grade code. It stays on this device only.",
+    qNick: "Your nickname", qSecret: "Class code (optional — your teacher gives it)", qFun: "🎈 Just play for fun (no code)", qFunWhy: "Without a class code you play exactly the same; you just don't get a grade code for your teacher.", qSecretWhy: "It builds your grade code. It stays on this device only.",
     qSecretBad: "⚠️ That class code doesn't check out. Go through it letter by letter with your teacher.",
     qSecretOk: "✅ Class code is right!", qFromLink: "✅ Your teacher already filled in the class code.", qProof: "📸 Show your teacher", qProofWhy: "Take a screenshot of this screen OR tap the button below and send the link to your teacher. The link opens the grade check: they see right away that the grade is really yours.", qProofBtn: "📤 Send to my teacher", qProofZap: "💬 WhatsApp", qProofMsg: "Teacher, I finished the game! Check my grade:", qProofCopied: "Link copied! Paste it in the chat with your teacher.",
     qNoNick: "Type your nickname to start.",
@@ -71,13 +71,13 @@ addStrings({
     qTeachAgain: "Veamos otra vez", qTry: "Intentar de nuevo", qRight: "¡Eso es!", qOrder: "Ponlos en orden",
     qFit: "Encaja cada pieza", qCombine: "Junta las piezas", qHere: "aquí", qPickFirst: "Toca una pieza primero.",
     qGate: "Portón", qGoGate: "🚪 Ve hasta el portón", qGateOpen: "¡El portón se abrió! 🎉", qGateShut: "El portón solo se abre con la respuesta correcta.",
-    qRead: "📖 Lee los carteles y examina las cosas ({a}/{b})", qReadShort: "{a}/{b} carteles", qStepOf: "{a} de {b}", qLocked: "🔒 {a} — ¡eso es más adelante!", qFinishFirst: "Termina primero: {a}", qPlan: "El sendero tiene estas paradas:", qTalk: "💬 Hablar", qLook: "🔍 Examinar",
+    qRead: "📖 Lee los carteles y examina las cosas ({a}/{b})", qReadShort: "{a}/{b} carteles", qStepOf: "{a} de {b}", qLocked: "🔒 {a} — ¡eso es más adelante!", qFinishFirst: "Termina primero: {a}", qPlan: "El sendero tiene estas paradas:", qTalk: "💬 Hablar con {a}", qKey: "({a})", qLook: "🔍 Examinar",
     qWhyLearn: "Para aprender a {a}.", qWhyGate: "El portón solo se abre con la respuesta correcta — ¡y el camino sigue!", qGateOf: "🚪 Portón: {a}", qReadDo: "Busca los carteles con ❗ y léelos todos", qGoGateDo: "Sigue la flecha hasta el portón", qPhStep: "Parte {a} de {b}", qPhGate: "Portón {a} de {b}",
     qNote: "Nota", qCode: "Código", qNoSecret: "Sin el código de la clase no se puede generar el código de la nota.",
     qLearned: "Aprendiste", qReview: "Para repasar en casa", qReviewGen: "vale mirar el cartel de esta parte otra vez.",
     qDone: "¡Sendero completo!", qDoneSub: "Muestra el código a tu maestra.", qAgain: "Jugar otra vez",
     qAlbum: "Álbum", qAlbumN: "{a} de {b} cartas", qNewCard: "🃏 ¡Carta nueva: {a}!",
-    qNick: "Tu apodo", qSecret: "Código de la clase (lo da la maestra)", qSecretWhy: "Sirve para generar el código de tu nota. Se queda solo en este aparato.",
+    qNick: "Tu apodo", qSecret: "Código de la clase (opcional — lo da la maestra)", qFun: "🎈 Jugar solo por diversión (sin código)", qFunWhy: "Sin código de la clase juegas igual, solo que no sale el código de la nota para la maestra.", qSecretWhy: "Sirve para generar el código de tu nota. Se queda solo en este aparato.",
     qSecretBad: "⚠️ Ese código de la clase no cuadra. Revísalo letra por letra con la maestra.",
     qSecretOk: "✅ ¡Código de la clase correcto!", qFromLink: "✅ La maestra ya puso el código de la clase.", qProof: "📸 Muéstraselo a la maestra", qProofWhy: "Toma una captura de esta pantalla O toca el botón de abajo y manda el enlace a la maestra. El enlace abre la comprobación de la nota: ella ve al instante que la nota es tuya de verdad.", qProofBtn: "📤 Enviar a la maestra", qProofZap: "💬 WhatsApp", qProofMsg: "¡Maestra, terminé el juego! Revisa mi nota:", qProofCopied: "¡Enlace copiado! Pégalo en el chat con la maestra.",
     qNoNick: "Escribe tu apodo para empezar.",
@@ -177,7 +177,7 @@ export async function runQuest(cfg = {}) {
     return;
   }
   // LINK DA PROFESSORA: ?turma=CIENCIAS3A.8&prof=Marta~f~long~5b3a1e~a855f7~f4c095~happy
-  // (cabelo "afro" = blackpower, que no boneco é o acessório afro; o 7º campo é o rosto)
+  // (cabelo "afro" = black power, que desde 29/11/2026 é cabelo comum; o 7º campo é o rosto)
   // Assim o aluno não digita nada: clica no link que ela mandou e já começa.
   const qs = new URLSearchParams(location.search);
   const turmaLink = qs.get("turma") || "";
@@ -185,15 +185,14 @@ export async function runQuest(cfg = {}) {
     const v = qs.get("prof");
     if (!v) return null;
     const [nome, genero, cabelo, corCabelo, corDetalhe, pele, rosto] = v.split("~");
-    const afro = cabelo === "afro";
     return {
       nome: (nome || "").slice(0, 20),
       look: {
         n: (nome || "").slice(0, 14), g: genero === "m" ? "m" : "f",
-        h: afro ? "none" : (cabelo || "long"), hc: "#" + (corCabelo || "5b3a1e").replace(/^#/, ""),
+        h: cabelo || "long", hc: "#" + (corCabelo || "5b3a1e").replace(/^#/, ""),
         c: ["#" + (pele || "f4c095").replace(/^#/, ""), "#" + (corDetalhe || "a855f7").replace(/^#/, ""),
             "#" + (pele || "f4c095").replace(/^#/, ""), "#3b82f6"],
-        a: afro ? "afro" : "none", f: rosto || "happy",
+        a: "none", f: rosto || "happy",
       },
     };
   })();
@@ -578,14 +577,17 @@ export async function runQuest(cfg = {}) {
 
   function terminar() {
     playing = false; input.setVisible(false); esconderTarefa(); guia.missao(null); painel.mostrar(false);
+    dicaPerto.style.display = "none"; dicaPerto.textContent = "";
     track("game_end", { result: "win", score: grade.nota });
     const cumpridos = objetivos.filter((o) => grade.itens.some((i) => i.obj === o.id));
-    openConclusao({
+    // pose de vitória (29/11/2026): o boneco aparece sozinho uns segundos antes da tela final
+    victoryPose({ world, me });
+    setTimeout(() => openConclusao({
       gameId, titulo: L(T.titulo), grade, album, moedas: moedasPartida, L,
       objetivos: cumpridos,
       onRefazer: () => location.reload(),
       onMenu: () => location.reload(),
-    });
+    }), 4500);
   }
 
   // ---------------------------------------------------------------- telas
@@ -629,6 +631,13 @@ export async function runQuest(cfg = {}) {
       recado.style.color = "#15803d"; btn.disabled = false;
       return true;
     }
+    /** Sem código da sala: joga do mesmo jeito, só não gera o código da nota. */
+    function diversao() {
+      sec.value = ""; setSegredo("");
+      if (!nick.value.trim()) nick.value = getApelido() || getNick() || t("namePh");
+      setApelido(nick.value); setNick(nick.value.trim());
+      scr.close(); comecar();
+    }
     function entrar() {
       if (!conferir()) { Audio.play("wrong"); sec.focus(); return; }
       if (!nick.value.trim()) { recado.textContent = t("qNoNick"); recado.style.color = "#b91c1c"; nick.focus(); return; }
@@ -647,8 +656,10 @@ export async function runQuest(cfg = {}) {
       recado,
       h("p.ez-msg", t("qSecretWhy")),
       btn,
+      turmaLink ? null : h("button.ez-btn.blue.wide", { style: { marginTop: "8px" }, onclick: diversao }, t("qFun")),
+      turmaLink ? null : h("p.ez-msg", { style: { fontSize: "12px", margin: "4px 0 0" } }, t("qFunWhy")),
       h("button.ez-btn.gray.wide", { style: { marginTop: "8px" }, "data-k": "back", onclick: () => { scr.close(); telaInicial(); } }, t("qBack")),
-    ], { dim: true, x: () => { scr.close(); telaInicial(); } });
+    ].filter(Boolean), { dim: true, x: () => { scr.close(); telaInicial(); } });
     conferir();
     return scr;
   }
@@ -737,7 +748,8 @@ export async function runQuest(cfg = {}) {
       }
       // a marca "❗" balança um pouquinho: chama o olho de longe
       for (const p of pontosEnsino) if (p.marca) p.marca.position.y += Math.sin(tm * 2.4 + p.x) * 0.004;
-      const txt = !perto ? "" : perto.tipo === "bot" ? t("qTalk") + " " + (perto.alvo.name || "") : t("qLook");
+      // no PC mostra a tecla da ação junto do texto: "💬 Conversar com Dona Marta (J)" (29/11/2026)
+      const txt = !perto ? "" : (perto.tipo === "bot" ? t("qTalk", { a: perto.alvo.name || "" }).trim() : t("qLook")) + " " + t("qKey", { a: "J" });
       if (dicaPerto.textContent !== txt) { dicaPerto.textContent = txt; dicaPerto.style.display = txt && !isTouch ? "" : "none"; }
       actBtn.style.opacity = perto ? 1 : 0.5;
       actBtn.textContent = perto && perto.tipo === "bot" ? "💬" : "🔍";

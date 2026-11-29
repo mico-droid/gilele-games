@@ -548,3 +548,31 @@
   "Ver notas › Um aluno", já preenchida, e **recalcula a nota pelo código** — a `nota` do link é só o que o aluno
   alega: mostra "✅ Confere", "⚠️ Não confere (vale a do código)" ou "❌ código inválido", e avisa se a sala do link
   for diferente da sala salva no aparelho da professora. Não troca a sala salva dela.
+
+- **Correções de 29/11/2026 (tarde) — escolha de personagem + Cerrado — motor 0.8.2, `CACHE` `gilele-v62`:**
+  - **Boneco travado na 1ª partida (BUG do motor, valia para todos os jogos):** `world.onUpdate()` devolvia um
+    "remover" que fazia `splice(indexOf(fn), 1)`; chamado duas vezes, o `indexOf` dava −1 e o splice apagava o
+    **último** callback da lista — o loop do jogo. O `homeScreen` chamava o `stopScenic` duas vezes sempre que a
+    tela inicial era fechada por dentro (✏️ editar boneco, idioma, ⚙️, 👥). Resultado: abriu o editor na tela
+    inicial → o boneco não anda (o joystick acende, o mundo desenha). Reload "consertava" porque aí a criança já
+    não abria o editor. Corrigido: remover é idempotente, `stopScenic` também, o loop itera uma CÓPIA da lista
+    e um erro num callback não derruba os outros (`[gilele] erro no loop` no console).
+  - **Rosto em todos os tipos**: carinha, cavalo e zumbi agora usam os 4 rostos (normal mantém o rosto próprio
+    de cada um). Cavalo e carinha montam rosto e cabelo num grupo "crânio" (`skull`) que imita a cabeça padrão;
+    no cavalo a boca vai no focinho (`buildHorseHead(head, lk, face)`).
+  - **Cabelo: lista ÚNICA** `HAIR_LIST` para qualquer personagem (inclusive bicho, ET, cavalo, zumbi, carinha,
+    professor e professora): curto, espetado, longo, rabo, maria-chiquinha, chanel, cacheado, careca, black power
+    e **Super**. `HAIRS.m/f` apontam para ela (compatibilidade). **Black power virou cabelo** (`h: "afro"`):
+    saiu de `ACCS`/`ACC_CHAIN` e `sanitizeLook` converte o look antigo `a: "afro"` em `h: "afro"`. O anel do
+    black power deixa a frente livre (cobria o rosto). A Área dos Professores usa a mesma lista.
+  - **Easter egg "Super"** (cabelo de mechas para cima; o nome é só "Super") + **pose de vitória**
+    `victoryPose({ world, me })` em `engine/victory.js`: pose de força (`pose = "power"` no `Character`),
+    rosto "sigma" (bravo), aura amarela (PointLight + esfera aditiva + faíscas), cabelo piscando de cor
+    (`ret.hair` = peças do cabelo guardadas pelo `buildAvatar`) e câmera de FRENTE girando devagar. Ligar DEPOIS
+    do loop do jogo. Usam: Série Escolar (`terminar()`, a tela final abre 4,5 s depois), Apagão (fim do
+    capítulo) e Aprendizado (última aula, 12 s). HTML avulsos: objeto `VIC` (cópia), ligado no `showWin()`.
+  - **Cerrado sem código da sala**: o campo diz "(opcional)" e há o botão azul **🎈 Jogar só por diversão
+    (sem código)** — joga igual, só não sai o código da nota (some quando a criança veio pelo link da professora).
+  - **Tecla na dica de ação**: "💬 Conversar com Dona Marta (J)" / "🔍 Examinar (J)" (`qTalk {a}` + `qKey`).
+  - HTML avulsos (Parkour Tabuada, EZ Obby): tudo acima replicado à mão (listas, `buildHair` afro/super/curlylong,
+    `faceHappy`, cavalo/carinha/zumbi com rosto e cabelo, editor sem "noHair"/"noFace", `headTop` com cabelo alto).

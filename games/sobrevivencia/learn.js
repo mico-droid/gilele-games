@@ -3,7 +3,7 @@
 import {
   THREE, createWorld, createPhysics, endFrame, createInput, createFollowCamera, createPlayer, createBot,
   createRoom, createRemotePlayers, loadLook, randomLook, Audio, t, onLangChange, h, toast, screen, openAvatarEditor,
-  openSettings, openRoomPanel, roomPill, openQuickChat, chatText, installButton, gameLinks, homeScreen, celebrate, grantWin, createAvatarPreview, registerPWA,
+  openSettings, openRoomPanel, roomPill, openQuickChat, chatText, installButton, gameLinks, homeScreen, celebrate, grantWin, victoryPose, createAvatarPreview, registerPWA,
   track, initGTM, isTouch, isMobile, createStore, VERSION, part, getMat, addGround, addLabel, Character, onAppHide,
 } from "../../engine/ez.js";
 import "./strings.js";
@@ -401,6 +401,7 @@ function checkLesson() {
   const allDone = P.done.length >= LESSONS.length;
   celebrate({ big: allDone });                                     // última aula = festa grande
   if (allDone) grantWin();                                         // terminar o Aprendizado = item novo no boneco
+  if (allDone) { const vp = victoryPose({ world, me }); setTimeout(() => vp.stop(), 12000); }   // pose de vitória (29/11/2026)
   track("lesson_complete", { lesson: l.id });
   const newly = LESSONS.filter((x) => avail(x) && x.req.includes(l.id));
   const allEra1 = LESSONS.filter((x) => x.era === 1).every((x) => isDone(x.id));

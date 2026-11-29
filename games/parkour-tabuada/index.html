@@ -501,7 +501,7 @@ const GAME_BASE=location.href.split(/[?#]/)[0];let GAME_URL=GAME_BASE;
 /* ================= i18n ================= */
 const T = {
   pt:{sub:"Parkour 3D de contas: + − × ÷", dev:"Desenvolvido por", name:"Seu apelido", namePh:"Jogador", gender:"Personagem", g_m:"👦 Menino", g_f:"👧 Menina", g_fox:"🦊 Raposa", g_et:"👽 ET", g_zombie:"🧟 Zumbi",
-      hair:"Cabelo", hairColor:"Cor do cabelo", h_none:"Sem cabelo", h_short:"Curto", h_spiky:"Espetado", h_curly:"Cacheado", h_long:"Longo", h_ponytail:"Rabo de cavalo", h_pigtails:"Maria-chiquinha", h_bob:"Chanel",
+      hair:"Cabelo", hairColor:"Cor do cabelo", h_none:"Careca", h_afro:"Black power", h_super:"Super", h_curlylong:"Cacheado longo", h_short:"Curto", h_spiky:"Espetado", h_curly:"Cacheado", h_long:"Longo", h_ponytail:"Rabo de cavalo", h_pigtails:"Maria-chiquinha", h_bob:"Chanel",
       head:"Pele", headFur:"Pelo", torso:"Detalhe", arms:"Mangas", legs:"Calça", acc:"Acessório",
       tab_kind:"Tipo", tab_hair:"Cabelo", tab_colors:"Cores 🎨", tab_acc:"Acessório", tab_face:"Rosto",
       rndChar:"Aleatório", cancelChar:"Cancelar", noHair:"Este personagem não usa cabelo. Toque num tipo para virar menino ou menina:", noFace:"Este personagem tem o rosto próprio.",
@@ -525,7 +525,7 @@ const T = {
       s_kill:"Vermelho = perigo! Pule por cima", s_cp:"Bandeira = checkpoint ✅\nSe cair, volta pra ela", s_bots:"🤖 Cuidado: bots empurram!\nCorra contra eles pra empurrar de volta",
       s_math:"🧮 Resolva a conta do quadro\ne pule no número certo!", s_boulder:"🪨 Corra sem parar!\nUma pedra gigante vem aí!"},
   en:{sub:"3D math parkour: + − × ÷", dev:"Developed by", name:"Your nickname", namePh:"Player", gender:"Character", g_m:"👦 Boy", g_f:"👧 Girl", g_fox:"🦊 Fox", g_et:"👽 Alien", g_zombie:"🧟 Zombie",
-      hair:"Hair", hairColor:"Hair color", h_none:"No hair", h_short:"Short", h_spiky:"Spiky", h_curly:"Curly", h_long:"Long", h_ponytail:"Ponytail", h_pigtails:"Pigtails", h_bob:"Bob",
+      hair:"Hair", hairColor:"Hair color", h_none:"Bald", h_afro:"Afro", h_super:"Super", h_curlylong:"Long curly", h_short:"Short", h_spiky:"Spiky", h_curly:"Curly", h_long:"Long", h_ponytail:"Ponytail", h_pigtails:"Pigtails", h_bob:"Bob",
       head:"Skin", headFur:"Fur", torso:"Trim", arms:"Sleeves", legs:"Pants", acc:"Accessory",
       tab_kind:"Type", tab_hair:"Hair", tab_colors:"Colors 🎨", tab_acc:"Accessory", tab_face:"Face",
       rndChar:"Random", cancelChar:"Cancel", noHair:"This character has no hair. Tap a type to become a boy or a girl:", noFace:"This character has its own face.",
@@ -549,7 +549,7 @@ const T = {
       s_kill:"Red = danger! Jump over it", s_cp:"Flag = checkpoint ✅\nIf you fall, you come back here", s_bots:"🤖 Watch out: bots push!\nRun into them to push back",
       s_math:"🧮 Solve the sum on the board\nand jump on the right number!", s_boulder:"🪨 Keep running!\nA giant boulder is coming!"},
   es:{sub:"Parkour 3D de cuentas: + − × ÷", dev:"Desarrollado por", name:"Tu apodo", namePh:"Jugador", gender:"Personaje", g_m:"👦 Niño", g_f:"👧 Niña", g_fox:"🦊 Zorro", g_et:"👽 ET", g_zombie:"🧟 Zombi",
-      hair:"Pelo", hairColor:"Color del pelo", h_none:"Sin pelo", h_short:"Corto", h_spiky:"Puntiagudo", h_curly:"Rizado", h_long:"Largo", h_ponytail:"Coleta", h_pigtails:"Dos coletas", h_bob:"Bob",
+      hair:"Pelo", hairColor:"Color del pelo", h_none:"Calvo", h_afro:"Afro", h_super:"Super", h_curlylong:"Rizado largo", h_short:"Corto", h_spiky:"Puntiagudo", h_curly:"Rizado", h_long:"Largo", h_ponytail:"Coleta", h_pigtails:"Dos coletas", h_bob:"Bob",
       head:"Piel", headFur:"Pelaje", torso:"Detalle", arms:"Mangas", legs:"Pantalón", acc:"Accesorio",
       tab_kind:"Tipo", tab_hair:"Pelo", tab_colors:"Colores 🎨", tab_acc:"Accesorio", tab_face:"Cara",
       rndChar:"Aleatorio", cancelChar:"Cancelar", noHair:"Este personaje no usa pelo. Toca un tipo para ser niño o niña:", noFace:"Este personaje tiene su propia cara.",
@@ -574,19 +574,19 @@ const T = {
       s_math:"🧮 Resuelve la cuenta de la pizarra\n¡y salta en el número correcto!", s_boulder:"🪨 ¡Corre sin parar!\n¡Viene una roca gigante!"}
 };
 
-Object.assign(T.pt,{face:"Rosto",f_normal:"🙂 Normal",f_smug:"😏 Deboche",f_horse:"🐴 Cavalo",f_smiley:"😃 Sorrisão",f_sigma:"😎 Sigma",
+Object.assign(T.pt,{face:"Rosto",f_normal:"🙂 Normal",f_smug:"😏 Deboche",f_horse:"🐴 Cavalo",f_smiley:"😃 Sorrisão",f_sigma:"😠 Sério",f_happy:"😄 Feliz",
   paused:"Pausado",resume:"▶ Continuar",toMenu:"🏠 Sair para o menu",pts:"pontos",ruler:"📏 Reguada!",
   s_riddle:"🤔 Leia a charada no quadro\ne pule na resposta certa!",s_teacher:"📏 Cuidado com a professora!\nDesvie da régua!",s_play:"🛝 Brinque no parquinho!\nBalanço, gangorra, cama elástica…",
   meme_m67:"6️⃣7️⃣ SIX SEVEN!",meme_m42:"🤓 42 = a resposta de tudo!",meme_straw:"🍓 Oiii, amiguinho!",meme_avo:"🥑 Bora treinar!",meme_sigma:"😎 Farmando aura +1000 ✨",meme_smug:"😏 Hehehe...",
   themes:["Parquinho","Céu","Gelo","Contas","Floresta","Pedra Gigante","Charadas","Professora","Neon","Lava"],
   ctrlPc:"<b>PC:</b> WASD/setas andam · Espaço pula · arraste o mouse para girar a câmera · roda = zoom · R volta ao checkpoint · <b>T</b> abre o chat (1-8 manda direto) · <b>P</b> pausa · <b>J</b> usa poder · <b>U</b> troca poder · M música"});
-Object.assign(T.en,{face:"Face",f_normal:"🙂 Normal",f_smug:"😏 Smug",f_horse:"🐴 Horse",f_smiley:"😃 Big smile",f_sigma:"😎 Sigma",
+Object.assign(T.en,{face:"Face",f_normal:"🙂 Normal",f_smug:"😏 Smug",f_horse:"🐴 Horse",f_smiley:"😃 Big smile",f_sigma:"😠 Serious",f_happy:"😄 Happy",
   paused:"Paused",resume:"▶ Resume",toMenu:"🏠 Exit to menu",pts:"points",ruler:"📏 Ruler smack!",
   s_riddle:"🤔 Read the riddle on the board\nand jump on the right answer!",s_teacher:"📏 Watch out for the teacher!\nDodge the ruler!",s_play:"🛝 Play in the playground!\nSwings, seesaw, trampoline…",
   meme_m67:"6️⃣7️⃣ SIX SEVEN!",meme_m42:"🤓 42 = the answer to everything!",meme_straw:"🍓 Hiii, friend!",meme_avo:"🥑 Let's work out!",meme_sigma:"😎 Farming aura +1000 ✨",meme_smug:"😏 Hehehe...",
   themes:["Playground","Sky","Ice","Math","Forest","Giant Boulder","Riddles","Teacher","Neon","Lava"],
   ctrlPc:"<b>PC:</b> WASD/arrows move · Space jumps · drag the mouse to turn the camera · wheel = zoom · R back to checkpoint · <b>T</b> opens chat (1-8 send directly) · <b>P</b> pause · <b>J</b> use power · <b>U</b> switch power · M music"});
-Object.assign(T.es,{face:"Cara",f_normal:"🙂 Normal",f_smug:"😏 Burlón",f_horse:"🐴 Caballo",f_smiley:"😃 Sonrisota",f_sigma:"😎 Sigma",
+Object.assign(T.es,{face:"Cara",f_normal:"🙂 Normal",f_smug:"😏 Burlón",f_horse:"🐴 Caballo",f_smiley:"😃 Sonrisota",f_sigma:"😠 Serio",f_happy:"😄 Feliz",
   paused:"En pausa",resume:"▶ Continuar",toMenu:"🏠 Salir al menú",pts:"puntos",ruler:"📏 ¡Reglazo!",
   s_riddle:"🤔 Lee la adivinanza de la pizarra\n¡y salta en la respuesta correcta!",s_teacher:"📏 ¡Cuidado con la profesora!\n¡Esquiva la regla!",s_play:"🛝 ¡Juega en el parque!\nColumpio, balancín, cama elástica…",
   meme_m67:"6️⃣7️⃣ SIX SEVEN!",meme_m42:"🤓 42 = ¡la respuesta a todo!",meme_straw:"🍓 ¡Holaaa, amiguito!",meme_avo:"🥑 ¡A entrenar!",meme_sigma:"😎 Farmeando aura +1000 ✨",meme_smug:"😏 Jejeje...",
@@ -907,18 +907,22 @@ const HAIRCOLS=["#1f1a17","#5b3a1e","#a0673f","#e8c15a","#c2410c","#ec4899","#3b
    Mesma lista e mesma ordem do motor (engine/avatar.js + engine/unlocks.js) — mudou num, mudar nos dois.
    O progresso fica em "gilele:unlocks" e vale para TODOS os jogos do portal (mesma origem). */
 const ACC_FREE=["none","glasses","hat"];
-const ACC_CHAIN=["headphones","cape","afro","pet","catears","cap","emo","halo","horns","crown"];
+/* "afro" saiu em 29/11/2026: virou o cabelo Black power, livre para todos. */
+const ACC_CHAIN=["headphones","cape","pet","catears","cap","emo","halo","horns","crown"];
 const ACCS=ACC_FREE.concat(ACC_CHAIN);
-const ACC_HAIR=["afro","emo"];   /* ocupam o lugar do cabelo */
+const ACC_HAIR=["emo"];   /* ocupam o lugar do cabelo */
 function unlockCount(){const v=parseInt(load("gilele:unlocks")||"0",10);return Math.min(ACC_CHAIN.length,isFinite(v)&&v>0?Math.floor(v):0);}
 function accUnlocked(a){return ACC_FREE.includes(a)||ACC_CHAIN.indexOf(a)<unlockCount();}
 function openAccs(){return ACC_FREE.concat(ACC_CHAIN.slice(0,unlockCount()));}
 /* Registra uma grande vitória (terminar o jogo) e devolve o item ganho, ou null. */
 function addWin(){const n=unlockCount();if(n>=ACC_CHAIN.length)return null;store("gilele:unlocks",String(n+1));return ACC_CHAIN[n];}
 const KINDS=["m","f","fox","et","horse","smiley","zombie"];
-const FACES=["normal","smug"];
-const HAIRS={m:["short","spiky","curly","none"],f:["long","ponytail","pigtails","bob","curly","none"]};
-const ALLHAIR=["none","short","spiky","curly","long","ponytail","pigtails","bob"];
+const FACES=["normal","happy","smug","sigma"];
+/* Cabelos: lista ÚNICA para qualquer personagem, igual ao motor (HAIR_LIST em engine/avatar.js, 29/11/2026):
+   curto, espetado, longo, rabo, maria-chiquinha, chanel, cacheado, careca, black power + o easter egg "Super". */
+const HAIR_LIST=["short","spiky","long","ponytail","pigtails","bob","curly","none","afro","super"];
+const HAIRS={m:HAIR_LIST,f:HAIR_LIST};
+const ALLHAIR=HAIR_LIST.concat(["curlylong"]);
 const KIND_SKIN={fox:"#f97316",et:"#22c55e",zombie:"#7fae6a"};
 const DEF={n:"",g:"m",h:"short",hc:"#5b3a1e",c:["#f4c095","#ec4899","#f4c095","#3b82f6"],a:"none",f:"normal"};
 function okColor(c){return typeof c==="string"&&/^#[0-9a-f]{6}$/i.test(c);}
@@ -960,6 +964,7 @@ function trimName(s){return (typeof s==="string"?s:"").replace(/[\u0000-\u001f\u
 function cleanName(s){const t=trimName(s);return isBadName(t)?"":t;}
 function sanitizeLook(o){
   if(!o||typeof o!=="object")o={};
+  if(o.a==="afro")o=Object.assign({},o,{a:"none",h:"afro"});   /* acessório antigo → cabelo */
   const c=Array.isArray(o.c)&&o.c.length===4&&o.c.every(okColor)?o.c.slice():DEF.c.slice();
   return {n:cleanName(o.n),
     g:KINDS.includes(o.g)?o.g:(o.f==="horse"||o.f==="smiley"?o.f:"m"),h:ALLHAIR.includes(o.h)?o.h:"none",hc:okColor(o.hc)?o.hc:DEF.hc,c,a:ACCS.includes(o.a)?o.a:"none",f:FACES.includes(o.f)?o.f:"normal"};
@@ -972,7 +977,7 @@ function randomLook(){
   const pk=a=>a[Math.floor(Math.random()*a.length)];
   const g=Math.random()<0.8?pk(["m","f"]):pk(KINDS);
   const skin=KIND_SKIN[g]||pk(PALETTE.slice(0,3));
-  return sanitizeLook({n:"",g,h:pk(HAIRS[g==="f"?"f":"m"]),hc:pk(HAIRCOLS),c:[skin,pk(PALETTE),skin,pk(PALETTE)],a:Math.random()<0.6?"none":pk(openAccs()),f:pk(FACES)});
+  return sanitizeLook({n:"",g,h:pk(HAIR_LIST),hc:pk(HAIRCOLS),c:[skin,pk(PALETTE),skin,pk(PALETTE)],a:Math.random()<0.6?"none":pk(openAccs()),f:pk(FACES)});
 }
 if(!lookWasSaved){                                    // primeira vez: sorteia o boneco e já guarda
   look=randomLook();
@@ -1743,6 +1748,17 @@ function buildHair(head,lk){
     part(0.8,0.12,0.08,c,0,0.32,0.37,head);
   }else if(h==="curly"){for(let i=0;i<9;i++){const x=(i%3-1)*0.26,z=(Math.floor(i/3)-1)*0.26;part(0.3,0.3,0.3,c,x,0.5+(i%2)*0.05,z,head);}
     [[-0.4,0.15],[0.4,0.15],[-0.4,-0.15],[0.4,-0.15]].forEach(([x,z])=>part(0.22,0.3,0.26,c,x,0.25,z,head));part(0.8,0.4,0.2,c,0,0.18,-0.36,head);}
+  if(h==="afro"){   /* black power (era acessório até 29/11/2026); a frente fica livre para o rosto */
+    for(let i=0;i<22;i++){const a=(i/22)*Math.PI*2;if(Math.sin(a)>0.55)continue;part(0.34,0.34,0.34,c,Math.cos(a)*0.5,0.12+(i%2)*0.08,Math.sin(a)*0.5,head);}
+    for(let i=0;i<10;i++){const a=(i/10)*Math.PI*2+0.3;part(0.32,0.32,0.32,c,Math.cos(a)*0.32,0.44,Math.sin(a)*0.32,head);}
+    part(0.86,0.36,0.86,c,0,0.32,0,head);part(0.78,0.1,0.08,c,0,0.2,0.36,head,false);return;}
+  if(h==="super"){   /* easter egg (29/11/2026): mechas grandes para cima e para trás */
+    part(0.76,0.42,0.12,c,0,0.2,-0.33,head);part(0.08,0.25,0.62,c,-0.36,0.24,-0.04,head);part(0.08,0.25,0.62,c,0.36,0.24,-0.04,head);
+    [[0,0.04,0.72,-0.2,0],[-0.22,0.02,0.6,-0.15,0.38],[0.22,0.02,0.6,-0.15,-0.38],[-0.13,-0.2,0.66,-0.5,0.16],[0.13,-0.2,0.66,-0.5,-0.16],[0,-0.3,0.6,-0.85,0],[-0.33,-0.12,0.46,-0.35,0.8],[0.33,-0.12,0.46,-0.35,-0.8],[-0.3,0.15,0.4,0,0.95],[0.3,0.15,0.4,0,-0.95]]
+      .forEach(([x,z,hh,rx,rz])=>{const m=part(0.22,hh,0.22,c,x,0.42+hh*0.42,z,head);m.rotation.set(rx,0,rz);});
+    [[-0.16,0.12],[0.14,-0.12]].forEach(([x,r])=>{const m=part(0.16,0.3,0.07,c,x,0.3,0.37,head,false);m.rotation.z=r;});return;}
+  if(h==="curlylong"){for(let i=0;i<16;i++){const x=(i%4-1.5)*0.27,z=(Math.floor(i/4)-1.5)*0.27;part(0.34,0.34,0.34,c,x,0.52+((i*7)%3)*0.04,z,head);}
+    for(let j=0;j<6;j++)[-1,1].forEach(s=>part(0.36,0.34,0.42,c,s*(0.5+(j%2)*0.04),0.35-j*0.27,-0.14+(j%2)*0.08,head));part(1.1,1.6,0.38,c,0,-0.3,-0.48,head);part(0.8,0.12,0.08,c,0,0.32,0.37,head);}
   if(h==="long"){part(0.8,1.0,0.14,c,0,-0.08,-0.36,head);part(0.1,0.85,0.5,c,-0.38,-0.02,-0.08,head);part(0.1,0.85,0.5,c,0.38,-0.02,-0.08,head);part(0.76,0.12,0.07,c,0,0.31,0.36,head);}
   if(h==="bob"){part(0.8,0.55,0.14,c,0,0.08,-0.36,head);part(0.1,0.55,0.62,c,-0.38,0.08,-0.04,head);part(0.1,0.55,0.62,c,0.38,0.08,-0.04,head);part(0.76,0.14,0.07,c,0,0.3,0.36,head);}
   if(h==="ponytail"){part(0.76,0.4,0.12,c,0,0.2,-0.33,head);part(0.76,0.1,0.07,c,0,0.32,0.36,head);part(0.08,0.3,0.6,c,-0.36,0.22,-0.04,head);part(0.08,0.3,0.6,c,0.36,0.22,-0.04,head);
@@ -1767,20 +1783,27 @@ function faceSmug(head){
   part(0.15,0.05,0.03,INK,-0.15,0.06,0.355,head,false);part(0.15,0.05,0.03,INK,0.15,0.06,0.355,head,false);
   part(0.36,0.05,0.03,INK,0.03,-0.17,0.355,head,false);part(0.05,0.12,0.03,INK,0.21,-0.12,0.355,head,false);part(0.28,0.05,0.02,"#ffffff",0.03,-0.13,0.357,head,false);
 }
+function faceHappy(head,lk){
+  if(lk.a!=="glasses")[-1,1].forEach(s=>{const l=part(0.1,0.045,0.03,INK,s*0.15-0.035,0.07,0.355,head,false);l.rotation.z=0.7;const r=part(0.1,0.045,0.03,INK,s*0.15+0.035,0.07,0.355,head,false);r.rotation.z=-0.7;});
+  part(0.3,0.12,0.03,"#7f1d1d",0,-0.14,0.355,head,false);part(0.22,0.04,0.02,"#ffffff",0,-0.1,0.357,head,false);
+  part(0.1,0.06,0.03,"#f9a8d4",-0.25,-0.06,0.355,head,false);part(0.1,0.06,0.03,"#f9a8d4",0.25,-0.06,0.355,head,false);
+}
 function faceSigma(head){
   const bl=part(0.22,0.07,0.03,INK,-0.15,0.17,0.355,head,false);bl.rotation.z=-0.18;const br=part(0.22,0.07,0.03,INK,0.15,0.17,0.355,head,false);br.rotation.z=0.18;
   part(0.1,0.08,0.03,INK,-0.15,0.07,0.355,head,false);part(0.1,0.08,0.03,INK,0.15,0.07,0.355,head,false);
   part(0.2,0.04,0.03,INK,0.02,-0.15,0.355,head,false);part(0.04,0.06,0.03,INK,0.12,-0.12,0.355,head,false);
 }
-function buildHorseHead(head,lk){
+function buildHorseHead(head,lk,face){face=face||"normal";
   const br="#8b5a2b",mz="#d6b38a",mane=lk.hc||"#1f1a17";
   part(0.62,0.8,0.7,br,0,0.05,-0.05,head);part(0.5,0.45,0.6,br,0,-0.18,0.45,head);part(0.52,0.32,0.2,mz,0,-0.24,0.78,head);
   part(0.06,0.07,0.02,INK,-0.12,-0.2,0.885,head,false);part(0.06,0.07,0.02,INK,0.12,-0.2,0.885,head,false);
-  [-1,1].forEach(s=>{part(0.03,0.13,0.13,INK,s*0.315,0.15,0.15,head,false);part(0.12,0.27,0.1,br,s*0.18,0.56,-0.15,head);});
+  if(face==="happy"){part(0.3,0.07,0.02,"#7f1d1d",0,-0.34,0.885,head,false);part(0.05,0.06,0.02,"#7f1d1d",-0.15,-0.3,0.885,head,false);part(0.05,0.06,0.02,"#7f1d1d",0.15,-0.3,0.885,head,false);}
+  else if(face==="smug"){part(0.24,0.04,0.02,INK,0.05,-0.34,0.885,head,false);part(0.04,0.08,0.02,INK,0.18,-0.31,0.885,head,false);}
+  else if(face==="sigma")part(0.22,0.04,0.02,INK,0,-0.34,0.885,head,false);
+  [-1,1].forEach(s=>{if(face==="normal")part(0.03,0.13,0.13,INK,s*0.315,0.15,0.15,head,false);part(0.12,0.27,0.1,br,s*0.18,0.56,-0.15,head);});
   part(0.14,1.0,0.5,mane,0,0.12,-0.34,head);part(0.14,0.22,0.36,mane,0,0.52,0.08,head);
 }
-function buildSmileyHead(head){
-  part(1.1,1.1,1.1,"#facc15",0,0.2,0,head);
+function buildSmileyFace(head){
   part(0.13,0.28,0.03,INK,-0.2,0.36,0.555,head,false);part(0.13,0.28,0.03,INK,0.2,0.36,0.555,head,false);
   [[-0.36,0.02,0.12],[-0.25,-0.1,0.14],[0,-0.17,0.38],[0.25,-0.1,0.14],[0.36,0.02,0.12]].forEach(([x,y,w])=>part(w,0.08,0.03,INK,x,y,0.555,head,false));
 }
@@ -1803,8 +1826,18 @@ function buildAvatar(lk){
     part(0.2,0.14,0.04,"#5b4636",-0.05,-0.55,0.25,legL,false);}
   if(lk.bot){part(0.7,0.7,0.7,c[0],0,0,0,head);part(0.56,0.16,0.03,"#22d3ee",0,0.06,0.355,head,false);part(0.06,0.4,0.06,"#9ca3af",0,0.55,0,head);part(0.14,0.14,0.14,"#ef4444",0,0.78,0,head);return ret;}
   let up=0;
-  if(kind==="horse"){buildHorseHead(head,lk);up=0.1;}
-  else if(kind==="smiley"){buildSmileyHead(head);up=0.42;}
+  /* Rosto e cabelo valem para TODOS os tipos (29/11/2026, igual ao motor): cavalo e carinha montam
+     rosto/cabelo num grupo "crânio" que imita a cabeça padrão (cubo de 0,7). */
+  const hairUp=h=>h==="none"?0:h==="super"?0.5:h==="afro"?0.26:((h==="curly"&&girl)||h==="curlylong")?0.2:0.08;
+  const skull=(x,y,z,s)=>{const k=new THREE.Group();k.position.set(x,y,z);k.scale.setScalar(s);head.add(k);return k;};
+  const drawFace=grp=>{if(face==="smug")faceSmug(grp);else if(face==="sigma")faceSigma(grp);else if(face==="happy")faceHappy(grp,lk);else faceNormal(grp,lk);};
+  const hairOk=!ACC_HAIR.includes(lk.a);ret.hair=[];
+  const hairOn=grp=>{const n0=grp.children.length;buildHair(grp,lk);ret.hair.push(...grp.children.slice(n0));};
+  if(kind==="horse"){buildHorseHead(head,lk,face);if(face!=="normal")drawFace(skull(0,0.13,0,0.9));
+    if(hairOk){hairOn(skull(0,0.1,-0.05,0.9));up=0.1+hairUp(lk.h)*0.9;}else up=0.1;}
+  else if(kind==="smiley"){part(1.1,1.1,1.1,"#facc15",0,0.2,0,head);const k=skull(0,0.2,0,1.1/0.7);
+    if(face==="normal")buildSmileyFace(head);else drawFace(k);
+    if(hairOk)hairOn(k);up=0.42+(hairOk?hairUp(lk.h)*1.1/0.7:0);}
   else{
     if(et){head.position.y=2.46;head.scale.set(1.28,1.22,1.25);}
     part(0.7,0.7,0.7,c[0],0,0,0,head);
@@ -1812,18 +1845,18 @@ function buildAvatar(lk){
       part(0.36,0.24,0.22,"#ffffff",0,-0.14,0.44,head);part(0.12,0.09,0.06,INK,0,-0.06,0.56,head,false);
       const tail=new THREE.Group();tail.position.set(0,1.05,-0.25);tail.rotation.x=-0.7;body.add(tail);
       part(0.36,0.36,0.8,c[0],0,0,-0.4,tail);part(0.38,0.38,0.3,"#ffffff",0,0,-0.92,tail);}
-    if(zom){part(0.72,0.12,0.72,"#3f3f2e",0,0.38,0,head);part(0.22,0.16,0.22,"#3f3f2e",-0.18,0.5,0.1,head);part(0.16,0.12,0.16,"#3f3f2e",0.2,0.48,-0.12,head);
-      [-1,1].forEach(s=>{part(0.18,0.16,0.03,"#1c1917",s*0.16,0.08,0.355,head,false);part(0.07,0.07,0.02,"#ef4444",s*0.16,0.07,0.372,head,false);});
-      part(0.34,0.06,0.03,"#1c1917",0,-0.2,0.355,head,false);[-0.12,0,0.12].forEach(x=>part(0.03,0.14,0.035,"#1c1917",x,-0.2,0.36,head,false));
+    if(zom){if(lk.h==="none"||!hairOk){part(0.72,0.12,0.72,"#3f3f2e",0,0.38,0,head);part(0.22,0.16,0.22,"#3f3f2e",-0.18,0.5,0.1,head);part(0.16,0.12,0.16,"#3f3f2e",0.2,0.48,-0.12,head);}
+      if(face==="normal"){[-1,1].forEach(s=>{part(0.18,0.16,0.03,"#1c1917",s*0.16,0.08,0.355,head,false);part(0.07,0.07,0.02,"#ef4444",s*0.16,0.07,0.372,head,false);});
+        part(0.34,0.06,0.03,"#1c1917",0,-0.2,0.355,head,false);[-0.12,0,0.12].forEach(x=>part(0.03,0.14,0.035,"#1c1917",x,-0.2,0.36,head,false));}
+      else drawFace(head);
       part(0.1,0.26,0.04,"#9a3412",-0.3,0.05,0.355,head,false);}
     if(et)[-1,1].forEach(s=>{part(0.04,0.32,0.04,"#4d7c0f",s*0.15,0.5,0,head);part(0.11,0.11,0.11,"#facc15",s*0.15,0.7,0,head);});
-    if(face==="smug")faceSmug(head);
-    else if(face==="sigma")faceSigma(head);
-    else if(zom){}
+    if(zom){}
+    else if(face!=="normal")drawFace(head);
     else if(fox){if(lk.a!=="glasses"){part(0.1,0.14,0.03,INK,-0.15,0.1,0.355,head,false);part(0.1,0.14,0.03,INK,0.15,0.1,0.355,head,false);}}
     else if(et){[-1,1].forEach(s=>{const e=part(0.28,0.17,0.03,"#0b0b0b",s*0.16,0.04,0.355,head,false);e.rotation.z=s*0.4;part(0.05,0.05,0.02,"#ffffff",s*0.12,0.08,0.372,head,false);});part(0.12,0.03,0.03,"#14532d",0,-0.2,0.355,head,false);}
     else faceNormal(head,lk);
-    if(!fox&&!et&&!zom&&!ACC_HAIR.includes(lk.a)){buildHair(head,lk);up=lk.h!=="none"?(lk.h==="curly"&&girl?0.2:0.08):0;}
+    if(hairOk){hairOn(head);up=hairUp(lk.h);}
   }
   const hd=kind==="smiley"?1.55:1;
   if(lk.a==="hat"){part(0.98*hd,0.06,0.98*hd,"#1f2937",0,0.38+up,0,head);part(0.64*hd,0.55,0.64*hd,"#1f2937",0,0.68+up,0,head);part(0.66*hd,0.1,0.66*hd,c[1],0,0.47+up,0,head);}
@@ -1847,10 +1880,6 @@ function buildAvatar(lk){
       const tip=part(0.12,0.24,0.12,bone,s*0.52*hd,0.65+up,0,head);tip.rotation.z=s*0.15;});}
   else if(lk.a==="halo"){const gold="#fde047",y0=0.72+up;
     for(let i=0;i<12;i++){const a=(i/12)*Math.PI*2;part(0.11,0.07,0.11,gold,Math.cos(a)*0.3*hd,y0,Math.sin(a)*0.3*hd,head,false);}}
-  else if(lk.a==="afro"){const f=lk.hc;
-    for(let i=0;i<22;i++){const a=(i/22)*Math.PI*2;part(0.34,0.34,0.34,f,Math.cos(a)*0.5*hd,0.12+(i%2)*0.08,Math.sin(a)*0.5*hd,head);}
-    for(let i=0;i<10;i++){const a=(i/10)*Math.PI*2+0.3;part(0.32,0.32,0.32,f,Math.cos(a)*0.32*hd,0.44,Math.sin(a)*0.32*hd,head);}
-    part(0.86*hd,0.36,0.86*hd,f,0,0.32,0,head);part(0.78*hd,0.1,0.08,f,0,0.2,0.36*hd,head,false);}
   else if(lk.a==="emo"){const f=lk.hc;
     part(0.8*hd,0.22,0.8*hd,f,0,0.34,0,head);
     const fringe=part(0.52*hd,0.4,0.12,f,-0.11*hd,0.15,0.36*hd,head,false);fringe.rotation.z=0.38;
@@ -1881,7 +1910,8 @@ function makeTextSprite(text,opt){
   sp.scale.set(opt.bubble?3.4:3.0,opt.bubble?0.85:0.75,1);sp.renderOrder=10;return sp;
 }
 function disposeSprite(sp){if(!sp)return;sp.material.map.dispose();sp.material.dispose();if(sp.parent)sp.parent.remove(sp);}
-function headTop(lk){return lk.g==="smiley"?3.75:(lk.g==="et"?3.55:3.3);}
+function headTop(lk){const b=lk.g==="smiley"?3.75:(lk.g==="et"?3.55:3.3);const k=lk.g==="smiley"?1.57:1;   /* cabelo alto (Super, black power) sobe o nome */
+  return b+(ACC_HAIR.includes(lk.a)?0:Math.max(0,(lk.h==="super"?0.5:lk.h==="afro"?0.26:0)*k-0.1));}
 const FX_MATS={gh:new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.28,blending:THREE.AdditiveBlending,depthWrite:false}),
   fz:new THREE.MeshLambertMaterial({color:0x67e8f9,transparent:true,opacity:0.5,depthWrite:false}),bt:new THREE.MeshBasicMaterial({color:0xfbbf24})};
 class Character{
@@ -2414,7 +2444,7 @@ function setKind(k){
   const prev=look.g;look.g=k;
   if(KIND_SKIN[k])look.c[0]=KIND_SKIN[k];
   else if(KIND_SKIN[prev]&&look.c[0]===KIND_SKIN[prev])look.c[0]=DEF.c[0];
-  if((k==="m"||k==="f")&&!HAIRS[k].includes(look.h))look.h=HAIRS[k][0];
+  if(!HAIR_LIST.includes(look.h))look.h=HAIR_LIST[0];   /* mesma lista para todos os tipos */
 }
 /* ---- editor do personagem no padrão do Apagão: abas + aleatório/cancelar/salvar (25/11/2026) ---- */
 const ED_TABS=["kind","hair","colors","acc","face"];
@@ -2435,11 +2465,7 @@ function buildEditor(){
     row(look.g==="fox"?"headFur":"head",PALETTE,look.c[0],c=>{look.c[0]=c;saveLook();buildEditor();});
   }
   if(edTab==="hair"){
-    if(human){lab("hair");edChips(chipsBox(),HAIRS[look.g],look.h,h=>t("h_"+h),h=>{look.h=h;saveLook();buildEditor();});}
-    else{
-      const i=document.createElement("div");i.className="info";i.textContent=t("noHair");O.appendChild(i);
-      edChips(chipsBox(),["m","f"],null,g=>t("g_"+g),g=>{setKind(g);saveLook();buildEditor();buildMenu();});
-    }
+    lab("hair");edChips(chipsBox(),HAIR_LIST,look.h,h=>t("h_"+h),h=>{look.h=h;if(ACC_HAIR.includes(look.a))look.a="none";saveLook();buildEditor();});   /* todos os tipos (29/11/2026) */
     row("hairColor",HAIRCOLS,look.hc,c=>{look.hc=c;saveLook();buildEditor();});
   }
   if(edTab==="colors"){row("torso",PALETTE,look.c[1],c=>{look.c[1]=c;saveLook();buildEditor();});row("legs",PALETTE,look.c[3],c=>{look.c[3]=c;saveLook();buildEditor();});}
@@ -2453,8 +2479,7 @@ function buildEditor(){
       A.appendChild(b);});
   }
   if(edTab==="face"){
-    if(look.g==="horse"||look.g==="smiley"||look.g==="zombie"){const i=document.createElement("div");i.className="info";i.textContent=t("noFace");O.appendChild(i);}
-    else{lab("face");edChips(chipsBox(),FACES,look.f,f=>t("f_"+f),f=>{look.f=f;saveLook();buildEditor();});}
+    lab("face");edChips(chipsBox(),FACES,look.f,f=>t("f_"+f),f=>{look.f=f;saveLook();buildEditor();});   /* todos os tipos têm rosto (29/11/2026) */
   }
   $("lockInfo").textContent=t("lockHint");
 }
@@ -2573,7 +2598,7 @@ function startAtk(){track("ez_play",{mode:"parkour",difficulty:SPEC.diff==null?1
   $("menu").classList.add("hidden");showCourseMap(()=>{if(startT)startT=performance.now();startPlaying();if(rsm)setTimeout(()=>toast(t("resumed").replace("{n}",rsm)),400);});
 }
 $("restartBtn").onclick=()=>{leaveTab();resetCoins();savedCp=0;store("ezobby_cp","0");me.cp=0;me.won=false;setFlag(0);spawnAt(0);startT=0;elapsed=0;$("menu").classList.add("hidden");if(SPEC_SYNC&&mpGuest())showCourseMap(startPlaying);else showDiffPicker(()=>showCourseMap(startPlaying),()=>$("menu").classList.remove("hidden"));};
-$("menuBtn").onclick=()=>{playing=false;for(const k in keys)keys[k]=false;$("menu").classList.remove("hidden");$("hud").classList.add("hidden");buildMenu();resizePreview();};
+$("menuBtn").onclick=()=>{VIC.stop();playing=false;for(const k in keys)keys[k]=false;$("menu").classList.remove("hidden");$("hud").classList.add("hidden");buildMenu();resizePreview();};
 $("chatBtn").onclick=()=>$("chatRow").classList.toggle("hidden");
 $("pauseBtn").onclick=()=>setPause(true);
 setTimeout(()=>{$("pCfgBtn").onclick=()=>{Snd.play("click");cfgOpen();};},0);
@@ -2583,9 +2608,32 @@ let winParty=null;
 function showWin(){track("ez_finish",{time_s:Math.round(me.winTime||0),difficulty:SPEC.diff==null?1:SPEC.diff});$("winTime").textContent=t("time")+": "+fmtTime(me.winTime);$("win").classList.remove("hidden");playing=false;Snd.play("win");store("ezobby_cp","1");savedCp=1;
   if(winParty)winParty.stop();                      // festa grande: ~22 s com a trilha de vitória (25/11/2026)
   winParty=celebrate(true);
+  VIC.start();                                     /* pose de vitória (29/11/2026) */
   grantWin();                                      // terminar o jogo = item novo no boneco
 }
-function stopWinParty(){if(winParty){winParty.stop();winParty=null;}}
+function stopWinParty(){if(winParty){winParty.stop();winParty=null;}VIC.stop();}
+/* ===== pose de vitória (cópia de engine/victory.js, 29/11/2026 — mudou num, mudar nos dois) =====
+   pose de força, cara de bravo, luz amarela em volta, cabelo piscando e câmera de frente girando devagar. */
+const VIC={on:false,t:0,ang:0,ci:0,ct:0,look0:null,g:null,luz:null,chama:null,fx:[],
+  CORES:["#fde047","#facc15","#ffffff","#f97316","#22d3ee","#a855f7","#fde047","#ef4444"],
+  start(){if(this.on)return;this.on=true;this.t=0;this.ang=me.rot||0;this.look0=meChar.look;
+    meChar.setLook(Object.assign({},this.look0,{f:"sigma"}));
+    const g=new THREE.Group();this.luz=new THREE.PointLight(0xffd23f,0,9,1.6);this.luz.position.y=1.6;g.add(this.luz);
+    this.chama=new THREE.Mesh(new THREE.SphereGeometry(1,18,14),new THREE.MeshBasicMaterial({color:0xffe066,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+    this.chama.position.y=1.7;this.chama.scale.set(1.25,2.1,1.25);g.add(this.chama);
+    const fm=new THREE.MeshBasicMaterial({color:0xfff3a0,transparent:true,opacity:0.9,depthWrite:false,blending:THREE.AdditiveBlending});
+    this.fx=[];for(let i=0;i<16;i++){const m=new THREE.Mesh(UNIT,fm);m.scale.set(0.08,0.3,0.08);g.add(m);this.fx.push({m,a:Math.random()*6.3,r:0.6+Math.random()*0.6,y:Math.random()*3.4,v:2+Math.random()*2});}
+    meChar.root.add(g);this.g=g;},
+  stop(){if(!this.on)return;this.on=false;meChar.root.remove(this.g);this.g=null;if(this.look0)meChar.setLook(this.look0);
+    const a=meChar.av;a.legL.rotation.z=a.legR.rotation.z=0;},
+  pose(dt){const a=meChar.av;this.t+=dt;const tr=Math.sin(this.t*40)*0.03;
+    a.armL.rotation.x=a.armR.rotation.x=-0.35+tr;a.armL.rotation.z=-0.75-tr;a.armR.rotation.z=0.75+tr;
+    a.legL.rotation.x=a.legR.rotation.x=0;a.legL.rotation.z=-0.16;a.legR.rotation.z=0.16;
+    const k=Math.min(1,this.t/0.8);this.luz.intensity=(6+Math.sin(this.t*9)*1.5)*k;this.chama.material.opacity=(0.22+Math.sin(this.t*11)*0.06)*k;
+    const p=1+Math.sin(this.t*7)*0.06;this.chama.scale.set(1.25*p,2.1*(1+Math.sin(this.t*5)*0.05),1.25*p);
+    for(const f of this.fx){f.y+=f.v*dt;if(f.y>3.6)f.y=0;f.a+=dt*1.5;f.m.position.set(Math.cos(f.a)*f.r,f.y,Math.sin(f.a)*f.r);}
+    this.ct-=dt;if(this.ct<=0){this.ct=0.12;this.ci=(this.ci+1)%this.CORES.length;for(const m of a.hair||[])m.material=getMat(this.CORES[this.ci]);}},
+  cam(dt){this.ang+=0.28*dt;camera.position.set(me.x+Math.sin(this.ang)*6,me.y+2.1,me.z+Math.cos(this.ang)*6);camera.lookAt(me.x,me.y+1.7,me.z);}};
 $("againBtn").onclick=()=>{stopWinParty();$("win").classList.add("hidden");resetCoins();me.won=false;me.cp=1;setFlag(1);spawnAt(1);startT=performance.now();elapsed=0;playing=true;sendState(true);};
 $("stayBtn").onclick=()=>{stopWinParty();$("win").classList.add("hidden");playing=true;};
 
@@ -3445,7 +3493,7 @@ function frame(now){
   }
   const hs=riding?0:Math.hypot(me.vx,me.vz);
   if(hs>0.5)me.rot=lerpAngle(me.rot,Math.atan2(me.vx+me.kx,me.vz+me.kz),1-Math.exp(-14*dt));
-  meChar.root.position.set(me.x,me.y,me.z);meChar.av.g.rotation.y=me.rot;meChar.animate(dt,hs,me.grounded,riding);
+  meChar.root.position.set(me.x,me.y,me.z);meChar.av.g.rotation.y=me.rot;meChar.animate(dt,hs,me.grounded,riding);if(VIC.on)VIC.pose(dt);
   me.pushCd-=dt;
   for(const [id,r] of remotes){
     const k=1-Math.exp(-12*dt);const ox=r.x,oz=r.z;
@@ -3480,6 +3528,7 @@ function frame(now){
   if(camera.view&&camera.view.enabled)camera.clearViewOffset();
   camera.position.set(camTarget.x+Math.sin(cyw)*Math.cos(cpt)*cd,camTarget.y+Math.sin(cpt)*cd,camTarget.z+Math.cos(cyw)*Math.cos(cpt)*cd);
   camera.lookAt(camTarget);
+  if(VIC.on&&!inMenu)VIC.cam(dt);
   const flyP=fly.on?flyStep(dt):null;
   updateBoulder(dt);updateTeacher(dt);
   themeIdx=mode==="tab"?0:currentTheme(flyP?flyP.z:me.z);const th=stageTh[themeIdx]||THEMES.playground;const tk=1-Math.exp(-2*dt);

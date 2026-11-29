@@ -108,7 +108,9 @@ export function createWorld(opt = {}) {
     requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now;
-    if (!paused) for (const fn of updates) fn(dt, now / 1000);
+    // cópia da lista: um callback que se remove no meio do quadro não pula o seguinte; e um erro
+    // num callback não derruba os outros (antes o boneco parava e o resto da tela seguia vivo)
+    if (!paused) for (const fn of updates.slice()) { try { fn(dt, now / 1000); } catch (e) { if (!fn._errLogged) { fn._errLogged = 1; console.error("[gilele] erro no loop", e); } } }
     if (skyUpdate) skyUpdate(dt);
     for (const fn of before) fn(dt);
     renderer.render(scene, camera);
@@ -134,7 +136,10 @@ export function createWorld(opt = {}) {
     get quality() { return quality; },
     setQuality,
     setPaused(b) { paused = !!b; if (paused) Audio.suspend(); else Audio.resume(); },
-    onUpdate(fn) { updates.push(fn); return () => updates.splice(updates.indexOf(fn), 1); },
+    // Remover é idempotente: chamar duas vezes NÃO pode apagar outro callback. Antes o
+    // splice(indexOf = -1, 1) da 2ª chamada removia o ÚLTIMO da lista — era o loop do jogo,
+    // e o boneco ficava travado depois de abrir o editor na tela inicial (29/11/2026).
+    onUpdate(fn) { updates.push(fn); return () => { const i = updates.indexOf(fn); if (i >= 0) updates.splice(i, 1); }; },
     onResize(fn) { resizeFns.push(fn); },
     /** Runs every frame (even paused) right before / after the main render — e.g. mirrors, overlays. */
     onBeforeRender(fn) { before.push(fn); },
