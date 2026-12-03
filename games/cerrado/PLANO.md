@@ -1,7 +1,7 @@
 # 🌿 Expedição pelo Cerrado — plano do jogo 1 da Série Escolar
 
 > **Status (26/11/2026):** v1 jogável, **em testes** até o dono liberar.
-> Série/matéria: **3º ano EF** · Ciências + localização espacial (Geometria) · 8–9 anos · 15–30 min.
+> Série/matéria: **2ª série infantil** (nome mudado de "3º ano" em 02/12/2026, só o nome) · Ciências + localização espacial (Geometria) · 8–9 anos · 15–30 min.
 > Arquitetura: segue o documento **"Série Escolar — arquitetura comum aos 4 jogos"** (26/11/2026).
 > Este jogo é o mais caro da série: ele **constrói o motor de trilha** que os outros 3 reusam.
 
@@ -52,7 +52,15 @@ Trilha (a ordem está no JSON, não no código):
 7. `desafio` **quiz** — comestível ou perigoso (2–3 alternativas).
 8. `trecho` **beira do córrego** — ensina `cadeia` (quem come quem).
 9. `desafio` **ordenar** (final) — montar a cadeia alimentar e devolver o equilíbrio.
-10. `conclusao` — comemoração, moedas, álbum, nota e código.
+10. `trecho` **viveiro** — ensina `planta` (raiz, caule, folha, flor e fruto). *(02/12/2026)*
+11. `desafio` **encaixar** — montar a planta.
+12. `trecho` **toca** — ensina `bicho` (pelo/pena/escama/casco; anda/voa/nada/rasteja). Lobo-guará e tamanduá andando.
+13. `desafio` **quiz** — quem é quem na toca.
+14. `trecho` **trilha limpa** — ensina `cuidar` (lixo, fogo, água limpa).
+15. `desafio` **coleta** (final, peso 2) — recolher só o lixo.
+16. `conclusao` — comemoração, moedas, álbum, nota e código.
+
+> 02/12/2026: a trilha antiga (4 paradas) durava menos de 10 min; o dono pediu o dobro. Entraram as paradas 10–15 e os desafios antigos ficaram maiores.
 
 Fauna e flora reais: lobo-guará, tamanduá-bandeira, tatu-bola, saruê, ipê-amarelo, pequi, baru, termiteiro, buriti das veredas, capivara, gavião.
 

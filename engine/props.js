@@ -65,7 +65,8 @@ export function addSign(world, text, x, y, z, ry = 0, { width = 4, lines = null,
 /**
  * Collectible coins. Returns { list, update(dt, px, py, pz) → number collected this frame, reset() }.
  */
-export function createCoins(world) {
+/** createCoins(world, { radius }) — radius = alcance da coleta no chão (padrão 0,9 m, o de sempre). */
+export function createCoins(world, { radius = 0.9 } = {}) {
   const geo = new THREE.CylinderGeometry(0.5, 0.5, 0.14, 20);
   const mat = new THREE.MeshLambertMaterial({ color: 0xfacc15, emissive: 0xb45309, emissiveIntensity: 0.35 });
   if (THREE.GFX.pbr) Object.assign(mat, { metalness: 0.25, roughness: 0.3, envMapIntensity: 1.5, emissiveIntensity: 0.5 }); // shiny gold
@@ -78,7 +79,7 @@ export function createCoins(world) {
       for (const c of list) {
         if (c.got) continue;
         c.m.rotation.z += dt * 3; c.m.position.y = c.y + Math.sin(performance.now() / 400 + c.x) * 0.15;
-        if (Math.abs(px - c.x) < 0.9 && Math.abs(pz - c.z) < 0.9 && py < c.y + 0.6 && py + 2.7 > c.y - 0.4) { c.got = true; c.m.visible = false; n++; }
+        if (Math.abs(px - c.x) < radius && Math.abs(pz - c.z) < radius && py < c.y + 0.6 && py + 2.7 > c.y - 0.4) { c.got = true; c.m.visible = false; n++; }
       }
       return n;
     },

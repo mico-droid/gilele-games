@@ -31,7 +31,7 @@ addStrings({
     qTeachAgain: "Vamos ver de novo", qTry: "Tentar de novo", qRight: "Isso!", qOrder: "Ponha na ordem",
     qFit: "Encaixe cada peça", qCombine: "Junte as peças", qHere: "aqui", qPickFirst: "Toque numa peça primeiro.",
     qGate: "Portão", qGoGate: "🚪 Vá até o portão", qGateOpen: "O portão abriu! 🎉", qGateShut: "O portão só abre com a resposta certa.",
-    qRead: "📖 Leia as placas e examine as coisas ({a}/{b})", qReadShort: "{a}/{b} placas", qStepOf: "{a} de {b}", qLocked: "🔒 {a} — é mais pra frente!", qFinishFirst: "Termine primeiro: {a}", qPlan: "A trilha tem estas paradas:", qTalk: "💬 Conversar com {a}", qKey: "({a})", qLook: "🔍 Examinar",
+    qRead: "📖 Leia as placas e examine as coisas ({a}/{b})", qReadShort: "{a}/{b} placas", qStepOf: "{a} de {b}", qLocked: "🔒 {a} — é mais pra frente!", qFinishFirst: "Termine primeiro: {a}", qPlan: "A trilha tem estas paradas:", qTalk: "💬 Conversar com {a}", qKey: "({a})", qLook: "🔍 Examinar", qOpenGate: "🚪 Abrir o portão: {a}", qPick: "✋ Pegar {a}", qMark: "📍 Marcar o poste {a}",
     qWhyLearn: "Para aprender a {a}.", qWhyGate: "O portão só abre com a resposta certa — e aí o caminho continua!", qGateOf: "🚪 Portão: {a}", qReadDo: "Ache as placas com ❗ e leia todas", qGoGateDo: "Siga a seta até o portão", qPhStep: "Trecho {a} de {b}", qPhGate: "Portão {a} de {b}",
     qNote: "Nota", qCode: "Código", qNoSecret: "Sem o código da sala não dá para gerar o código da nota.",
     qLearned: "Você aprendeu", qReview: "Para rever em casa", qReviewGen: "vale olhar a placa deste trecho de novo.",
@@ -53,7 +53,7 @@ addStrings({
     qTeachAgain: "Let's look again", qTry: "Try again", qRight: "Yes!", qOrder: "Put them in order",
     qFit: "Fit each piece", qCombine: "Combine the pieces", qHere: "here", qPickFirst: "Tap a piece first.",
     qGate: "Gate", qGoGate: "🚪 Go to the gate", qGateOpen: "The gate opened! 🎉", qGateShut: "The gate only opens with the right answer.",
-    qRead: "📖 Read the signs and examine things ({a}/{b})", qReadShort: "{a}/{b} signs", qStepOf: "{a} of {b}", qLocked: "🔒 {a} — that's further ahead!", qFinishFirst: "Finish this first: {a}", qPlan: "The trail has these stops:", qTalk: "💬 Talk to {a}", qKey: "({a})", qLook: "🔍 Examine",
+    qRead: "📖 Read the signs and examine things ({a}/{b})", qReadShort: "{a}/{b} signs", qStepOf: "{a} of {b}", qLocked: "🔒 {a} — that's further ahead!", qFinishFirst: "Finish this first: {a}", qPlan: "The trail has these stops:", qTalk: "💬 Talk to {a}", qKey: "({a})", qLook: "🔍 Examine", qOpenGate: "🚪 Open the gate: {a}", qPick: "✋ Pick up {a}", qMark: "📍 Mark the {a} post",
     qWhyLearn: "To learn to {a}.", qWhyGate: "The gate only opens with the right answer — then the trail goes on!", qGateOf: "🚪 Gate: {a}", qReadDo: "Find the signs with ❗ and read them all", qGoGateDo: "Follow the arrow to the gate", qPhStep: "Part {a} of {b}", qPhGate: "Gate {a} of {b}",
     qNote: "Grade", qCode: "Code", qNoSecret: "Without the class code we can't build your grade code.",
     qLearned: "You learned", qReview: "To review at home", qReviewGen: "worth reading this part's sign again.",
@@ -75,7 +75,7 @@ addStrings({
     qTeachAgain: "Veamos otra vez", qTry: "Intentar de nuevo", qRight: "¡Eso es!", qOrder: "Ponlos en orden",
     qFit: "Encaja cada pieza", qCombine: "Junta las piezas", qHere: "aquí", qPickFirst: "Toca una pieza primero.",
     qGate: "Portón", qGoGate: "🚪 Ve hasta el portón", qGateOpen: "¡El portón se abrió! 🎉", qGateShut: "El portón solo se abre con la respuesta correcta.",
-    qRead: "📖 Lee los carteles y examina las cosas ({a}/{b})", qReadShort: "{a}/{b} carteles", qStepOf: "{a} de {b}", qLocked: "🔒 {a} — ¡eso es más adelante!", qFinishFirst: "Termina primero: {a}", qPlan: "El sendero tiene estas paradas:", qTalk: "💬 Hablar con {a}", qKey: "({a})", qLook: "🔍 Examinar",
+    qRead: "📖 Lee los carteles y examina las cosas ({a}/{b})", qReadShort: "{a}/{b} carteles", qStepOf: "{a} de {b}", qLocked: "🔒 {a} — ¡eso es más adelante!", qFinishFirst: "Termina primero: {a}", qPlan: "El sendero tiene estas paradas:", qTalk: "💬 Hablar con {a}", qKey: "({a})", qLook: "🔍 Examinar", qOpenGate: "🚪 Abrir el portón: {a}", qPick: "✋ Recoger {a}", qMark: "📍 Marcar el poste {a}",
     qWhyLearn: "Para aprender a {a}.", qWhyGate: "El portón solo se abre con la respuesta correcta — ¡y el camino sigue!", qGateOf: "🚪 Portón: {a}", qReadDo: "Busca los carteles con ❗ y léelos todos", qGoGateDo: "Sigue la flecha hasta el portón", qPhStep: "Parte {a} de {b}", qPhGate: "Portón {a} de {b}",
     qNote: "Nota", qCode: "Código", qNoSecret: "Sin el código de la clase no se puede generar el código de la nota.",
     qLearned: "Aprendiste", qReview: "Para repasar en casa", qReviewGen: "vale mirar el cartel de esta parte otra vez.",
@@ -225,9 +225,11 @@ export async function runQuest(cfg = {}) {
     onLook: (dx, dy, touch) => cam.look(dx, dy, touch),
     onZoom: (d) => cam.zoom(d),
   });
-  input.addButton({ label: "⤒", action: "jump", big: true });
-  const actBtn = input.addButton({ label: "✋", action: "act", hold: false });
-  input.addButton({ label: "💬", action: "chat", hold: false });
+  // ✋ é o botão de AÇÃO (como no Apagão): chegar perto só MOSTRA a opção; a ação só
+  // acontece quando aperta ✋ / J (pedido do dono, 02/12/2026). O 💬 de baixo saiu: o chat
+  // fica só no topo e só aparece com amigos na sala (era um botão de chat a mais).
+  const actBtn = input.addButton({ label: "✋", action: "act", big: true, hold: false });
+  input.addButton({ label: "⤒", action: "jump" });
   input.setVisible(false);
 
   // terrain pode devolver { caminho: [[x,z],…] } — a pista do cenário, usada pelo corredor
@@ -237,7 +239,7 @@ export async function runQuest(cfg = {}) {
   const room = createRoom({ gameId, max: 4 });
   const me = createPlayer({ world, phys, input, cam, look: loadLook(), spawn, room, onDie: () => me.respawn(spawn) });
   const remotes = createRemotePlayers(world.scene, room);
-  const coins = createCoins(world);
+  const coins = createCoins(world, { radius: 1.4 });
   const descobertas = createPickups(world);
   // guia da missão: caixinha sobre a cabeça + seta + facho de luz no lugar
   const guia = createGuide(world, { cam, jogador: () => me });
@@ -316,7 +318,7 @@ export async function runQuest(cfg = {}) {
         const onde = d.onde || centro;
         descobertas.add({ id: d.album, emoji: (carta && carta.emoji) || "🃏", label: carta ? L(carta.nome) : "", x: onde[0], z: onde[1] });
       });
-      (no.moedas || []).forEach(([x, z]) => coins.add(x, 1.2, z));
+      (no.moedas || []).forEach(([x, z]) => coins.add(x, sc.heightAt(x, z) + 1.1, z));   // segue o relevo: em y fixo a moeda ficava fora do alcance (02/12/2026)
       (no.props || []).forEach((p) => { if (props[p.tipo]) props[p.tipo](world, phys, p.onde[0], p.onde[1], p.opcoes || {}); });
     }
     if (no.tipo === "desafio") {
@@ -375,18 +377,22 @@ export async function runQuest(cfg = {}) {
 
   // ---------------------------------------------------------------- HUD
   const pillObj = h("div.ez-pill");
-  const pillCoin = h("div.ez-pill");
+  const pillCoin = h("div.ez-pill", { style: { fontSize: "17px", transition: "transform .15s" } });
+  const chatTop = h("button.ez-rbtn", { title: "💬", style: { display: "none" }, onclick: () => openQuickChat(falar) }, "💬");
   const tarefa = h("div.ez-pill", { style: { position: "fixed", left: "50%", bottom: "20%", transform: "translateX(-50%)", display: "none", maxWidth: "88vw", textAlign: "center", whiteSpace: "normal", pointerEvents: "none" } });
   const dicaPerto = h("div.ez-pill", { style: { position: "fixed", left: "50%", bottom: "28%", transform: "translateX(-50%)", display: "none", pointerEvents: "none" } });
   const hud = h("div.ez-hud.ez-hidden",
     h("div.ez-top",
       pillObj, pillCoin, roomPill(room), h("div.ez-spacer"),
       h("button.ez-rbtn", { title: t("qAlbum"), onclick: () => { pausar(false); album.abrir({ onClose: retomar }); } }, "🃏"),
-      h("button.ez-rbtn", { title: "💬", onclick: () => openQuickChat(falar) }, "💬"),
+      chatTop,
       h("button.ez-rbtn", { title: t("paused"), onclick: () => pausar() }, "✕")));
   hud.append(tarefa, dicaPerto);
   document.body.appendChild(hud);
-  const updCoin = () => (pillCoin.textContent = "🪙 " + moedasPartida);
+  const updCoin = (pulo) => {
+    pillCoin.textContent = "🪙 " + moedasPartida;
+    if (pulo) { pillCoin.style.transform = "scale(1.35)"; setTimeout(() => (pillCoin.style.transform = ""), 160); }
+  };
   updCoin();
   const setObj = (txt) => (pillObj.textContent = txt);
 
@@ -406,8 +412,17 @@ export async function runQuest(cfg = {}) {
       else b.say(L((c.falas || {}).oi) || "👋", 4);
       return;
     }
-    if (perto.tipo === "ensino") verEnsino(perto.alvo);
+    if (perto.tipo === "ensino") { verEnsino(perto.alvo); return; }
+    if (perto.tipo === "extra") perto.alvo.fazer();
   });
+
+  /**
+   * Ações que os desafios e o portão oferecem: cada uma é uma função que devolve
+   * { d2, texto, fazer } quando o jogador está perto, ou null. Elas entram na mesma
+   * disputa do "mais perto" que os bots e as placas, e só rodam com ✋ / J.
+   */
+  const acoesExtras = [];
+  function addAcao(fn) { acoesExtras.push(fn); return () => { const i = acoesExtras.indexOf(fn); if (i >= 0) acoesExtras.splice(i, 1); }; }
   input.onAction("chat", () => { if (playing) openQuickChat(falar); });
   input.onAction("pause", () => { if (playing) pausar(); });
   function falar(i) { me.ch.say(chatText(i)); Audio.play("pop"); room.send("chat", { m: i }); }
@@ -478,7 +493,7 @@ export async function runQuest(cfg = {}) {
 
   const ctxDesafio = {
     world, phys, me, props, L, zone: { x: 0, z: 0 }, guia,
-    onFrame, mostrarTarefa, atualizarTarefa, esconderTarefa,
+    onFrame, mostrarTarefa, atualizarTarefa, esconderTarefa, addAcao,
     onCorrect: () => {},
   };
 
@@ -520,7 +535,14 @@ export async function runQuest(cfg = {}) {
     mostrarTarefa(t("qGoGate"), null);
     missaoPainel(no, { oque: t("qGoGateDo") + ": " + (L(no.enunciado) || t("qChallenge")) });
     guia.missao({ x: pos[0], z: pos[1], r: 5, texto: t("qGate") + " · " + (L(no.enunciado) || "") });
-    await esperar(() => (me.x - pos[0]) ** 2 + (me.z - pos[1]) ** 2 < 30);
+    // chegar no portão só MOSTRA "Abrir o portão"; o desafio começa no ✋ / J (02/12/2026)
+    let abrir = false;
+    const offPortao = addAcao(() => {
+      const d2 = (me.x - pos[0]) ** 2 + (me.z - pos[1]) ** 2;
+      return d2 < 42 ? { d2: d2 * 0.3, texto: t("qOpenGate", { a: L(no.enunciado) || t("qChallenge") }), fazer: () => { abrir = true; } } : null;
+    });
+    await esperar(() => abrir);
+    offPortao();
     esconderTarefa();
     guia.missao({ x: pos[0], z: pos[1], r: 5, texto: L(no.enunciado) || t("qChallenge") });
     missaoPainel(no);
@@ -536,7 +558,7 @@ export async function runQuest(cfg = {}) {
     guia.missao(null);
     toast(t("qGateOpen"), 2400, true);
     const rec = no.recompensa || {};
-    if (rec.moedas) { moedasPartida += rec.moedas; updCoin(); rewardPop({ emoji: "🪙", text: "+" + rec.moedas }); }
+    if (rec.moedas) { moedasPartida += rec.moedas; updCoin(true); rewardPop({ emoji: "🪙", text: "+" + rec.moedas }); }
     if (rec.album) {
       const c = album.ganhar(rec.album);
       if (c) toast(t("qNewCard", { a: L(c.nome) }), 3200, true);
@@ -776,7 +798,7 @@ export async function runQuest(cfg = {}) {
     for (const g of portoes.values()) g.update(dt);
     // moedas e cartas do caminho
     const n = coins.update(dt, me.x, me.y, me.z);
-    if (n) { moedasPartida += n; Audio.play("coin"); updCoin(); }   // a carteira soma na tela final (perfil)
+    if (n) { moedasPartida += n; Audio.play("coin"); updCoin(true); rewardPop({ emoji: "🪙", text: "+" + n, sound: null }); }   // a carteira soma na tela final (perfil)
     descobertas.update(dt, me.x, me.y, me.z).forEach((it) => {
       const c = album.ganhar(it.id);
       if (c) { toast(t("qNewCard", { a: L(c.nome) }), 3000, true); rewardPop({ emoji: c.emoji || "🃏" }); }
@@ -803,19 +825,26 @@ export async function runQuest(cfg = {}) {
           }
           continue;
         }
-        // chegou perto de algo ainda não lido → o cartão abre sozinho (nada de ficar preso)
-        if (!p.visto && d2 < 12 && !lendo) { verEnsino(p); break; }   // ~3,5 m: o objeto tem colisão e empurra o boneco
+        // chegar perto NÃO abre mais o cartão sozinho: só mostra "🔍 Examinar" e espera
+        // o ✋ / J, como no Apagão (pedido do dono, 02/12/2026)
+        if (d2 > 16) continue;
         // o que falta ler ganha prioridade sobre o bot que estiver do lado
         const peso = p.visto ? d2 : d2 * 0.35;
         if (peso < melhor) { melhor = peso; perto = { tipo: "ensino", alvo: p }; }
       }
+      for (const fn of acoesExtras) {
+        const a = fn();
+        if (a && a.d2 < melhor) { melhor = a.d2; perto = { tipo: "extra", alvo: a }; }
+      }
       // a marca "❗" balança um pouquinho: chama o olho de longe
       for (const p of pontosEnsino) if (p.marca) p.marca.position.y += Math.sin(tm * 2.4 + p.x) * 0.004;
       // no PC mostra a tecla da ação junto do texto: "💬 Conversar com Dona Marta (J)" (29/11/2026)
-      const txt = !perto ? "" : (perto.tipo === "bot" ? t("qTalk", { a: perto.alvo.name || "" }).trim() : t("qLook")) + " " + t("qKey", { a: "J" });
-      if (dicaPerto.textContent !== txt) { dicaPerto.textContent = txt; dicaPerto.style.display = txt && !isTouch ? "" : "none"; }
-      actBtn.style.opacity = perto ? 1 : 0.5;
-      actBtn.textContent = perto && perto.tipo === "bot" ? "💬" : "🔍";
+      // no celular também aparece (antes só no PC): a criança vê a opção e decide apertar ✋
+      const rot = !perto ? "" : perto.tipo === "bot" ? t("qTalk", { a: perto.alvo.name || "" }).trim()
+        : perto.tipo === "extra" ? perto.alvo.texto : t("qLook");
+      const txt = !rot ? "" : isTouch ? rot + "  ✋" : rot + " " + t("qKey", { a: "J" });
+      if (dicaPerto.textContent !== txt) { dicaPerto.textContent = txt; dicaPerto.style.display = txt ? "" : "none"; }
+      actBtn.style.opacity = perto ? 1 : 0.45;
       // bot "ajuda" aparece depois de um tempo sem progresso; "atrapalha" faz graça
       for (const b of bots) {
         const c = b.cfg || {};
@@ -826,6 +855,8 @@ export async function runQuest(cfg = {}) {
       }
     }
     if (avisoT > 0) avisoT -= dt;
+    const chatVis = room.connected ? "" : "none";
+    if (chatTop.style.display !== chatVis) chatTop.style.display = chatVis;
     for (const fn of frameFns.slice()) fn(dt, tm);
     guia.ligar(playing); guia.update();
     // a subetapa ("2 de 5") que o guia mostra vai também para o painel

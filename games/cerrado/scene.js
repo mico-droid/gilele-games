@@ -90,20 +90,33 @@ export const ANIMAIS = {
     patas(g, "#6f665a", 0.3, 0.5, 0.3, 0.15);
     return g;
   },
-  /** Lobo-guará: pernas altas e pretas, pelo ruivo, orelhas grandes. */
+  /** Lobo-guará: pernas MUITO altas e pretas ("de meia"), pelo ruivo, crina preta,
+   *  orelhonas em pé, focinho preto e rabo peludo de ponta branca (refeito em 02/12/2026). */
   loboGuara() {
     const g = new THREE.Group();
-    const ruivo = "#c2410c", preto = "#1f2937";
-    cx(g, GEO.sphere, ruivo, [0.42, 0.44, 0.92], 0, 1.16, 0);
-    cx(g, GEO.box, "#111827", [0.84, 0.3, 0.5], 0, 1.4, -0.1);              // crina escura
-    cx(g, GEO.sphere, ruivo, [0.28, 0.3, 0.34], 0, 1.3, 0.9);
-    cx(g, GEO.box, "#1f2937", [0.18, 0.16, 0.34], 0, 1.2, 1.14, -0.1);
-    for (const sx of [-1, 1]) cx(g, GEO.box, ruivo, [0.1, 0.34, 0.06], sx * 0.17, 1.6, 0.86, 0, 0, sx * 0.12);
-    for (const sx of [-1, 1]) cx(g, GEO.sphere, "#111827", [0.05, 0.05, 0.03], sx * 0.13, 1.36, 1.08);
-    cx(g, GEO.cyl, "#e5e7eb", [0.12, 0.6, 0.12], 0, 1.1, -1.05, Math.PI / 2.6);
+    const ruivo = "#d2571a", escuro = "#b8480f", preto = "#141414", branco = "#f8f5ee";
+    cx(g, GEO.sphere, ruivo, [0.4, 0.38, 0.86], 0, 1.32, 0);                  // corpo esguio
+    cx(g, GEO.sphere, "#f2d3b3", [0.3, 0.16, 0.6], 0, 1.08, 0.02);            // barriga clara
+    cx(g, GEO.box, preto, [0.2, 0.22, 0.8], 0, 1.66, 0.18);                    // crina preta no lombo
+    const pesc = cx(g, GEO.cyl, ruivo, [0.2, 0.62, 0.2], 0, 1.72, 0.74, 0.55); // pescoço comprido
+    pesc.castShadow = true;
+    cx(g, GEO.box, preto, [0.12, 0.5, 0.18], 0, 1.86, 0.62, 0.55);             // crina do pescoço
+    cx(g, GEO.sphere, branco, [0.15, 0.14, 0.12], 0, 1.66, 0.96);              // garganta branca
+    cx(g, GEO.sphere, ruivo, [0.24, 0.24, 0.3], 0, 2.04, 1.0);                 // cabeça
+    cx(g, GEO.box, escuro, [0.16, 0.14, 0.32], 0, 1.98, 1.3, -0.08);           // focinho fino
+    cx(g, GEO.box, preto, [0.17, 0.12, 0.14], 0, 1.98, 1.46, -0.08);           // ponta preta
+    cx(g, GEO.sphere, "#000", [0.05, 0.04, 0.04], 0, 2.01, 1.54);              // narizinho
+    for (const sx of [-1, 1]) {
+      cx(g, GEO.box, ruivo, [0.1, 0.42, 0.06], sx * 0.13, 2.36, 0.94, 0, 0, sx * 0.22);   // orelhonas
+      cx(g, GEO.box, "#fbe6d3", [0.06, 0.32, 0.02], sx * 0.13, 2.34, 0.98, 0, 0, sx * 0.22);
+      cx(g, GEO.sphere, "#1b1208", [0.045, 0.045, 0.03], sx * 0.12, 2.1, 1.22);   // olhos
+    }
+    cx(g, GEO.sphere, ruivo, [0.16, 0.16, 0.5], 0, 1.18, -0.98, 0.5);           // rabo peludo
+    cx(g, GEO.sphere, branco, [0.13, 0.13, 0.2], 0, 0.96, -1.26, 0.5);         // ponta branca
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-      cx(g, GEO.box, ruivo, [0.16, 0.5, 0.16], sx * 0.28, 0.95, sz * 0.5);
-      cx(g, GEO.box, preto, [0.17, 0.52, 0.17], sx * 0.28, 0.42, sz * 0.5);   // "meias" pretas
+      cx(g, GEO.box, ruivo, [0.13, 0.32, 0.13], sx * 0.2, 1.08, sz * 0.46);     // coxa ruiva
+      cx(g, GEO.box, preto, [0.1, 0.92, 0.1], sx * 0.2, 0.46, sz * 0.48);       // canela preta e fina
+      cx(g, GEO.box, preto, [0.13, 0.06, 0.18], sx * 0.2, 0.03, sz * 0.48 + 0.04);
     }
     return g;
   },
@@ -261,12 +274,16 @@ export const PROPS = {
 // ---------------------------------------------------------------- terreno do bioma
 /**
  * buildTerrain(world, phys, sc) — relevo, campo sujo, vereda com córrego, cerradão e morros.
- * A trilha vai de z = +10 (entrada do parque) até z = −116 (córrego).
+ * A trilha vai de z = +10 (entrada do parque) até z = −116 (córrego) e, desde 02/12/2026
+ * (jogo dobrado), segue pelo viveiro, a toca dos bichos e a trilha limpa até z ≈ −205.
  */
 export function buildTerrain(world, phys, sc) {
   // chão de capim seco sobre terra vermelha, com manchas
-  sc.ground({ size: 400, color: CORES.capim, amp: 0.45 });
-  sc.hills({ radius: 150, count: 15, color: 0x8a8a4e, height: 14 });
+  sc.ground({ size: 560, color: CORES.capim, amp: 0.45 });
+  // morros em volta do MEIO da trilha (z ≈ −95), não da entrada: com a trilha dobrada,
+  // o anel centrado na origem caía em cima do caminho novo
+  const morros = sc.hills({ radius: 175, count: 18, color: 0x8a8a4e, height: 14 });
+  if (morros) morros.position.z = -95;
   // manchas de terra exposta: o vermelho do Cerrado aparecendo entre o capim
   for (let i = 0; i < 34; i++) {
     const a = i * 2.39, r = 14 + ((i * 13) % 58);
@@ -281,7 +298,7 @@ export function buildTerrain(world, phys, sc) {
   // CAMINHO DA TRILHA: é a pista que a criança segue, então tem de saltar aos olhos.
   // São três camadas — uma borda clara larga, a pista de terra batida por cima, e
   // pedrinhas nas laterais de 8 em 8 metros, como numa trilha de parque de verdade.
-  const CURVA = [[0, 22], [0, 14], [1, 0], [-1, -14], [0, -30], [2, -44], [-1, -58], [0, -74], [1, -90], [0, -104], [1, -116], [0, -126]];
+  const CURVA = [[0, 22], [0, 14], [1, 0], [-1, -14], [0, -30], [2, -44], [-1, -58], [0, -74], [1, -90], [0, -104], [1, -116], [0, -126], [1, -140], [-1, -156], [0, -170], [1, -186], [0, -200], [0, -212]];
   // As duas camadas SEGUEM O RELEVO (o `y` é a altura acima do chão). Plana, a pista sumia
   // embaixo do capim entre z ≈ −4 e z ≈ −72, onde o terreno sobe até 0,36 — era esse o
   // "caminho que não vai até o fim" (achado jogando, 29/11/2026).
@@ -338,13 +355,51 @@ export function buildTerrain(world, phys, sc) {
   for (let i = 0; i < 6; i++) PROPS.buriti(world, phys, 16 + Math.cos(i) * 5, -98 - i * 3, { h: 5.5 });
   for (let i = 0; i < 10; i++) PROPS.capim(world, phys, -8 + (i * 5) % 26, -96 - (i * 3) % 18);
 
+  // ---- parte nova (02/12/2026): viveiro de mudas, toca dos bichos e trilha limpa
+  // viveiro: casinha do viveirista e canteiros de mudas em fileira
+  sc.hut({ x: 12, z: -126, ry: -Math.PI / 2 });
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) {
+    const x = -16 + c * 1.8, z = -118 - r * 3;
+    const terra = new THREE.Mesh(GEO.box, getMat(0x6b3f1f)); terra.scale.set(1.2, 0.25, 1.2);
+    terra.position.set(x, sc.heightAt(x, z) + 0.12, z); world.scene.add(terra);
+    const muda = new THREE.Mesh(GEO.sphere, getMat(r % 2 ? 0x5c8a3a : 0x6b9440));
+    muda.scale.set(0.35 + (c % 2) * 0.1, 0.5, 0.35); muda.position.set(x, sc.heightAt(x, z) + 0.6, z); muda.castShadow = true; world.scene.add(muda);
+  }
+  for (let i = 0; i < 8; i++) {
+    const x = 14 + (i % 4) * 5, z = -132 - Math.floor(i / 4) * 8;
+    (i % 2 ? PROPS.ipe : arvoreCerradoPub)(world, phys, x, z, { s: 0.8 + (i % 3) * 0.15 });
+  }
+  // toca dos bichos: cupinzeiros, troncos e ninho
+  for (let i = 0; i < 7; i++) PROPS.termiteiro(world, phys, (i % 2 ? 1 : -1) * (12 + (i * 5) % 14), -142 - i * 3, { h: 1.3 + (i % 3) * 0.5 });
+  PROPS.tronco(world, phys, 10, -160, { ry: 0.6 });
+  PROPS.ninho(world, phys, -9, -148, {});
+  for (let i = 0; i < 8; i++) PROPS.baru(world, phys, (i % 2 ? 1 : -1) * (20 + (i * 7) % 16), -140 - i * 4, { s: 0.9 + (i % 3) * 0.15 });
+  // trilha limpa: córrego com buritis e lixeiras de reciclagem
+  sc.pond({ x: 12, z: -180, r: 6, color: CORES.agua });
+  for (let i = 0; i < 5; i++) PROPS.buriti(world, phys, 18 + Math.cos(i) * 4, -174 - i * 3.4, { h: 5 + (i % 2) });
+  [["#3b82f6", -7], ["#ef4444", -5.6], ["#facc15", -4.2], ["#22c55e", -2.8]].forEach(([cor, x]) => {
+    const z = -197, y = sc.heightAt(x, z);
+    const b = new THREE.Mesh(GEO.box, getMat(cor)); b.scale.set(1.1, 1.3, 1.1); b.position.set(x - 4, y + 0.65, z); b.castShadow = true; world.scene.add(b);
+    const tampa = new THREE.Mesh(GEO.box, getMat(0x1f2937)); tampa.scale.set(1.2, 0.12, 1.2); tampa.position.set(x - 4, y + 1.36, z); world.scene.add(tampa);
+  });
+  for (let i = 0; i < 12; i++) PROPS.capim(world, phys, -20 + (i * 7) % 40, -168 - (i * 5) % 30);
+  // árvores em volta do fim da trilha
+  for (let i = 0; i < 10; i++) {
+    const x = (i % 2 ? 1 : -1) * (16 + (i * 9) % 24), z = -186 - (i * 7) % 26;
+    (i % 3 === 0 ? PROPS.pequizeiro : i % 3 === 1 ? PROPS.ipe : arvoreCerradoPub)(world, phys, x, z, {});
+  }
+  sc.butterflies({ x: -6, z: -124, n: 6 });
+  sc.fireflies({ x: 12, z: -180, n: 8, r: 6 });
+
   // natureza de enchimento, longe do caminho (o motor evita o que já existe)
   sc.scatter({
-    area: [-74, -134, 74, 30], trees: 12, rocks: 38, bushes: 22, grass: 7, flowers: 0.1,
+    area: [-74, -222, 74, 30], trees: 12, rocks: 38, bushes: 22, grass: 7, flowers: 0.1,
     kinds: ["round"],                 // nada de pinheiro: não existe pinheiro no Cerrado
     avoid: [{ x: 0, z: 10, r: 8 }, { x: 0, z: -6, r: 12 }, { x: 0, z: -26, r: 12 }, { x: 0, z: -44, r: 16 },
             { x: 4, z: -56, r: 14 }, { x: 0, z: -72, r: 14 }, { x: 0, z: -88, r: 12 }, { x: 0, z: -102, r: 16 },
-            { x: -14, z: -44, r: 11 }, { x: 10, z: -104, r: 12 }],
+            { x: -14, z: -44, r: 11 }, { x: 10, z: -104, r: 12 },
+            { x: 0, z: -124, r: 14 }, { x: 0, z: -137, r: 10 }, { x: 0, z: -150, r: 15 }, { x: 0, z: -163, r: 10 },
+            { x: 0, z: -176, r: 14 }, { x: -2, z: -190, r: 14 }, { x: 12, z: -180, r: 10 }, { x: 12, z: -126, r: 6 }],
   });
 
   // coisas vivas: borboletas, pássaros e vaga-lumes na vereda

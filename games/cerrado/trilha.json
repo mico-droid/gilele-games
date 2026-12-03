@@ -1,13 +1,13 @@
 {
   "id": "cerrado",
   "versao": 1,
-  "serie": "3º ano EF",
+  "serie": "2ª série infantil",
   "idade": "8 a 9 anos",
   "materias": [
     "Ciências",
     "Geometria"
   ],
-  "tempo_alvo": 20,
+  "tempo_alvo": 25,
   "ceu": 11593215,
   "inicio": [
     0,
@@ -17,7 +17,13 @@
     "largura": 9,
     "bloquear": false,
     "nota": "Caminho + clareiras com cerca viva. bloquear: false = a cerca só INDICA o caminho (a criança pode sair para explorar; decisão do dono em 29/11/2026). As clareiras saem sozinhas do conteúdo; extra = [x, z, raio] para marcos do cenário (posto de observação).",
-    "extra": [[9, -66, 4]]
+    "extra": [
+      [
+        9,
+        -66,
+        4
+      ]
+    ]
   },
   "titulo": {
     "pt": "Expedição ao Cerrado",
@@ -60,6 +66,30 @@
         "pt": "Montar uma cadeia alimentar simples",
         "en": "Build a simple food chain",
         "es": "Armar una cadena alimentaria simple"
+      }
+    },
+    {
+      "id": "planta",
+      "descricao": {
+        "pt": "Conhecer as partes da planta e o que ela precisa",
+        "en": "Know the parts of a plant and what it needs",
+        "es": "Conocer las partes de la planta y lo que necesita"
+      }
+    },
+    {
+      "id": "bicho",
+      "descricao": {
+        "pt": "Reconhecer como os bichos são e como se movem",
+        "en": "Recognize what animals are like and how they move",
+        "es": "Reconocer cómo son los animales y cómo se mueven"
+      }
+    },
+    {
+      "id": "cuidar",
+      "descricao": {
+        "pt": "Cuidar do Cerrado: lixo no lixo e nada de fogo",
+        "en": "Care for the Cerrado: trash in the bin and no fires",
+        "es": "Cuidar el Cerrado: basura a la basura y nada de fuego"
       }
     }
   ],
@@ -217,16 +247,60 @@
         "en": "Perches high and watches. Eats animals smaller than itself.",
         "es": "Se posa alto y observa. Come animales más chicos que él."
       }
+    },
+    {
+      "id": "jatoba",
+      "emoji": "🌳",
+      "nome": {
+        "pt": "Jatobá",
+        "en": "Jatobá",
+        "es": "Jatobá"
+      },
+      "fato": {
+        "pt": "Árvore grande. O fruto tem uma farinha doce dentro.",
+        "en": "A big tree. Its fruit has a sweet flour inside.",
+        "es": "Árbol grande. Su fruto tiene una harina dulce dentro."
+      }
+    },
+    {
+      "id": "arara",
+      "emoji": "🦜",
+      "nome": {
+        "pt": "Arara-canindé",
+        "en": "Blue-and-yellow macaw",
+        "es": "Guacamayo azul y amarillo"
+      },
+      "fato": {
+        "pt": "Azul e amarela. Faz ninho no buriti seco.",
+        "en": "Blue and yellow. Nests in dry buriti palms.",
+        "es": "Azul y amarillo. Anida en el buriti seco."
+      }
+    },
+    {
+      "id": "seriema",
+      "emoji": "🐦",
+      "nome": {
+        "pt": "Seriema",
+        "en": "Red-legged seriema",
+        "es": "Chuña de patas rojas"
+      },
+      "fato": {
+        "pt": "Ave de pernas compridas. Canta alto de manhã.",
+        "en": "A long-legged bird. Sings loudly in the morning.",
+        "es": "Ave de patas largas. Canta fuerte en la mañana."
+      }
     }
   ],
   "figurantes": {
-    "quantos": 5,
+    "quantos": 7,
     "nomes": [
       "Léo",
       "Bia",
       "Tião",
       "Dona Zefa",
-      "Caio"
+      "Caio",
+      "Nico",
+      "Lia"
     ],
     "rotas": [
       [
@@ -318,6 +392,42 @@
           14,
           -100
         ]
+      ],
+      [
+        [
+          -20,
+          -128
+        ],
+        [
+          -28,
+          -140
+        ],
+        [
+          -16,
+          -146
+        ],
+        [
+          -12,
+          -132
+        ]
+      ],
+      [
+        [
+          20,
+          -170
+        ],
+        [
+          27,
+          -182
+        ],
+        [
+          17,
+          -190
+        ],
+        [
+          13,
+          -176
+        ]
       ]
     ],
     "generos": [
@@ -325,13 +435,15 @@
       "f",
       "m",
       "f",
-      "m"
+      "m",
+      "m",
+      "f"
     ]
   },
   "nos": [
     {
       "tipo": "intro",
-      "min": 2,
+      "min": 1,
       "nota_pedagogica": "Apresenta a missão e o combinado da trilha. Nada é avaliado aqui.",
       "cartoes": [
         {
@@ -387,9 +499,9 @@
                 "es": "¿Cuál es mi objetivo?"
               },
               "resposta": {
-                "pt": "Aprender em cada parada e, no fim, montar a cadeia alimentar do Cerrado.",
-                "en": "Learn at each stop and, in the end, build the Cerrado food chain.",
-                "es": "Aprender en cada parada y, al final, armar la cadena alimentaria del Cerrado."
+                "pt": "Aprender em cada parada e, no fim, deixar o Cerrado limpo e em equilíbrio.",
+                "en": "Learn at each stop and, in the end, leave the Cerrado clean and in balance.",
+                "es": "Aprender en cada parada y, al final, dejar el Cerrado limpio y en equilibrio."
               }
             },
             {
@@ -413,7 +525,7 @@
     {
       "tipo": "trecho",
       "id": "campo-sujo",
-      "min": 4,
+      "min": 2,
       "centro": [
         0,
         -4
@@ -624,7 +736,7 @@
       "id": "d-vivo",
       "desafio": "coleta",
       "obj": "vivo",
-      "min": 3,
+      "min": 2,
       "peso": 1,
       "centro": [
         -8,
@@ -641,7 +753,7 @@
         "es": "Lleva al corral solo los SERES VIVOS."
       },
       "criterio": "vivo",
-      "quantos": 4,
+      "quantos": 5,
       "itens": [
         {
           "id": "muda-ipe",
@@ -740,6 +852,34 @@
             "en": "Handful of sand",
             "es": "Puñado de arena"
           }
+        },
+        {
+          "id": "joaninha",
+          "emoji": "🐞",
+          "vivo": true,
+          "onde": [
+            -14,
+            -17
+          ],
+          "nome": {
+            "pt": "Joaninha",
+            "en": "Ladybug",
+            "es": "Mariquita"
+          }
+        },
+        {
+          "id": "tijolo-i",
+          "emoji": "🧱",
+          "vivo": false,
+          "onde": [
+            -1,
+            -17
+          ],
+          "nome": {
+            "pt": "Tijolo",
+            "en": "Brick",
+            "es": "Ladrillo"
+          }
         }
       ],
       "dicas": [
@@ -806,7 +946,7 @@
     {
       "tipo": "trecho",
       "id": "vereda",
-      "min": 3,
+      "min": 2,
       "centro": [
         0,
         -40
@@ -969,7 +1109,7 @@
       "id": "d-rota",
       "desafio": "rota",
       "obj": "rota",
-      "min": 3,
+      "min": 2,
       "peso": 1,
       "centro": [
         0,
@@ -1021,6 +1161,18 @@
             "en": "3rd: now the CIRCLE post 🟢, in front of the lookout",
             "es": "3º: ahora el poste del CÍRCULO 🟢, frente al puesto"
           }
+        },
+        {
+          "onde": [
+            6,
+            -59
+          ],
+          "forma": "estrela",
+          "instrucao": {
+            "pt": "4º: por último, a ESTRELA ⭐ à DIREITA, perto da escada do posto",
+            "en": "4th: last, the STAR ⭐ on the RIGHT, near the lookout stairs",
+            "es": "4º: por último, la ESTRELLA ⭐ a la DERECHA, cerca de la escalera del puesto"
+          }
         }
       ],
       "dicas": [
@@ -1035,9 +1187,9 @@
           "es": "Cuenta los lados: 3 es triángulo, 4 iguales es cuadrado."
         },
         {
-          "pt": "A ordem é triângulo, quadrado e círculo. Vá de um em um.",
-          "en": "The order is triangle, square, circle. One at a time.",
-          "es": "El orden es triángulo, cuadrado y círculo. De uno en uno."
+          "pt": "A ordem é triângulo, quadrado, círculo e estrela. Vá de um em um.",
+          "en": "The order is triangle, square, circle and star. One at a time.",
+          "es": "El orden es triángulo, cuadrado, círculo y estrella. De uno en uno."
         }
       ],
       "recompensa": {
@@ -1087,7 +1239,7 @@
     {
       "tipo": "trecho",
       "id": "cerradao",
-      "min": 3,
+      "min": 2,
       "centro": [
         0,
         -72
@@ -1364,6 +1516,68 @@
               }
             }
           ]
+        },
+        {
+          "icone": "🫐",
+          "enunciado": {
+            "pt": "Vi uma frutinha colorida que eu não conheço. E agora?",
+            "en": "I saw a colorful little fruit I don't know. Now what?",
+            "es": "Vi una frutita de colores que no conozco. ¿Y ahora?"
+          },
+          "alternativas": [
+            {
+              "icone": "❌",
+              "texto": {
+                "pt": "Como, porque é bonita",
+                "en": "Eat it, because it's pretty",
+                "es": "Me la como, porque es bonita"
+              }
+            },
+            {
+              "icone": "✅",
+              "certa": true,
+              "texto": {
+                "pt": "Não como e pergunto ao adulto",
+                "en": "Don't eat it and ask a grown-up",
+                "es": "No la como y le pregunto al adulto"
+              }
+            }
+          ]
+        },
+        {
+          "icone": "🧑‍🌾",
+          "enunciado": {
+            "pt": "Quem diz se uma fruta do mato pode ser comida?",
+            "en": "Who says if a wild fruit can be eaten?",
+            "es": "¿Quién dice si una fruta del monte se puede comer?"
+          },
+          "alternativas": [
+            {
+              "icone": "✅",
+              "certa": true,
+              "texto": {
+                "pt": "Um adulto que conhece o Cerrado",
+                "en": "A grown-up who knows the Cerrado",
+                "es": "Un adulto que conoce el Cerrado"
+              }
+            },
+            {
+              "icone": "❌",
+              "texto": {
+                "pt": "O colega que nunca viu ela",
+                "en": "A friend who's never seen it",
+                "es": "El compañero que nunca la vio"
+              }
+            },
+            {
+              "icone": "❌",
+              "texto": {
+                "pt": "Ninguém: é só provar",
+                "en": "Nobody: just taste it",
+                "es": "Nadie: solo hay que probar"
+              }
+            }
+          ]
         }
       ],
       "dicas": [
@@ -1391,7 +1605,7 @@
     {
       "tipo": "trecho",
       "id": "corrego",
-      "min": 3,
+      "min": 2,
       "centro": [
         0,
         -96
@@ -1546,7 +1760,7 @@
       "id": "d-cadeia",
       "desafio": "ordenar",
       "obj": "cadeia",
-      "min": 3,
+      "min": 1.5,
       "peso": 2,
       "centro": [
         0,
@@ -1556,7 +1770,7 @@
         0,
         -112
       ],
-      "nota_pedagogica": "Desafio final: aplica cadeia alimentar e fecha a missão (recuperar o equilíbrio). Peso 2.",
+      "nota_pedagogica": "Aplica cadeia alimentar (peso 2). Depois dela a trilha segue para o viveiro, os bichos e a trilha limpa.",
       "enunciado": {
         "pt": "Monte a fila do quem-come-quem e devolva o equilíbrio ao Cerrado.",
         "en": "Build the who-eats-whom line and bring balance back to the Cerrado.",
@@ -1637,9 +1851,9 @@
           "descanso": 44,
           "falas": {
             "oi": {
-              "pt": "Último desafio! Eu começaria pelo lobo... ou não?",
-              "en": "Last challenge! I'd start with the wolf... or not?",
-              "es": "¡Último desafío! Yo empezaría por el lobo... ¿o no?"
+              "pt": "Desafio grande! Eu começaria pelo lobo... ou não?",
+              "en": "Big challenge! I'd start with the wolf... or not?",
+              "es": "¡Desafío grande! Yo empezaría por el lobo... ¿o no?"
             },
             "pensa": {
               "pt": "Pensa comigo: quem não come ninguém fica no começo.",
@@ -1653,8 +1867,1004 @@
       ]
     },
     {
+      "tipo": "trecho",
+      "id": "viveiro",
+      "min": 2,
+      "centro": [
+        0,
+        -124
+      ],
+      "nota_pedagogica": "EF02CI05/EF02CI06: partes da planta (raiz, caule, folha, flor, fruto) e o que ela precisa para viver.",
+      "titulo": {
+        "pt": "Viveiro de mudas",
+        "en": "Seedling nursery",
+        "es": "Vivero de plantines"
+      },
+      "ensina": [
+        {
+          "obj": "planta",
+          "icone": "🥕",
+          "onde": [
+            -4,
+            -120
+          ],
+          "placa": {
+            "pt": "A RAIZ fica embaixo\nda terra e bebe\na água.",
+            "en": "The ROOT stays under\nthe ground and drinks\nthe water.",
+            "es": "La RAÍZ está bajo\nla tierra y toma\nel agua."
+          },
+          "nome": {
+            "pt": "Raiz",
+            "en": "Root",
+            "es": "Raíz"
+          }
+        },
+        {
+          "obj": "planta",
+          "icone": "🪵",
+          "onde": [
+            4,
+            -124
+          ],
+          "placa": {
+            "pt": "O CAULE segura a\nplanta em pé e leva\na água até as folhas.",
+            "en": "The STEM holds the\nplant up and carries\nwater to the leaves.",
+            "es": "El TALLO sostiene la\nplanta y lleva el\nagua a las hojas."
+          },
+          "nome": {
+            "pt": "Caule",
+            "en": "Stem",
+            "es": "Tallo"
+          }
+        },
+        {
+          "obj": "planta",
+          "icone": "🌼",
+          "examinar": "ipe",
+          "onde": [
+            -5,
+            -129
+          ],
+          "texto": {
+            "pt": "A FOLHA pega a luz do sol. A FLOR vira FRUTO, e o fruto guarda a semente.",
+            "en": "The LEAF catches sunlight. The FLOWER becomes FRUIT, and the fruit keeps the seed.",
+            "es": "La HOJA atrapa la luz del sol. La FLOR se vuelve FRUTO, y el fruto guarda la semilla."
+          },
+          "foto": "ipe.svg",
+          "nome": {
+            "pt": "Folha, flor e fruto",
+            "en": "Leaf, flower and fruit",
+            "es": "Hoja, flor y fruto"
+          }
+        }
+      ],
+      "descobertas": [
+        {
+          "album": "jatoba",
+          "onde": [
+            7,
+            -131
+          ]
+        }
+      ],
+      "moedas": [
+        [
+          1,
+          -117
+        ],
+        [
+          -2,
+          -122
+        ],
+        [
+          2,
+          -127
+        ],
+        [
+          -1,
+          -131
+        ],
+        [
+          0,
+          -134
+        ]
+      ],
+      "bots": [
+        {
+          "papel": "informante",
+          "nome": {
+            "pt": "Dona Celina",
+            "en": "Ms. Celina",
+            "es": "Doña Celina"
+          },
+          "icone": "👩‍🌾",
+          "onde": [
+            -5,
+            -125
+          ],
+          "descanso": 30,
+          "falas": {
+            "oi": {
+              "pt": "Aqui a gente planta mudas para o Cerrado crescer de novo.",
+              "en": "Here we grow seedlings so the Cerrado can grow back.",
+              "es": "Aquí plantamos plantines para que el Cerrado vuelva a crecer."
+            }
+          },
+          "duvidas": [
+            {
+              "pergunta": {
+                "pt": "Do que a planta precisa?",
+                "en": "What does a plant need?",
+                "es": "¿Qué necesita la planta?"
+              },
+              "resposta": {
+                "pt": "Água, luz do sol e ar. Sem isso ela murcha.",
+                "en": "Water, sunlight and air. Without them it wilts.",
+                "es": "Agua, luz del sol y aire. Sin eso se marchita."
+              }
+            },
+            {
+              "pergunta": {
+                "pt": "A semente é viva?",
+                "en": "Is a seed alive?",
+                "es": "¿La semilla está viva?"
+              },
+              "resposta": {
+                "pt": "É! Ela está dormindo. Com água e terra, acorda e brota.",
+                "en": "Yes! It's asleep. With water and soil, it wakes up and sprouts.",
+                "es": "¡Sí! Está dormida. Con agua y tierra, despierta y brota."
+              }
+            }
+          ],
+          "genero": "f",
+          "cor": "#16a34a"
+        }
+      ]
+    },
+    {
+      "tipo": "desafio",
+      "id": "d-planta",
+      "desafio": "encaixar",
+      "obj": "planta",
+      "min": 1.5,
+      "peso": 1,
+      "centro": [
+        0,
+        -136
+      ],
+      "portao": [
+        0,
+        -138
+      ],
+      "nota_pedagogica": "Aplica as partes da planta: cada parte no papel que ela faz.",
+      "enunciado": {
+        "pt": "Monte a planta: ponha cada parte no seu lugar.",
+        "en": "Build the plant: put each part in its place.",
+        "es": "Arma la planta: pon cada parte en su lugar."
+      },
+      "lugares": [
+        {
+          "id": "l-raiz",
+          "rotulo": {
+            "pt": "Embaixo da terra, bebe água",
+            "en": "Under the ground, drinks water",
+            "es": "Bajo la tierra, toma agua"
+          },
+          "aceita": "raiz"
+        },
+        {
+          "id": "l-caule",
+          "rotulo": {
+            "pt": "Segura a planta em pé",
+            "en": "Holds the plant up",
+            "es": "Sostiene la planta"
+          },
+          "aceita": "caule"
+        },
+        {
+          "id": "l-folha",
+          "rotulo": {
+            "pt": "Pega a luz do sol",
+            "en": "Catches the sunlight",
+            "es": "Atrapa la luz del sol"
+          },
+          "aceita": "folha"
+        },
+        {
+          "id": "l-flor",
+          "rotulo": {
+            "pt": "Vira fruto",
+            "en": "Becomes fruit",
+            "es": "Se vuelve fruto"
+          },
+          "aceita": "flor"
+        }
+      ],
+      "pecas": [
+        {
+          "id": "raiz",
+          "emoji": "🥕",
+          "nome": {
+            "pt": "Raiz",
+            "en": "Root",
+            "es": "Raíz"
+          }
+        },
+        {
+          "id": "caule",
+          "emoji": "🪵",
+          "nome": {
+            "pt": "Caule",
+            "en": "Stem",
+            "es": "Tallo"
+          }
+        },
+        {
+          "id": "folha",
+          "emoji": "🍃",
+          "nome": {
+            "pt": "Folha",
+            "en": "Leaf",
+            "es": "Hoja"
+          }
+        },
+        {
+          "id": "flor",
+          "emoji": "🌼",
+          "nome": {
+            "pt": "Flor",
+            "en": "Flower",
+            "es": "Flor"
+          }
+        }
+      ],
+      "dicas": [
+        {
+          "pt": "Lembre das placas do viveiro.",
+          "en": "Remember the nursery signs.",
+          "es": "Recuerda los carteles del vivero."
+        },
+        {
+          "pt": "A raiz fica escondida na terra. A folha gosta de sol.",
+          "en": "The root hides in the soil. The leaf likes the sun.",
+          "es": "La raíz se esconde en la tierra. A la hoja le gusta el sol."
+        },
+        {
+          "pt": "Raiz bebe água, caule segura, folha pega sol, flor vira fruto.",
+          "en": "Root drinks, stem holds, leaf catches sun, flower becomes fruit.",
+          "es": "Raíz toma agua, tallo sostiene, hoja atrapa sol, flor se vuelve fruto."
+        }
+      ],
+      "recompensa": {
+        "moedas": 15
+      }
+    },
+    {
+      "tipo": "trecho",
+      "id": "toca",
+      "min": 2,
+      "centro": [
+        0,
+        -150
+      ],
+      "nota_pedagogica": "EF02CI04: características dos animais (cobertura do corpo e jeito de se mover).",
+      "titulo": {
+        "pt": "Toca dos bichos",
+        "en": "Animal den",
+        "es": "Cueva de los animales"
+      },
+      "ensina": [
+        {
+          "obj": "bicho",
+          "icone": "🪶",
+          "onde": [
+            -4,
+            -146
+          ],
+          "placa": {
+            "pt": "Bicho pode ter PELO,\nPENA ou ESCAMA.\nO tatu tem CASCO.",
+            "en": "Animals can have FUR,\nFEATHERS or SCALES.\nArmadillos have a SHELL.",
+            "es": "Un animal puede tener\nPELO, PLUMAS o\nESCAMAS. El tatú, CAPARAZÓN."
+          },
+          "nome": {
+            "pt": "Pelo, pena e escama",
+            "en": "Fur, feathers and scales",
+            "es": "Pelo, plumas y escamas"
+          }
+        },
+        {
+          "obj": "bicho",
+          "icone": "🦅",
+          "onde": [
+            4,
+            -150
+          ],
+          "placa": {
+            "pt": "Uns bichos ANDAM,\noutros VOAM, NADAM\nou RASTEJAM.",
+            "en": "Some animals WALK,\nothers FLY, SWIM\nor CRAWL.",
+            "es": "Unos animales CAMINAN,\notros VUELAN, NADAN\no SE ARRASTRAN."
+          },
+          "nome": {
+            "pt": "Como o bicho se move",
+            "en": "How animals move",
+            "es": "Cómo se mueven"
+          }
+        },
+        {
+          "obj": "bicho",
+          "icone": "🐜",
+          "examinar": "termiteiro",
+          "onde": [
+            -5,
+            -155
+          ],
+          "texto": {
+            "pt": "O tamanduá tem língua comprida para comer cupim. Cada bicho come de um jeito.",
+            "en": "The anteater has a long tongue to eat termites. Each animal eats its own way.",
+            "es": "El oso hormiguero tiene lengua larga para comer termitas. Cada animal come a su manera."
+          },
+          "foto": "termiteiro.svg",
+          "nome": {
+            "pt": "Casa de cupim",
+            "en": "Termite mound",
+            "es": "Termitero"
+          }
+        }
+      ],
+      "descobertas": [
+        {
+          "album": "arara",
+          "onde": [
+            7,
+            -156
+          ]
+        }
+      ],
+      "moedas": [
+        [
+          1,
+          -143
+        ],
+        [
+          -2,
+          -148
+        ],
+        [
+          2,
+          -153
+        ],
+        [
+          -1,
+          -158
+        ]
+      ],
+      "bots": [
+        {
+          "papel": "informante",
+          "nome": {
+            "pt": "Nina, a pesquisadora",
+            "en": "Nina the researcher",
+            "es": "Nina, la investigadora"
+          },
+          "icone": "👩‍🔬",
+          "onde": [
+            5,
+            -145
+          ],
+          "descanso": 30,
+          "falas": {
+            "oi": {
+              "pt": "Eu estudo os bichos do Cerrado. Olha o lobo-guará ali!",
+              "en": "I study Cerrado animals. Look at the maned wolf there!",
+              "es": "Yo estudio los animales del Cerrado. ¡Mira el aguará guazú allí!"
+            }
+          },
+          "duvidas": [
+            {
+              "pergunta": {
+                "pt": "O lobo-guará é perigoso?",
+                "en": "Is the maned wolf dangerous?",
+                "es": "¿El aguará guazú es peligroso?"
+              },
+              "resposta": {
+                "pt": "Não! Ele é tímido e foge de gente. Só olhe de longe.",
+                "en": "No! It's shy and runs from people. Just watch from afar.",
+                "es": "¡No! Es tímido y huye de la gente. Solo míralo de lejos."
+              }
+            },
+            {
+              "pergunta": {
+                "pt": "Peixe tem pelo?",
+                "en": "Do fish have fur?",
+                "es": "¿El pez tiene pelo?"
+              },
+              "resposta": {
+                "pt": "Não: peixe tem escama e nada com as nadadeiras.",
+                "en": "No: fish have scales and swim with fins.",
+                "es": "No: el pez tiene escamas y nada con las aletas."
+              }
+            }
+          ],
+          "genero": "f",
+          "cor": "#0ea5e9"
+        },
+        {
+          "papel": "figurante",
+          "nome": {
+            "pt": "Lobo-guará",
+            "en": "Maned wolf",
+            "es": "Aguará guazú"
+          },
+          "modelo": "loboGuara",
+          "altura": 1.6,
+          "onde": [
+            12,
+            -146
+          ],
+          "rota": [
+            [
+              12,
+              -146
+            ],
+            [
+              16,
+              -152
+            ],
+            [
+              11,
+              -158
+            ],
+            [
+              8,
+              -151
+            ]
+          ],
+          "descanso": 30
+        },
+        {
+          "papel": "figurante",
+          "nome": {
+            "pt": "Tamanduá",
+            "en": "Anteater",
+            "es": "Oso hormiguero"
+          },
+          "modelo": "tamandua",
+          "altura": 1.1,
+          "onde": [
+            -10,
+            -156
+          ],
+          "rota": [
+            [
+              -10,
+              -156
+            ],
+            [
+              -13,
+              -150
+            ],
+            [
+              -9,
+              -146
+            ]
+          ],
+          "descanso": 30
+        }
+      ]
+    },
+    {
+      "tipo": "desafio",
+      "id": "d-bicho",
+      "desafio": "quiz",
+      "obj": "bicho",
+      "min": 2,
+      "peso": 1,
+      "centro": [
+        0,
+        -162
+      ],
+      "portao": [
+        0,
+        -164
+      ],
+      "nota_pedagogica": "Aplica cobertura do corpo e locomoção. 2 a 3 alternativas.",
+      "enunciado": {
+        "pt": "Quem é quem na toca?",
+        "en": "Who's who in the den?",
+        "es": "¿Quién es quién en la cueva?"
+      },
+      "perguntas": [
+        {
+          "icone": "🪶",
+          "enunciado": {
+            "pt": "Quem tem PENAS?",
+            "en": "Who has FEATHERS?",
+            "es": "¿Quién tiene PLUMAS?"
+          },
+          "alternativas": [
+            {
+              "icone": "🦜",
+              "certa": true,
+              "texto": {
+                "pt": "A arara",
+                "en": "The macaw",
+                "es": "El guacamayo"
+              }
+            },
+            {
+              "icone": "🦫",
+              "texto": {
+                "pt": "A capivara",
+                "en": "The capybara",
+                "es": "El carpincho"
+              }
+            },
+            {
+              "icone": "🐢",
+              "texto": {
+                "pt": "O tatu-bola",
+                "en": "The armadillo",
+                "es": "El tatú bolita"
+              }
+            }
+          ]
+        },
+        {
+          "icone": "🐟",
+          "enunciado": {
+            "pt": "Como o peixe se move?",
+            "en": "How does a fish move?",
+            "es": "¿Cómo se mueve el pez?"
+          },
+          "alternativas": [
+            {
+              "icone": "🕊️",
+              "texto": {
+                "pt": "Voa",
+                "en": "Flies",
+                "es": "Vuela"
+              }
+            },
+            {
+              "icone": "🌊",
+              "certa": true,
+              "texto": {
+                "pt": "Nada",
+                "en": "Swims",
+                "es": "Nada"
+              }
+            }
+          ]
+        },
+        {
+          "icone": "🛡️",
+          "enunciado": {
+            "pt": "Quem tem CASCO?",
+            "en": "Who has a SHELL?",
+            "es": "¿Quién tiene CAPARAZÓN?"
+          },
+          "alternativas": [
+            {
+              "icone": "🐺",
+              "texto": {
+                "pt": "O lobo-guará",
+                "en": "The maned wolf",
+                "es": "El aguará guazú"
+              }
+            },
+            {
+              "icone": "🪖",
+              "certa": true,
+              "texto": {
+                "pt": "O tatu-bola",
+                "en": "The armadillo",
+                "es": "El tatú bolita"
+              }
+            }
+          ]
+        },
+        {
+          "icone": "🐍",
+          "enunciado": {
+            "pt": "A cobra não tem perna. Ela...",
+            "en": "A snake has no legs. It...",
+            "es": "La serpiente no tiene patas. Ella..."
+          },
+          "alternativas": [
+            {
+              "icone": "🐍",
+              "certa": true,
+              "texto": {
+                "pt": "Rasteja",
+                "en": "Crawls",
+                "es": "Se arrastra"
+              }
+            },
+            {
+              "icone": "🦘",
+              "texto": {
+                "pt": "Pula",
+                "en": "Jumps",
+                "es": "Salta"
+              }
+            },
+            {
+              "icone": "🕊️",
+              "texto": {
+                "pt": "Voa",
+                "en": "Flies",
+                "es": "Vuela"
+              }
+            }
+          ]
+        }
+      ],
+      "dicas": [
+        {
+          "pt": "Lembre das placas da toca.",
+          "en": "Remember the den signs.",
+          "es": "Recuerda los carteles de la cueva."
+        },
+        {
+          "pt": "Pelo, pena, escama ou casco? Ande, voe, nade ou rasteje?",
+          "en": "Fur, feathers, scales or shell? Walk, fly, swim or crawl?",
+          "es": "¿Pelo, plumas, escamas o caparazón? ¿Camina, vuela, nada o se arrastra?"
+        },
+        {
+          "pt": "Ave tem pena, peixe nada, tatu tem casco e cobra rasteja.",
+          "en": "Birds have feathers, fish swim, armadillos have shells, snakes crawl.",
+          "es": "El ave tiene plumas, el pez nada, el tatú tiene caparazón y la serpiente se arrastra."
+        }
+      ],
+      "recompensa": {
+        "moedas": 15,
+        "album": "seriema"
+      }
+    },
+    {
+      "tipo": "trecho",
+      "id": "limpa",
+      "min": 2,
+      "centro": [
+        0,
+        -176
+      ],
+      "nota_pedagogica": "EF02CI: cuidado com o ambiente — lixo, fogo e água limpa.",
+      "titulo": {
+        "pt": "Trilha limpa",
+        "en": "Clean trail",
+        "es": "Sendero limpio"
+      },
+      "ensina": [
+        {
+          "obj": "cuidar",
+          "icone": "🗑️",
+          "onde": [
+            -4,
+            -172
+          ],
+          "placa": {
+            "pt": "LIXO no chão faz\nmal aos bichos.\nLixo vai no lixo!",
+            "en": "TRASH on the ground\nhurts animals.\nTrash goes in the bin!",
+            "es": "La BASURA en el suelo\nlastima a los animales.\n¡Basura a la basura!"
+          },
+          "nome": {
+            "pt": "Lixo no lixo",
+            "en": "Trash in the bin",
+            "es": "Basura a la basura"
+          }
+        },
+        {
+          "obj": "cuidar",
+          "icone": "🔥",
+          "onde": [
+            4,
+            -176
+          ],
+          "placa": {
+            "pt": "FOGO queima a casa\ndos bichos. Viu fogo?\nChame um adulto!",
+            "en": "FIRE burns animal\nhomes. Saw fire?\nCall a grown-up!",
+            "es": "El FUEGO quema la casa\nde los animales. ¿Viste\nfuego? ¡Llama a un adulto!"
+          },
+          "nome": {
+            "pt": "Nada de fogo",
+            "en": "No fires",
+            "es": "Nada de fuego"
+          }
+        },
+        {
+          "obj": "cuidar",
+          "icone": "💧",
+          "examinar": "poca",
+          "onde": [
+            -5,
+            -181
+          ],
+          "texto": {
+            "pt": "A água do córrego é de todos os bichos. Não jogue nada nela.",
+            "en": "The creek water belongs to all animals. Never throw anything in it.",
+            "es": "El agua del arroyo es de todos los animales. No le tires nada."
+          },
+          "nome": {
+            "pt": "Água limpa",
+            "en": "Clean water",
+            "es": "Agua limpia"
+          }
+        }
+      ],
+      "moedas": [
+        [
+          1,
+          -169
+        ],
+        [
+          -2,
+          -174
+        ],
+        [
+          2,
+          -179
+        ],
+        [
+          0,
+          -183
+        ]
+      ],
+      "bots": [
+        {
+          "papel": "informante",
+          "nome": {
+            "pt": "Duda, o brigadista",
+            "en": "Duda the firefighter",
+            "es": "Duda, el brigadista"
+          },
+          "icone": "🧑‍🚒",
+          "onde": [
+            5,
+            -171
+          ],
+          "descanso": 30,
+          "falas": {
+            "oi": {
+              "pt": "Alguém deixou lixo na trilha. Vamos ajudar?",
+              "en": "Someone left trash on the trail. Shall we help?",
+              "es": "Alguien dejó basura en el sendero. ¿Ayudamos?"
+            }
+          },
+          "duvidas": [
+            {
+              "pergunta": {
+                "pt": "Casca de fruta é lixo?",
+                "en": "Is fruit peel trash?",
+                "es": "¿La cáscara de fruta es basura?"
+              },
+              "resposta": {
+                "pt": "Ela apodrece e vira adubo. Plástico e lata não: vão para a lixeira.",
+                "en": "It rots and becomes compost. Plastic and cans don't: they go in the bin.",
+                "es": "Se pudre y se vuelve abono. El plástico y la lata no: van a la basura."
+              }
+            },
+            {
+              "pergunta": {
+                "pt": "O que faço se vir fogo?",
+                "en": "What do I do if I see fire?",
+                "es": "¿Qué hago si veo fuego?"
+              },
+              "resposta": {
+                "pt": "Fique longe e avise um adulto na hora.",
+                "en": "Stay away and tell a grown-up right away.",
+                "es": "Aléjate y avisa a un adulto enseguida."
+              }
+            }
+          ],
+          "genero": "m",
+          "cor": "#dc2626"
+        }
+      ]
+    },
+    {
+      "tipo": "desafio",
+      "id": "d-cuidar",
+      "desafio": "coleta",
+      "obj": "cuidar",
+      "min": 2,
+      "peso": 2,
+      "centro": [
+        -2,
+        -189
+      ],
+      "portao": [
+        0,
+        -200
+      ],
+      "nota_pedagogica": "Desafio final: recolher só o lixo e deixar o que é da natureza. Devolve o equilíbrio do Cerrado. Peso 2.",
+      "enunciado": {
+        "pt": "Recolha SÓ o lixo. O que é da natureza fica no chão.",
+        "en": "Pick up ONLY the trash. What belongs to nature stays.",
+        "es": "Recoge SOLO la basura. Lo de la naturaleza se queda."
+      },
+      "criterio": "lixo",
+      "quantos": 5,
+      "itens": [
+        {
+          "id": "garrafa",
+          "emoji": "🧴",
+          "lixo": true,
+          "onde": [
+            -8,
+            -186
+          ],
+          "nome": {
+            "pt": "Garrafa plástica",
+            "en": "Plastic bottle",
+            "es": "Botella de plástico"
+          }
+        },
+        {
+          "id": "lata",
+          "emoji": "🥫",
+          "lixo": true,
+          "onde": [
+            3,
+            -185
+          ],
+          "nome": {
+            "pt": "Lata",
+            "en": "Can",
+            "es": "Lata"
+          }
+        },
+        {
+          "id": "sacola",
+          "emoji": "🛍️",
+          "lixo": true,
+          "onde": [
+            -6,
+            -193
+          ],
+          "nome": {
+            "pt": "Sacola",
+            "en": "Plastic bag",
+            "es": "Bolsa"
+          }
+        },
+        {
+          "id": "bala",
+          "emoji": "🍬",
+          "lixo": true,
+          "onde": [
+            4,
+            -192
+          ],
+          "nome": {
+            "pt": "Papel de bala",
+            "en": "Candy wrapper",
+            "es": "Papel de caramelo"
+          }
+        },
+        {
+          "id": "caixinha",
+          "emoji": "🧃",
+          "lixo": true,
+          "onde": [
+            -2,
+            -195
+          ],
+          "nome": {
+            "pt": "Caixinha de suco",
+            "en": "Juice box",
+            "es": "Cajita de jugo"
+          }
+        },
+        {
+          "id": "folha-i",
+          "emoji": "🍂",
+          "lixo": false,
+          "onde": [
+            -9,
+            -190
+          ],
+          "nome": {
+            "pt": "Folha seca",
+            "en": "Dry leaf",
+            "es": "Hoja seca"
+          }
+        },
+        {
+          "id": "pena-i",
+          "emoji": "🪶",
+          "lixo": false,
+          "onde": [
+            5,
+            -188
+          ],
+          "nome": {
+            "pt": "Pena de ave",
+            "en": "Bird feather",
+            "es": "Pluma de ave"
+          }
+        },
+        {
+          "id": "semente-i",
+          "emoji": "🌰",
+          "lixo": false,
+          "onde": [
+            -2,
+            -183
+          ],
+          "nome": {
+            "pt": "Semente",
+            "en": "Seed",
+            "es": "Semilla"
+          }
+        }
+      ],
+      "props": [
+        {
+          "tipo": "cercado",
+          "onde": [
+            -2,
+            -189
+          ],
+          "opcoes": {
+            "rotulo": "♻️",
+            "r": 2.2
+          }
+        }
+      ],
+      "dicas": [
+        {
+          "pt": "Lixo é o que a gente fez e jogou fora.",
+          "en": "Trash is what people made and threw away.",
+          "es": "La basura es lo que la gente hizo y tiró."
+        },
+        {
+          "pt": "Folha, pena e semente são da natureza: deixe no chão.",
+          "en": "Leaves, feathers and seeds belong to nature: leave them.",
+          "es": "Hojas, plumas y semillas son de la naturaleza: déjalas."
+        },
+        {
+          "pt": "Pegue plástico, lata e papel. O resto é do Cerrado.",
+          "en": "Pick up plastic, cans and paper. The rest belongs to the Cerrado.",
+          "es": "Recoge plástico, latas y papel. Lo demás es del Cerrado."
+        }
+      ],
+      "recompensa": {
+        "moedas": 25
+      },
+      "bots": [
+        {
+          "papel": "colega",
+          "nome": {
+            "pt": "Rafa",
+            "en": "Rafa",
+            "es": "Rafa"
+          },
+          "icone": "🧒",
+          "onde": [
+            6,
+            -183
+          ],
+          "descanso": 44,
+          "genero": "f",
+          "falas": {
+            "oi": {
+              "pt": "Último desafio! Bora deixar a trilha limpinha!",
+              "en": "Last challenge! Let's clean up the trail!",
+              "es": "¡Último desafío! ¡Vamos a dejar el sendero limpio!"
+            },
+            "pensa": {
+              "pt": "A pena eu não pego: ela é do passarinho.",
+              "en": "I won't take the feather: it's the bird's.",
+              "es": "La pluma no la tomo: es del pajarito."
+            }
+          }
+        }
+      ]
+    },
+    {
       "tipo": "conclusao",
-      "min": 2
+      "min": 1
     }
   ]
 }

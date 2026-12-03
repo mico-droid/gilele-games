@@ -90,6 +90,12 @@ input { font-family: inherit; }
 .ez-chat button { white-space: nowrap; background: #fff; color: var(--ez-ink); border-radius: 10px; padding: 7px 9px; font-weight: 600; font-size: 14px; }
 @media (max-width: 420px) { .ez-rbtn { width: 36px; height: 36px; font-size: 16px; } .ez-pill { font-size: 13px; padding: 5px 10px; } }
 @media (max-width: 520px) { .ez-chat { grid-template-columns: repeat(2, auto); bottom: auto; top: 60px; } }
+/* celular deitado (pedido do dono, 02/12/2026): joystick e botões mais perto da borda de baixo.
+   A margem do "safe area" do iPhone/Android deitado (barra de gestos) é limitada para não empurrar tudo para cima. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .ez-joy { top: calc(100% - 70px); left: calc(max(8px, min(24px, env(safe-area-inset-left, 0px))) + 62px); }
+  .ez-pad { bottom: 8px; right: max(10px, min(24px, env(safe-area-inset-right, 0px))); gap: 8px; }
+}
 @media (max-height: 560px) { .ez-chat { bottom: auto; top: 52px; max-height: calc(100dvh - 64px); overflow-y: auto; } }   /* celular deitado */
 
 /* ✕ de fechar no canto superior direito das telas */

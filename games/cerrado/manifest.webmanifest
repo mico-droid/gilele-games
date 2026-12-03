@@ -1,7 +1,7 @@
 {
   "name": "Expedição ao Cerrado — Gilelê Games",
   "short_name": "Cerrado",
-  "description": "Trilha escolar do 3º ano: seres vivos, Cerrado, cadeia alimentar e localização espacial.",
+  "description": "Trilha escolar da 2ª série infantil: seres vivos, Cerrado, cadeia alimentar e localização espacial.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

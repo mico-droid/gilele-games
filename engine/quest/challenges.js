@@ -126,7 +126,7 @@ function coleta(no, ctx) {
       const [x, z] = it.onde || [cx + Math.cos(a) * 7, cz + Math.sin(a) * 7];
       pk.add({ id: it.id, emoji: it.emoji || "❔", label: ctx.L(it.nome), x, z, color: it[crit] ? "#86efac" : "#fca5a5", dado: it });
     });
-    let acertos = 0, erros = 0;
+    let acertos = 0, erros = 0, fimColeta = () => {};
     // Item errado volta para o chão — mas NUNCA embaixo do boneco parado. Antes ele
     // voltava por tempo (1,4 s) e, como a criança continuava no mesmo lugar, era pego de
     // novo na hora: erro, aviso, erro, aviso, sem fim (bug do dono, 27/11/2026).
@@ -152,13 +152,20 @@ function coleta(no, ctx) {
         const longe = Math.hypot(ctx.me.x - e.it.x, ctx.me.z - e.it.z) > LONGE;
         if (e.t <= 0 && longe) { pk.show(e.it.id); esperando.splice(i, 1); }
       }
-      pk.update(dt, ctx.me.x, ctx.me.y, ctx.me.z).forEach((it) => {
+      pk.update(dt, 1e9, 0, 1e9);                     // só anima: pegar é com ✋ / J (abaixo)
+    });
+    // Passar por cima NÃO pega mais: chegar perto mostra "✋ Pegar …" e o item só vem com
+    // o botão de ação (pedido do dono, 02/12/2026 — igual ao Apagão). Sem ctx.addAcao
+    // (jogo antigo), cai no comportamento velho de pegar ao encostar.
+    const pegar = (it) => {
+      if (it.got) return;
+      it.got = true; it.g.visible = false;
         if (it.dado[crit]) {
           acertos++; Audio.play("coin"); rewardPop({ emoji: it.emoji || "⭐" });
           ctx.atualizarTarefa();
           apontar();
           if (acertos >= alvo) {
-            off(); ctx.esconderTarefa(); pk.clear(); if (ctx.guia) ctx.guia.missao(null);
+            off(); fimColeta(); ctx.esconderTarefa(); pk.clear(); if (ctx.guia) ctx.guia.missao(null);
             resolve({ ok: true, acertos, erros, pontos: fator(erros) });
           }
         } else {
@@ -166,8 +173,20 @@ function coleta(no, ctx) {
           mostrarDica(ctx, no, Math.min(3, erros));
           esperando.push({ it, t: 1.2 });             // volta quando a criança sair de perto
         }
-      });
+    };
+    const offAcao = ctx.addAcao ? ctx.addAcao(() => {
+      let best = null, bd = 7.5;
+      for (const it of pk.list) {
+        if (it.got) continue;
+        const d2 = (ctx.me.x - it.x) ** 2 + (ctx.me.z - it.z) ** 2;
+        if (d2 < bd) { bd = d2; best = it; }
+      }
+      return best ? { d2: bd * 0.3, texto: t("qPick", { a: (best.emoji || "") + " " + (best.label || "") }), fazer: () => pegar(best) } : null;
+    }) : null;
+    const offVelho = ctx.addAcao ? null : ctx.onFrame((dt) => {
+      pk.list.forEach((it) => { if (!it.got && Math.abs(ctx.me.x - it.x) < 1.3 && Math.abs(ctx.me.z - it.z) < 1.3) pegar(it); });
     });
+    fimColeta = () => { if (offAcao) offAcao(); if (offVelho) offVelho(); };
   });
 }
 
@@ -327,14 +346,30 @@ function rota(no, ctx) {
         mk.m.rotation.y += dt * (i === passo ? 2.4 : 0.6);
         mk.m.position.y = 2.1 + (i === passo ? Math.sin(tm * 3) * 0.18 : 0);
         mk.m.material.emissiveIntensity = i === passo ? 1.4 : 0.25;
+        if (ctx.addAcao) return;   // jogo com botão de ação: marca com ✋ / J (abaixo)
         const d2 = (ctx.me.x - mk.x) ** 2 + (ctx.me.z - mk.z) ** 2;
         if (d2 > 16) mk.armado = true;   // só conta de novo depois de se AFASTAR (> 4 m) do poste
         if (d2 > 9) return;        // ~3 m: o boneco pode ser empurrado por um objeto com colisão
+        tocar(mk, i);
+      });
+    });
+    // Encostar no poste só MOSTRA "📍 Marcar o poste"; conta com ✋ / J (02/12/2026).
+    const NOME_FORMA = { triangulo: "🔺", quadrado: "🟦", circulo: "🟢", estrela: "⭐" };
+    const offAcao = ctx.addAcao ? ctx.addAcao(() => {
+      let best = null, bi = -1, bd = 12;
+      marcos.forEach((mk, i) => {
+        if (mk.feito) return;
+        const d2 = (ctx.me.x - mk.x) ** 2 + (ctx.me.z - mk.z) ** 2;
+        if (d2 < bd) { bd = d2; best = mk; bi = i; }
+      });
+      return best ? { d2: bd * 0.3, texto: t("qMark", { a: NOME_FORMA[best.p.forma] || "" }), fazer: () => { best.armado = true; tocar(best, bi); } } : null;
+    }) : null;
+    function tocar(mk, i) {
         if (i === passo) {
           mk.feito = true; mk.m.visible = false; passo++;
           Audio.play("cp"); rewardPop({ emoji: "📍" });
           if (passo >= pontos.length) {
-            off(); ctx.esconderTarefa(); if (ctx.guia) ctx.guia.missao(null);
+            off(); if (offAcao) offAcao(); ctx.esconderTarefa(); if (ctx.guia) ctx.guia.missao(null);
             marcos.forEach((o) => ctx.world.scene.remove(o.g));
             resolve({ ok: true, acertos: pontos.length, erros, pontos: fator(erros) });
           } else { ctx.mostrarTarefa(instrucao(), () => t("qStepOf", { a: passo, b: pontos.length })); apontar(); }
@@ -345,8 +380,7 @@ function rota(no, ctx) {
           erros++;
           mostrarDica(ctx, no, Math.min(3, erros));
         }
-      });
-    });
+    }
   });
 }
 

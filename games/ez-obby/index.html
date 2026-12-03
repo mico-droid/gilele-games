@@ -80,6 +80,11 @@ if(TRK_OFF)window.TRK=function(){};else (function(w,d,s,l,i){w[l]=w[l]||[];w[l].
   #actBtn.dim{opacity:.45}
   body:not(.touch) #touch>*:not(#joy){display:none}
   body:not(.touch) #joy{top:calc(100% - 82px)}
+  /* celular deitado (02/12/2026): controles mais perto da borda de baixo */
+  @media (max-height:560px) and (orientation:landscape){
+    body.touch #joy{top:calc(100% - 74px);left:calc(min(12px,env(safe-area-inset-left,0px)) + 66px)}
+    #jumpBtn{bottom:12px;right:16px}#resetBtn{bottom:18px;right:120px}#runBtn{bottom:80px;right:122px}#actBtn{bottom:116px;right:28px}
+  }
   body.touch #hint{display:none}
   body.touch #chatWrap{left:auto;right:12px;transform:none;bottom:278px;align-items:flex-end}
   body.touch #chatRow{max-width:70vw}
@@ -1818,7 +1823,7 @@ function buildHair(head,lk){
   if(h==="super"){   /* easter egg (29/11/2026): mechas grandes para cima e para trás */
     part(0.76,0.42,0.12,c,0,0.2,-0.33,head);part(0.08,0.25,0.62,c,-0.36,0.24,-0.04,head);part(0.08,0.25,0.62,c,0.36,0.24,-0.04,head);
     [[0,0.04,0.72,-0.2,0],[-0.22,0.02,0.6,-0.15,0.38],[0.22,0.02,0.6,-0.15,-0.38],[-0.13,-0.2,0.66,-0.5,0.16],[0.13,-0.2,0.66,-0.5,-0.16],[0,-0.3,0.6,-0.85,0],[-0.33,-0.12,0.46,-0.35,0.8],[0.33,-0.12,0.46,-0.35,-0.8],[-0.3,0.15,0.4,0,0.95],[0.3,0.15,0.4,0,-0.95]]
-      .forEach(([x,z,hh,rx,rz])=>{const m=part(0.22,hh,0.22,c,x,0.42+hh*0.42,z,head);m.rotation.set(rx,0,rz);});
+      .forEach(([x,z,hh,rx,rz])=>{const m=part(0.25,hh*1.5,0.25,c,x,0.42+hh*0.63,z,head);m.rotation.set(rx,0,rz);});
     [[-0.16,0.12],[0.14,-0.12]].forEach(([x,r])=>{const m=part(0.16,0.3,0.07,c,x,0.3,0.37,head,false);m.rotation.z=r;});return;}
   if(h==="curlylong"){for(let i=0;i<16;i++){const x=(i%4-1.5)*0.27,z=(Math.floor(i/4)-1.5)*0.27;part(0.34,0.34,0.34,c,x,0.52+((i*7)%3)*0.04,z,head);}
     for(let j=0;j<6;j++)[-1,1].forEach(s=>part(0.36,0.34,0.42,c,s*(0.5+(j%2)*0.04),0.35-j*0.27,-0.14+(j%2)*0.08,head));part(1.1,1.6,0.38,c,0,-0.3,-0.48,head);part(0.8,0.12,0.08,c,0,0.32,0.37,head);}
@@ -1891,7 +1896,7 @@ function buildAvatar(lk){
   let up=0;
   /* Rosto e cabelo valem para TODOS os tipos (29/11/2026, igual ao motor): cavalo e carinha montam
      rosto/cabelo num grupo "crânio" que imita a cabeça padrão (cubo de 0,7). */
-  const hairUp=h=>h==="none"?0:h==="super"?0.5:h==="afro"?0.26:((h==="curly"&&girl)||h==="curlylong")?0.2:0.08;
+  const hairUp=h=>h==="none"?0:h==="super"?0.78:h==="afro"?0.26:((h==="curly"&&girl)||h==="curlylong")?0.2:0.08;
   const skull=(x,y,z,s)=>{const k=new THREE.Group();k.position.set(x,y,z);k.scale.setScalar(s);head.add(k);return k;};
   const drawFace=grp=>{if(face==="smug")faceSmug(grp);else if(face==="sigma")faceSigma(grp);else if(face==="happy")faceHappy(grp,lk);else faceNormal(grp,lk);};
   const hairOk=!ACC_HAIR.includes(lk.a);ret.hair=[];
@@ -1974,7 +1979,7 @@ function makeTextSprite(text,opt){
 }
 function disposeSprite(sp){if(!sp)return;sp.material.map.dispose();sp.material.dispose();if(sp.parent)sp.parent.remove(sp);}
 function headTop(lk){const b=lk.g==="smiley"?3.75:(lk.g==="et"?3.55:3.3);const k=lk.g==="smiley"?1.57:1;   /* cabelo alto (Super, black power) sobe o nome */
-  return b+(ACC_HAIR.includes(lk.a)?0:Math.max(0,(lk.h==="super"?0.5:lk.h==="afro"?0.26:0)*k-0.1));}
+  return b+(ACC_HAIR.includes(lk.a)?0:Math.max(0,(lk.h==="super"?0.78:lk.h==="afro"?0.26:0)*k-0.1));}
 const FX_MATS={gh:new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.28,blending:THREE.AdditiveBlending,depthWrite:false}),
   fz:new THREE.MeshLambertMaterial({color:0x67e8f9,transparent:true,opacity:0.5,depthWrite:false}),bt:new THREE.MeshBasicMaterial({color:0xfbbf24})};
 class Character{

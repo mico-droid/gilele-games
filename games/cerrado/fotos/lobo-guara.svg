@@ -1,1 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><rect width="400" height="300" fill="#dce8f0"/><rect width="400" height="300" fill="#dfe9c8"/><path d="M0 226 Q200 210 400 224 L400 300 L0 300Z" fill="#b5ad63"/><g fill="#c2410c"><ellipse cx="196" cy="140" rx="74" ry="40"/><path d="M258 128 q26 -10 34 -44 q4 -22 -14 -22 q-14 22 -34 46Z"/><ellipse cx="286" cy="78" rx="26" ry="22"/></g><path d="M270 56 q-6 -34 10 -36 q10 16 6 36Z" fill="#c2410c"/><path d="M302 56 q8 -34 -8 -36 q-12 16 -6 36Z" fill="#c2410c"/><path d="M300 84 q22 2 26 12 q-20 8 -30 2Z" fill="#1f2937"/><circle cx="280" cy="74" r="4" fill="#111827"/><path d="M150 150 q-44 -6 -58 -42 q-4 -14 10 -10 q14 26 48 34Z" fill="#e5e7eb"/><g fill="#c2410c"><rect x="150" y="166" width="13" height="66" rx="5"/><rect x="186" y="170" width="13" height="62" rx="5"/><rect x="222" y="166" width="13" height="66" rx="5"/><rect x="246" y="170" width="13" height="62" rx="5"/></g><g fill="#1f2937"><rect x="149" y="206" width="15" height="28" rx="5"/><rect x="185" y="208" width="15" height="26" rx="5"/><rect x="221" y="206" width="15" height="28" rx="5"/><rect x="245" y="208" width="15" height="26" rx="5"/></g><path d="M196 112 q-10 -26 4 -34 q10 16 8 34Z" fill="#1f2937" opacity=".35"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<defs>
+<linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3f0"/><stop offset="1" stop-color="#f3e7bf"/></linearGradient>
+<linearGradient id="pelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0661f"/><stop offset="1" stop-color="#b8480f"/></linearGradient>
+<linearGradient id="chao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b26b"/><stop offset="1" stop-color="#a68f4c"/></linearGradient>
+</defs>
+<rect width="400" height="300" fill="url(#ceu)"/>
+<circle cx="60" cy="58" r="22" fill="#fff4c2"/>
+<path d="M0 200 Q90 178 190 192 T400 186 L400 300 L0 300Z" fill="#b7ab62"/>
+<g fill="#6b4b2a"><rect x="338" y="128" width="8" height="66" rx="3"/><path d="M342 150 l-16 -18 4 -3 16 16Z"/></g>
+<ellipse cx="344" cy="122" rx="34" ry="18" fill="#4f7a34"/><ellipse cx="322" cy="132" rx="16" ry="10" fill="#5c8a3a"/>
+<path d="M0 232 Q200 214 400 230 L400 300 L0 300Z" fill="url(#chao)"/>
+<g stroke="#8a7a3a" stroke-width="3" stroke-linecap="round" fill="none"><path d="M30 262 l-6 -22 M36 262 l2 -24 M42 262 l8 -20"/><path d="M360 270 l-6 -22 M366 270 l2 -24 M372 270 l8 -20"/></g>
+<ellipse cx="200" cy="262" rx="120" ry="9" fill="#5b4520" opacity=".3"/>
+<!-- rabo peludo com ponta branca -->
+<path d="M112 134 C 80 140, 62 170, 70 204 C 74 214, 88 212, 90 200 C 92 176, 104 156, 124 148Z" fill="url(#pelo)"/>
+<path d="M70 204 C 66 190, 70 180, 78 176 C 86 186, 90 196, 90 200 C 88 212, 74 214, 70 204Z" fill="#f8f5ee"/>
+<!-- pernas de tras (a do fundo mais escura) -->
+<path d="M132 168 L 126 222 L 122 258 L 136 258 L 140 222 L 152 176Z" fill="#111827" opacity=".85"/>
+<path d="M150 160 C 140 186, 150 200, 152 214 L 148 258 L 163 258 L 168 212 C 174 196, 178 180, 176 166Z" fill="#1f2937"/>
+<!-- pernas da frente -->
+<path d="M232 168 L 228 220 L 226 258 L 240 258 L 244 220 L 248 170Z" fill="#111827" opacity=".85"/>
+<path d="M246 166 L 248 220 L 250 258 L 264 258 L 262 218 L 262 164Z" fill="#1f2937"/>
+<!-- corpo -->
+<path d="M118 140 C 126 112, 176 104, 228 110 C 252 112, 262 126, 262 148 C 262 170, 236 178, 200 176 C 168 176, 140 176, 126 166 C 116 158, 114 150, 118 140Z" fill="url(#pelo)"/>
+<path d="M150 170 C 176 180, 222 180, 248 168 C 236 182, 172 186, 150 170Z" fill="#f2d3b3" opacity=".8"/>
+<g fill="#0b0f19"><ellipse cx="129" cy="259" rx="9" ry="4"/><ellipse cx="156" cy="259" rx="10" ry="4"/><ellipse cx="233" cy="259" rx="9" ry="4"/><ellipse cx="258" cy="259" rx="10" ry="4"/></g>
+<!-- pescoco com crina preta -->
+<path d="M236 118 C 250 96, 262 80, 280 72 L 300 92 C 288 104, 276 122, 266 146 C 256 140, 244 132, 236 118Z" fill="url(#pelo)"/>
+<path d="M232 112 C 244 90, 258 74, 278 66 C 274 76, 262 86, 254 100 C 248 110, 244 118, 240 124 C 234 122, 230 118, 232 112Z" fill="#141414"/>
+<path d="M200 110 C 214 104, 228 104, 238 110 C 226 114, 212 116, 200 110Z" fill="#141414" opacity=".8"/>
+<path d="M292 96 C 296 106, 290 116, 280 120 C 278 110, 284 100, 292 96Z" fill="#f8f5ee"/>
+<!-- cabeca -->
+<path d="M268 74 C 276 58, 300 54, 314 64 C 322 70, 336 76, 352 80 C 358 82, 358 90, 350 92 C 334 96, 318 98, 304 100 C 288 102, 272 94, 268 74Z" fill="url(#pelo)"/>
+<path d="M332 78 C 342 80, 352 80, 356 84 C 358 90, 352 92, 344 93 C 336 94, 330 90, 332 78Z" fill="#141414"/>
+<ellipse cx="355" cy="84" rx="4" ry="3.4" fill="#000"/>
+<path d="M300 98 C 312 100, 328 98, 340 94 C 330 104, 312 106, 300 98Z" fill="#f8f5ee"/>
+<!-- orelhas grandes -->
+<path d="M276 64 C 268 40, 270 18, 280 10 C 292 22, 296 44, 294 62Z" fill="url(#pelo)"/>
+<path d="M280 58 C 276 42, 278 26, 282 18 C 288 30, 290 44, 289 58Z" fill="#fbe6d3"/>
+<path d="M294 60 C 294 38, 302 20, 314 14 C 320 30, 316 50, 308 64Z" fill="#d4581a"/>
+<path d="M298 58 C 300 42, 306 28, 312 22 C 314 36, 310 48, 305 60Z" fill="#fbe6d3"/>
+<!-- olho -->
+<ellipse cx="314" cy="74" rx="5.5" ry="4.5" fill="#1b1208"/><circle cx="315.6" cy="72.6" r="1.6" fill="#fff"/>
+<path d="M306 68 C 312 64, 320 66, 322 70" stroke="#141414" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

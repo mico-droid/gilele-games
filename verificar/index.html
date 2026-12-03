@@ -138,7 +138,7 @@ button.zap{background:#22c55e;color:#052e16}
       <div class="stepbody">
         <h3 data-t="s4">Mande o link para a turma</h3>
         <label for="jogo" data-t="lJogo">Jogo</label>
-        <select id="jogo"><option value="../games/cerrado/">Expedição ao Cerrado — 3º ano</option></select>
+        <select id="jogo"><option value="../games/cerrado/">Expedição ao Cerrado — 2ª série infantil</option></select>
         <div class="link" id="linkOut">—</div>
         <div class="row2">
           <button id="copLink" data-t="copLink">📋 Copiar o link</button>
@@ -160,7 +160,7 @@ button.zap{background:#22c55e;color:#052e16}
     <button class="alt" id="limpar" data-t="clear">Esquecer o código da sala neste aparelho</button>
 
     <label for="jogoN" data-t="lJogo">Jogo</label>
-    <select id="jogoN"><option value="cerrado">Expedição ao Cerrado — 3º ano</option></select>
+    <select id="jogoN"><option value="cerrado">Expedição ao Cerrado — 2ª série infantil</option></select>
 
     <label data-t="lModo">Quero ver</label>
     <div class="chips modo" id="modo">
@@ -215,7 +215,7 @@ const S = {
     zapMsg: "Turma, vamos jogar! Abram o link (a sala já vem preenchida) e escolham um apelido:",
     tipoF: "Professora", tipoM: "Professor",
     cabCurto: "Curto", cabLongo: "Longo", cabRabo: "Rabo", cabMarias: "Maria-chiquinha", cabCareca: "Careca", cabChanel: "Chanel", cabEspetado: "Espetado",
-    cabCacheado: "Cacheado", cabCachLongo: "Cacheado longo", cabBlack: "Black power",
+    cabCacheado: "Cacheado", cabCachLongo: "Cacheado longo", cabBlack: "Black power", cabSuper: "Super",
     fNormal: "Normal", fFeliz: "Feliz", fDebochada: "Debochada", fDebochado: "Debochado", fSeria: "Séria/brava", fSerio: "Sério/bravo",
     secGrades: "📊 Ver notas", gradesWhy: "No fim do jogo, cada aluno recebe um código de 5 números. Esse código <b>carrega a nota</b>: print editado não muda nada, o que vale é o que sai daqui.",
     lSeg: "Código da sala", clear: "Esquecer o código da sala neste aparelho", lModo: "Quero ver",
@@ -242,7 +242,7 @@ const S = {
     zapMsg: "Class, let's play! Open the link (the room is already filled in) and pick a nickname:",
     tipoF: "Teacher (f)", tipoM: "Teacher (m)",
     cabCurto: "Short", cabLongo: "Long", cabCareca: "Bald", cabRabo: "Ponytail", cabMarias: "Pigtails", cabChanel: "Bob", cabEspetado: "Spiky",
-    cabCacheado: "Curly", cabCachLongo: "Long curly", cabBlack: "Afro",
+    cabCacheado: "Curly", cabCachLongo: "Long curly", cabBlack: "Afro", cabSuper: "Super",
     fNormal: "Normal", fFeliz: "Happy", fDebochada: "Smug", fDebochado: "Smug", fSeria: "Serious/stern", fSerio: "Serious/stern",
     secGrades: "📊 See grades", gradesWhy: "At the end of the game each student gets a 5-digit code. That code <b>carries the grade</b>: an edited screenshot changes nothing, what counts is what comes out here.",
     lSeg: "Room code", clear: "Forget the room code on this device", lModo: "I want to see",
@@ -269,7 +269,7 @@ const S = {
     zapMsg: "¡Clase, a jugar! Abran el enlace (la sala ya viene puesta) y elijan un apodo:",
     tipoF: "Maestra", tipoM: "Maestro",
     cabCurto: "Corto", cabLongo: "Largo", cabCareca: "Calvo", cabRabo: "Coleta", cabMarias: "Coletas", cabChanel: "Bob", cabEspetado: "Punta",
-    cabCacheado: "Rizado", cabCachLongo: "Rizado largo", cabBlack: "Afro",
+    cabCacheado: "Rizado", cabCachLongo: "Rizado largo", cabBlack: "Afro", cabSuper: "Super",
     fNormal: "Normal", fFeliz: "Feliz", fDebochada: "Burlona", fDebochado: "Burlón", fSeria: "Seria/brava", fSerio: "Serio/bravo",
     secGrades: "📊 Ver notas", gradesWhy: "Al final del juego cada alumno recibe un código de 5 números. Ese código <b>lleva la nota</b>: una captura editada no cambia nada, vale lo que sale de aquí.",
     lSeg: "Código de la sala", clear: "Olvidar el código de la sala en este aparato", lModo: "Quiero ver",
@@ -279,7 +279,7 @@ const S = {
     btnList: "Ver las notas", copy: "Copiar para la planilla",
     limit: "⚠️ Un código de otro alumno, de otra sala o de otro juego es rechazado (solo pasa 1 de cada 100 intentos). Revisa siempre el apodo junto con el código.",
     digitoRuim: "⚠️ Ese código de sala no cuadra: el número después del punto no coincide con el resto. Revisa lo escrito.",
-    digitoBom: "✅ El código de la sala cuadra.", semDigito: "✏️ Falta o número do final, depois do ponto (ex.: CIENCIAS3A.8). Sem ele as notas não batem.",
+    digitoBom: "✅ El código de la sala cuadra.", semDigito: "✏️ Falta el número del final, después del punto (ej.: CIENCIAS3A.8). Sin él las notas no cuadran.",
     portal: "🏠 Gilelê Games", privacy: "🔒 Privacidad", foot: "Nada se envía a ningún servidor: la cuenta se hace en tu navegador.",
     nota: "Nota", invalido: "Código no válido", semSeg: "Escribe primero el código de la sala.", semCod: "Escribe el código de 5 números.",
     semNick: "Escribe el apodo del alumno.", thNick: "Apodo", thCode: "Código", thNota: "Nota", copiado: "¡Copiado!",
@@ -312,7 +312,7 @@ function aplicar() {
 $("seg").value = ls.get(KEY_SEC, "");
 $("seg").addEventListener("input", () => ls.set(KEY_SEC, $("seg").value));
 $("limpar").onclick = () => { ls.del(KEY_SEC); $("seg").value = ""; conferirSeg(); $("seg").focus(); };
-$("cod").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4); });
+$("cod").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 5);   // o código tem 5 dígitos (cortava em 4) });
 
 // um aluno · vários de uma vez (a data da partida NÃO entra mais: 29/11/2026)
 const KEY_MODO = "gilele:profModo";
@@ -387,7 +387,7 @@ $("copiar").onclick = async () => {
 // ---------------------------------------------------------------- CRIE UMA SALA: turma, perfil e link
 // Cabelos: a MESMA lista para professora e professor, igual à dos alunos e de todos os jogos
 // (HAIR_LIST em engine/avatar.js, 29/11/2026). "curlylong" de links antigos continua desenhando.
-const CABELOS = [["short","cabCurto"],["spiky","cabEspetado"],["long","cabLongo"],["ponytail","cabRabo"],["pigtails","cabMarias"],["bob","cabChanel"],["curly","cabCacheado"],["none","cabCareca"],["afro","cabBlack"]];
+const CABELOS = [["short","cabCurto"],["spiky","cabEspetado"],["long","cabLongo"],["ponytail","cabRabo"],["pigtails","cabMarias"],["bob","cabChanel"],["curly","cabCacheado"],["none","cabCareca"],["afro","cabBlack"],["super","cabSuper"]];
 const CABELOS_F = CABELOS, CABELOS_M = CABELOS;
 const ROSTOS_F = [["happy","fFeliz"],["normal","fNormal"],["smug","fDebochada"],["sigma","fSeria"]];
 const ROSTOS_M = [["happy","fFeliz"],["normal","fNormal"],["smug","fDebochado"],["sigma","fSerio"]];
@@ -419,6 +419,7 @@ function desenhaProf() {
     curlylong:`<path d="M26 36 q34 -28 68 0 l0 10 q-34 -14 -68 0Z" fill="${hc}"/><circle cx="30" cy="32" r="12" fill="${hc}"/><circle cx="48" cy="24" r="12" fill="${hc}"/><circle cx="72" cy="24" r="12" fill="${hc}"/><circle cx="90" cy="32" r="12" fill="${hc}"/>`,
     afro:     `<path d="M32 40 q28 -14 56 0 l0 4 q-28 -10 -56 0Z" fill="${hc}"/>`,
     short:    `<path d="M26 36 q34 -26 68 0 l0 12 q-34 -14 -68 0Z" fill="${hc}"/>`,
+    super:    `<path d="M26 40 l4 -30 l12 22 l6 -36 l12 32 l10 -38 l8 36 l12 -30 l4 30 l2 12 q-36 -16 -70 0Z" fill="${hc}"/>`,
     spiky:    `<path d="M26 38 l10 -18 l10 14 l10 -20 l10 18 l10 -16 l10 16 l8 -10 l0 18 q-34 -14 -68 0Z" fill="${hc}"/>`,
   }[cab] || "";
   const INK = "#111827";

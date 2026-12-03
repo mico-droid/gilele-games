@@ -112,7 +112,7 @@ function buildHair(head, lk) {
     [[0, 0.04, 0.72, -0.2, 0], [-0.22, 0.02, 0.6, -0.15, 0.38], [0.22, 0.02, 0.6, -0.15, -0.38], [-0.13, -0.2, 0.66, -0.5, 0.16],
      [0.13, -0.2, 0.66, -0.5, -0.16], [0, -0.3, 0.6, -0.85, 0], [-0.33, -0.12, 0.46, -0.35, 0.8], [0.33, -0.12, 0.46, -0.35, -0.8],
      [-0.3, 0.15, 0.4, 0, 0.95], [0.3, 0.15, 0.4, 0, -0.95]]
-      .forEach(([x, z, hh, rx, rz]) => { const m = part(0.22, hh, 0.22, c, x, 0.42 + hh * 0.42, z, head); m.rotation.set(rx, 0, rz); });
+      .forEach(([x, z, hh, rx, rz]) => { const m = part(0.25, hh * 1.5, 0.25, c, x, 0.42 + hh * 0.63, z, head); m.rotation.set(rx, 0, rz); });
     [[-0.16, 0.12], [0.14, -0.12]].forEach(([x, r]) => { const m = part(0.16, 0.3, 0.07, c, x, 0.3, 0.37, head, false); m.rotation.z = r; });   // franja
     return;
   }
@@ -232,7 +232,7 @@ export function buildAvatar(lk) {
   // Rosto e cabelo valem para TODOS os tipos (29/11/2026). Cavalo e carinha têm cabeça de outro
   // tamanho, então rosto e cabelo são montados num grupo "crânio" que imita a cabeça padrão
   // (cubo de 0,7 no centro) — as mesmas funções servem para todo mundo.
-  const hairUp = (h) => h === "none" ? 0 : h === "super" ? 0.5 : h === "afro" ? 0.26 : (h === "curly" && girl) || h === "curlylong" ? 0.2 : 0.08;
+  const hairUp = (h) => h === "none" ? 0 : h === "super" ? 0.78 : h === "afro" ? 0.26 : (h === "curly" && girl) || h === "curlylong" ? 0.2 : 0.08;
   const skull = (x, y, z, s) => { const k = new THREE.Group(); k.position.set(x, y, z); k.scale.setScalar(s); head.add(k); return k; };
   const drawFace = (grp) => {
     if (face === "smug") faceSmug(grp);

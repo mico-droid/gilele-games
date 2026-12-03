@@ -597,3 +597,12 @@
     "▶ Continuar / 🆕 Começar do zero". Apagado ao terminar.
   - **Tela final**: nota e código em caixas separadas (no celular grudavam: "5,21431"); com código, a festa
     dura 3 s (`openFinishScreen({ festaMs })`) para o print sair limpo.
+
+- Cerrado, rodada de 02/12/2026 (pedido do dono):
+  - Nome: "2ª série infantil" (antes "3º ano"; "infantil" para não confundir com o ensino médio). Só o nome mudou.
+  - **Chegar perto não dispara mais nada** no motor de trilha (`engine/quest.js`): placa, portão, item da coleta e poste da rota só MOSTRAM a opção ("🔍 Examinar", "🚪 Abrir o portão", "✋ Pegar…", "📍 Marcar o poste…") e agem com ✋ / J, igual ao Apagão. Desafios de mundo usam `ctx.addAcao(fn)` → `{ d2, texto, fazer }` (sem `addAcao`, coleta/rota caem no comportamento antigo).
+  - O 💬 de baixo saiu; o 💬 do topo só aparece com amigos na sala. ✋ virou o botão grande.
+  - Moedas seguem o relevo (`sc.heightAt`) e `createCoins(world, { radius })` (Cerrado usa 1,4 m); o contador 🪙 pula e mostra "+1".
+  - Trilha dobrada: 3 paradas novas (Viveiro de mudas → encaixar partes da planta; Toca dos bichos → quiz; Trilha limpa → coleta do lixo, desafio final peso 2) e desafios antigos maiores (coleta 5 itens, rota com ⭐, quiz com 5 perguntas). Mapa até z ≈ −212 (`scene.js`: chão 560 e morros centrados em z = −95). Minutos do JSON recalibrados para o tempo real.
+  - Lobo-guará refeito (ficha `fotos/lobo-guara.svg` e modelo 3D `ANIMAIS.loboGuara`, que agora anda na Toca dos bichos).
+  - Cabelo "Super" mais alto (mechas 1,5×) no motor e nos dois HTML avulsos; entrou também na Área dos Professores (`verificar/`), que além disso cortava o código da nota em 4 dígitos (agora 5).
